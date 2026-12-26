@@ -100,9 +100,24 @@ hole aSumOverASubsetEqualsTheSumOverTheSupersetOfAgreeingTermsWhenTheRestVanishe
   aSumOverASubsetEqualsTheSumOverTheSupersetOfAgreeingTermsWhenTheRestVanishesHolds()
 
 // `Finset.sum_Ico_reflect`: for m ≤ n + 1, the sum of f (n - j) over j in [k, m) is the sum of f j over j in [n + 1 - m, n + 1 - k)
-// opaque: std lacks a sum over an interval [k, m) of a function into an arbitrary additive commutative monoid
+// restated-specialized: the sum is the finite sum of the commutative monoid of `std/set/monoid.b4m`; the index j of f j is the numeral j, `Ico a b` is the segment below b without the segment below a, and the reflected family g has the value of f at i at j whenever j + i = n
+// general form: for any additive commutative monoid M, f : ℕ → M and m ≤ n + 1, ∑ j ∈ Ico k m, f (n - j) = ∑ j ∈ Ico (n + 1 - m) (n + 1 - k), f j
 
-pred aSumOverAnIntervalIsTheSumOverTheReflectedIntervalHolds()
+macro aSumOverAnIntervalIsTheSumOverTheReflectedIntervalHolds =
+  forall f, g: set_monoid.Family; forall k, m, n: peano.Nat;
+    peano.lessOrEqual(m, peano.succ(n)) ->
+    (forall j, i: peano.Nat;
+       peano.lessOrEqual(j, n) ->
+       peano.add(j, i) = n ->
+       set_monoid.valueAt(g, set_monoid.numeral(j)) = set_monoid.valueAt(f, set_monoid.numeral(i))) ->
+    set_monoid.isFinite(set_monoid.difference(set_monoid.segment(m), set_monoid.segment(k))) ->
+    set_monoid.isFinite(set_monoid.difference(
+      set_monoid.segment(peano_monus.monus(peano.succ(n), k)),
+      set_monoid.segment(peano_monus.monus(peano.succ(n), m)))) ->
+    set_monoid.setSum(set_monoid.difference(set_monoid.segment(m), set_monoid.segment(k)), g) =
+      set_monoid.setSum(set_monoid.difference(
+        set_monoid.segment(peano_monus.monus(peano.succ(n), k)),
+        set_monoid.segment(peano_monus.monus(peano.succ(n), m))), f)
 
 hole aSumOverAnIntervalIsTheSumOverTheReflectedInterval cites "std/ring/sum.b4m:aSumOverAnIntervalIsTheSumOverTheReflectedInterval":
   aSumOverAnIntervalIsTheSumOverTheReflectedIntervalHolds()

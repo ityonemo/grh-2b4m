@@ -11,6 +11,7 @@ theory finite <<< "std/set/finite.b4m"
 theory group_index <<< "std/group/index.b4m"
 theory real_series <<< "std/real/sequence/series.b4m"
 theory monoid_sum <<< "std/set/monoid.b4m"
+theory ring_sum <<< "std/set/monoid/ring.b4m"
 theory complex <<< "std/complex.b4m"
 theory series <<< "std/complex/sequence/series.b4m"
 theory mathlib <<< "mathlib.b4m"
@@ -94,9 +95,20 @@ hole aDoubleSumOverFiniteSetsExchanges cites "std/ring/sum.b4m:aDoubleSumOverFin
   aDoubleSumOverFiniteSetsExchangesHolds()
 
 // `Finset.mul_sum`, `Finset.sum_mul`: a finite sum multiplied on either side is the sum of the products
-// opaque: a finite sum in a ring with multiplication over it (std/set/monoid.b4m sums in a commutative monoid, which has no second operation)
+// restated-specialized: the ring is std's one commutative ring of `std/set/monoid/ring.b4m`, so left and right multiplication agree; the index set is a finite set of elements and the scaled families are given by their values
+// general form: for any type ι, any non-unital non-associative semiring α, a finset s of ι, f : ι → α and b : α, b * ∑ i ∈ s, f i = ∑ i ∈ s, b * f i and (∑ i ∈ s, f i) * b = ∑ i ∈ s, f i * b
 
-pred aProductWithAFiniteSumIsTheSumOfTheProductsHolds()
+macro aProductWithAFiniteSumIsTheSumOfTheProductsHolds =
+  forall A: ring_sum.Set; forall f, left, right: ring_sum.RingMap; forall c: ring_sum.Ring;
+    ring_sum.isFinite(A) ->
+    (forall a: ring_sum.Element;
+       ring_sum.member(a, A) ->
+       ring_sum.valueAt(left, a) = ring_sum.mulRing(c, ring_sum.valueAt(f, a))) ->
+    (forall a: ring_sum.Element;
+       ring_sum.member(a, A) ->
+       ring_sum.valueAt(right, a) = ring_sum.mulRing(ring_sum.valueAt(f, a), c)) ->
+    (ring_sum.setSum(A, left) = ring_sum.mulRing(c, ring_sum.setSum(A, f)) and
+     ring_sum.setSum(A, right) = ring_sum.mulRing(ring_sum.setSum(A, f), c))
 
 hole aProductWithAFiniteSumIsTheSumOfTheProducts cites "std/ring/sum.b4m:aProductWithAFiniteSumIsTheSumOfTheProducts":
   aProductWithAFiniteSumIsTheSumOfTheProductsHolds()

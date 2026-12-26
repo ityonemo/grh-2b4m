@@ -3,6 +3,7 @@
 theory peano <<< "std/peano.b4m"
 theory peano_monus <<< "std/peano/monus.b4m"
 theory real <<< "std/real.b4m"
+theory set_monoid <<< "std/set/monoid.b4m"
 theory real_exp <<< "std/real/exp.b4m"
 theory scaling <<< "std/real/scaling.b4m"
 
@@ -63,9 +64,15 @@ hole aMeasureOfASubsetOfANullSetIsNullAndALowerIntegralOverASetOnlyDependsOnTheF
   aMeasureOfASubsetOfANullSetIsNullAndALowerIntegralOverASetOnlyDependsOnTheFunctionOnItsSupportHolds()
 
 // `Finset.filter_gt_eq_Iio`, `Finset.prod_Iio_mul_eq_prod_Iic`, `Finset.filter_ge_eq_Iic`: over the naturals below a bound n, the product over indices a < n + 1 is the product over a < n times the factor at n
-// opaque: std lacks a finite product of a function into an arbitrary commutative monoid over an index range
+// restated-specialized: the product is the finite sum of the commutative monoid of `std/set/monoid.b4m` at its operation, over the numerals; the indices a < n + 1 are the segment of length n + 1 and the indices a < n the segment of length n
+// general form: for any commutative monoid M, f : ℕ → M and n : ℕ, ∏ a ∈ filter (· < n + 1) univ, f a = (∏ a ∈ filter (· < n) univ, f a) * f n
 
-pred theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOverTheIndicesUpToItHolds()
+macro theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOverTheIndicesUpToItHolds =
+  forall n: set_monoid.Nat; forall f: set_monoid.Family;
+    set_monoid.isFinite(set_monoid.segment(set_monoid.succ(n))) ->
+    set_monoid.isFinite(set_monoid.segment(n)) ->
+    set_monoid.setSum(set_monoid.segment(set_monoid.succ(n)), f) =
+      set_monoid.op(set_monoid.setSum(set_monoid.segment(n), f), set_monoid.valueAt(f, set_monoid.numeral(n)))
 
 hole theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOverTheIndicesUpToIt cites "std/set/finite-product.b4m:theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOverTheIndicesUpToIt":
   theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOverTheIndicesUpToItHolds()

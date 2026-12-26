@@ -26,6 +26,9 @@ theory flensted_jensen <<< "lib/discrete-series/flensted-jensen.b4m"
 theory green_functions <<< "lib/local-gl/green-functions.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
+theory set_monoid <<< "std/set/monoid.b4m"
+theory real_sum <<< "std/set/monoid/real.b4m"
+theory ring_sum <<< "std/set/monoid/ring.b4m"
 theory real_exp <<< "std/real/exp.b4m"
 theory real_power <<< "std/real/power.b4m"
 theory peano_factorial <<< "std/peano/factorial.b4m"
@@ -1235,9 +1238,17 @@ proof
 qed
 
 // `Finset.sum_flip`: sum over range n of f i equals the sum of f (n-1-i)
-// opaque: std lacks a sum over a range of a function into an arbitrary additive commutative monoid
+// restated-specialized: the sum is the finite sum of the commutative monoid of `std/set/monoid.b4m`; the index i of f i is the numeral i, `range n` is the segment of the first n numerals, and the reflected family g has the value of f at k at j whenever j + (k + 1) = n
+// general form: for any additive commutative monoid M and f : ℕ → M, ∑ i ∈ range n, f i = ∑ i ∈ range n, f (n - 1 - i)
 
-pred aTheSumOverARangeIsTheSumOverTheReversedRangeHolds()
+macro aTheSumOverARangeIsTheSumOverTheReversedRangeHolds =
+  forall n: set_monoid.Nat; forall f, g: set_monoid.Family;
+    set_monoid.isFinite(set_monoid.segment(n)) ->
+    (forall j, k: set_monoid.Nat;
+       set_monoid.lessThan(j, n) ->
+       peano.add(j, set_monoid.succ(k)) = n ->
+       set_monoid.valueAt(g, set_monoid.numeral(j)) = set_monoid.valueAt(f, set_monoid.numeral(k))) ->
+    set_monoid.setSum(set_monoid.segment(n), f) = set_monoid.setSum(set_monoid.segment(n), g)
 
 hole aTheSumOverARangeIsTheSumOverTheReversedRange cites "std/data/finset.b4m:aTheSumOverARangeIsTheSumOverTheReversedRange":
   aTheSumOverARangeIsTheSumOverTheReversedRangeHolds()
@@ -1380,9 +1391,16 @@ proof
 qed
 
 // `Finset.sum_pos`: a sum of strictly positive terms over a nonempty finset is positive
-// opaque: an order on the carrier of a finite sum; std/set/monoid.b4m sums in a commutative monoid with no order
+// restated-specialized: the carrier is ℝ, the finite sum is the finite sum over a finite set of elements of `std/set/monoid/real.b4m`
+// general form: for any ordered cancellative additive commutative monoid M, a nonempty finset s and f : ι → M with 0 < f i for every i ∈ s, 0 < ∑ i ∈ s, f i
 
-pred aSumOfPositiveTermsOverANonemptyFinsetIsPositiveHolds()
+macro aSumOfPositiveTermsOverANonemptyFinsetIsPositiveHolds =
+  forall A: real_sum.Set; forall f: real_sum.RealMap;
+    real_sum.isFinite(A) ->
+    (exists a: real_sum.Element; set_monoid.member(a, A)) ->
+    (forall a: real_sum.Element;
+       set_monoid.member(a, A) -> real.lessThan(real.ZERO, real_sum.valueAt(f, a))) ->
+    real.lessThan(real.ZERO, real_sum.setSum(A, f))
 
 hole aSumOfPositiveTermsOverANonemptyFinsetIsPositive cites "std/data/finset.b4m:aSumOfPositiveTermsOverANonemptyFinsetIsPositive":
   aSumOfPositiveTermsOverANonemptyFinsetIsPositiveHolds()
@@ -1404,9 +1422,16 @@ hole anAdditiveHomomorphismBetweenRationalVectorSpacesIsRationalLinear cites "st
   anAdditiveHomomorphismBetweenRationalVectorSpacesIsRationalLinearHolds()
 
 // `Finset.mul_sum`: a * sum f = sum of a * f
-// opaque: multiplication of a finite sum by a ring element; std/set/monoid.b4m sums in a commutative monoid with no second operation
+// restated-specialized: the ring is std's one commutative ring of `std/set/monoid/ring.b4m`; the index set is a finite set of elements and the scaled family is given by its values
+// general form: for any type ι, any non-unital non-associative semiring α, a finset s of ι, f : ι → α and b : α, b * ∑ i ∈ s, f i = ∑ i ∈ s, b * f i
 
-pred aScalarTimesAFiniteSumIsTheSumOfTheScalarTimesHolds()
+macro aScalarTimesAFiniteSumIsTheSumOfTheScalarTimesHolds =
+  forall A: ring_sum.Set; forall f, scaled: ring_sum.RingMap; forall c: ring_sum.Ring;
+    ring_sum.isFinite(A) ->
+    (forall a: ring_sum.Element;
+       set_monoid.member(a, A) ->
+       ring_sum.valueAt(scaled, a) = ring_sum.mulRing(c, ring_sum.valueAt(f, a))) ->
+    ring_sum.setSum(A, scaled) = ring_sum.mulRing(c, ring_sum.setSum(A, f))
 
 hole aScalarTimesAFiniteSumIsTheSumOfTheScalarTimes cites "std/data/finset.b4m:aScalarTimesAFiniteSumIsTheSumOfTheScalarTimes":
   aScalarTimesAFiniteSumIsTheSumOfTheScalarTimesHolds()

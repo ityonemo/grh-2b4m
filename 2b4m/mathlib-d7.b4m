@@ -60,6 +60,7 @@ theory grid_moduli <<< "new/exchange/grid-moduli.b4m"
 theory peano <<< "std/peano.b4m"
 theory finite <<< "std/set/finite.b4m"
 theory ring_homomorphism <<< "std/ring/homomorphism.b4m"
+theory power_root <<< "std/ring/homomorphism/power-primitive-root.b4m"
 theory set_monoid <<< "std/set/monoid.b4m"
 theory filter <<< "std/topology/filter.b4m"
 theory topology <<< "std/topology.b4m"
@@ -119,11 +120,18 @@ hole aNaturalNumberPrimeToThePrimeHasNormOneInThePadicIntegers cites "std/padic.
     isPrime(l) -> aNaturalNumberPrimeToThePrimeHasNormOneInThePadicIntegersHolds(l, n)
 
 // `IsPrimitiveRoot.map_of_injective`: if ζ is a primitive n-th root of unity and f is an injective ring homomorphism, then f ζ is a primitive n-th root of unity.
-// opaque: IsPrimitiveRoot.map_of_injective
+// restated-specialized: a unital homomorphism between the one pair of rings A and B of `std/ring/homomorphism/power.b4m`, not quantified rings; the order is the natural number n of the Lean predicate `IsPrimitiveRoot`, including n = 0
+// general form: for all monoids M, N, k : ℕ, ζ : M, an injective monoid homomorphism f : M →* N and `IsPrimitiveRoot ζ k` (ζ ^ k = 1 and ζ ^ l = 1 implies k ∣ l), `IsPrimitiveRoot (f ζ) k`
 
-// opaque: a power operation and a primitive-root predicate on the two rings of std/ring/homomorphism.b4m (std/field/root-of-unity.b4m has primitive roots in one field, with no map between rings)
-
-pred aPrimitiveRootMapsToAPrimitiveRootUnderAnInjectiveRingHomomorphismHolds()
+macro aPrimitiveRootMapsToAPrimitiveRootUnderAnInjectiveRingHomomorphismHolds =
+  (forall a, b: power_root.A; power_root.phi(a) = power_root.phi(b) -> a = b) ->
+  forall root: power_root.A; forall n: power_root.Nat;
+    (power_root.powerA(n, root) = power_root.ONE_A and
+     (forall l: power_root.Nat; power_root.powerA(l, root) = power_root.ONE_A ->
+        exists c: power_root.Nat; l = peano.mul(n, c))) ->
+    (power_root.powerB(n, power_root.phi(root)) = power_root.ONE_B and
+     (forall l: power_root.Nat; power_root.powerB(l, power_root.phi(root)) = power_root.ONE_B ->
+        exists c: power_root.Nat; l = peano.mul(n, c)))
 
 hole aPrimitiveRootMapsToAPrimitiveRootUnderAnInjectiveRingHomomorphism cites "std/ring/root-of-unity.b4m:aPrimitiveRootMapsToAPrimitiveRootUnderAnInjectiveRingHomomorphism":
   aPrimitiveRootMapsToAPrimitiveRootUnderAnInjectiveRingHomomorphismHolds()

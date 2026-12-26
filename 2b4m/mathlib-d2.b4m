@@ -2,6 +2,7 @@
 
 theory integer <<< "std/integer.b4m"
 theory real <<< "std/real.b4m"
+theory set_monoid <<< "std/set/monoid.b4m"
 theory complex <<< "std/complex.b4m"
 
 // `Valuation.map_zero`, `Valuation.map_one`: a valuation takes 0 to 0 and 1 to 1
@@ -383,9 +384,15 @@ hole aSnocSequenceAgreesWithTheOriginalOnTheEarlierIndices cites "std/function/s
   aSnocSequenceAgreesWithTheOriginalOnTheEarlierIndicesHolds()
 
 // `Fin.sum_univ_castSucc`: the sum over Fin (n + 1) is the sum over Fin n of the earlier terms plus the last
-// opaque: std sets, finite sums and sequences are over one ambient element sort or the naturals; the statement ranges over arbitrary finite index types; sums over Fin (n + 1) in an arbitrary additive commutative monoid
+// restated-specialized: the sum is the finite sum of the commutative monoid of `std/set/monoid.b4m`; `Fin n` is the segment of the first n numerals, the index i of f i is the numeral i, and the last index of Fin (n + 1) is the numeral n
+// general form: for any additive commutative monoid M, n : ℕ and f : Fin (n + 1) → M, ∑ i, f i = ∑ i : Fin n, f (Fin.castSucc i) + f (Fin.last n)
 
-pred aSumOverASuccessorRangeSplitsOffTheLastTermHolds()
+macro aSumOverASuccessorRangeSplitsOffTheLastTermHolds =
+  forall n: set_monoid.Nat; forall f: set_monoid.Family;
+    set_monoid.isFinite(set_monoid.segment(set_monoid.succ(n))) ->
+    set_monoid.isFinite(set_monoid.segment(n)) ->
+    set_monoid.setSum(set_monoid.segment(set_monoid.succ(n)), f) =
+      set_monoid.op(set_monoid.setSum(set_monoid.segment(n), f), set_monoid.valueAt(f, set_monoid.numeral(n)))
 
 hole aSumOverASuccessorRangeSplitsOffTheLastTerm cites "std/ring/sum.b4m:aSumOverASuccessorRangeSplitsOffTheLastTerm":
   aSumOverASuccessorRangeSplitsOffTheLastTermHolds()

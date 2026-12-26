@@ -1,6 +1,7 @@
 // examples/grh-lean/2b4m/mathlib-e2.b4m — the Mathlib results the proofs of the `lib/{siegel-weil,shimura,cm,padic-hodge,adelic}` holes use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
 theory real <<< "std/real.b4m"
+theory real_sum <<< "std/set/monoid/real.b4m"
 theory complex <<< "std/complex.b4m"
 theory topology <<< "std/topology.b4m"
 theory collection <<< "std/collection.b4m"
@@ -390,9 +391,21 @@ hole theSquareRootOfANonnegativeNumberIsBoundedByTheNumberExactlyWhenTheSquareIs
   theSquareRootOfANonnegativeNumberIsBoundedByTheNumberExactlyWhenTheSquareIsBoundedHolds()
 
 // `Finset.prod_le_prod_of_subset_of_le_one₀`: a product over a subset of factors in [0,1] is at least the product over the superset
-// opaque: a finite product of reals over a subset of an index set (std has the product of the first k entries of a sequence, and the sum of a finite set only in a commutative monoid)
+// restated-specialized: the carrier is ℝ, the finite product is the finite product over a finite set of elements of `std/set/monoid/real.b4m`
+// general form: for any ordered commutative semiring R, finsets s ⊆ t and f : ι → R with 0 ≤ f i for i ∈ t and f i ≤ 1 for i ∈ t \ s, ∏ i ∈ t, f i ≤ ∏ i ∈ s, f i
 
-pred aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotoneHolds()
+macro aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotoneHolds =
+  forall A, B: real_sum.Set; forall f: real_sum.RealMap;
+    real_sum.isFinite(A) ->
+    real_sum.isFinite(B) ->
+    monoid_sum.subset(A, B) ->
+    (forall a: real_sum.Element;
+       monoid_sum.member(a, B) -> real.lessOrEqual(real.ZERO, real_sum.valueAt(f, a))) ->
+    (forall a: real_sum.Element;
+       monoid_sum.member(a, B) ->
+       (not monoid_sum.member(a, A)) ->
+       real.lessOrEqual(real_sum.valueAt(f, a), real.ONE)) ->
+    real.lessOrEqual(real_sum.setProduct(B, f), real_sum.setProduct(A, f))
 
 hole aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotone cites "std/ring/sum.b4m:aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotone":
   aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotoneHolds()

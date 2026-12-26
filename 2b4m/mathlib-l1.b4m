@@ -12,6 +12,8 @@ theory heine_borel <<< "std/real/heine-borel.b4m"
 theory std_real <<< "std/real.b4m"
 theory quotient <<< "std/ring/module/quotient.b4m"
 theory characteristic <<< "std/ring/characteristic.b4m"
+theory set_monoid <<< "std/set/monoid.b4m"
+theory ring_sum <<< "std/set/monoid/ring.b4m"
 
 // `Nat.card_congr`: if α and β are in bijection then Nat.card α = Nat.card β
 // opaque: Nat.card of a type, a totalizing cardinality (std states hasSize of sets in bijection)
@@ -412,9 +414,18 @@ hole aNonzeroPolynomialOverAnInfiniteDomainDoesNotVanishAtEveryPoint cites "std/
   aNonzeroPolynomialOverAnInfiniteDomainDoesNotVanishAtEveryPointHolds()
 
 // `finprod_ne_zero, Finset.prod_eq_zero_iff`: in a domain a finite product is nonzero iff every factor is nonzero
-// opaque: a finite product in the multiplication of a domain (std/set/monoid.b4m sums one abstract commutative monoid, not a ring's multiplication)
+// restated-specialized: the domain is std's one commutative ring of `std/set/monoid/ring.b4m`, nontrivial and without zero divisors by hypothesis; the product is the finite product over a finite set of elements
+// general form: for any commutative monoid with zero M₀ that is nontrivial with no zero divisors, a finset s and f : ι → M₀, ∏ i ∈ s, f i ≠ 0 ↔ ∀ i ∈ s, f i ≠ 0
 
-pred aFiniteProductIsNonzeroExactlyWhenEachFactorIsNonzeroHolds()
+macro aFiniteProductIsNonzeroExactlyWhenEachFactorIsNonzeroHolds =
+  ring_sum.ONE_RING != ring_sum.ZERO_RING ->
+  (forall x, y: ring_sum.Ring;
+     ring_sum.mulRing(x, y) = ring_sum.ZERO_RING -> (x = ring_sum.ZERO_RING or y = ring_sum.ZERO_RING)) ->
+  forall A: ring_sum.Set; forall f: ring_sum.RingMap;
+    ring_sum.isFinite(A) ->
+    (ring_sum.setProduct(A, f) != ring_sum.ZERO_RING iff
+     (forall a: ring_sum.Element;
+        set_monoid.member(a, A) -> ring_sum.valueAt(f, a) != ring_sum.ZERO_RING))
 
 hole aFiniteProductIsNonzeroExactlyWhenEachFactorIsNonzero cites "std/ring/integral-domain.b4m:aFiniteProductIsNonzeroExactlyWhenEachFactorIsNonzero":
   aFiniteProductIsNonzeroExactlyWhenEachFactorIsNonzeroHolds()

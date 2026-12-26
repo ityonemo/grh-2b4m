@@ -4,6 +4,7 @@
 theory local_duality <<< "lib/class-field/local-duality.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
+theory ring_sum <<< "std/set/monoid/ring.b4m"
 theory integer <<< "std/integer.b4m"
 theory group <<< "std/group.b4m"
 theory analytic <<< "std/real/exp/analytic.b4m"
@@ -324,9 +325,18 @@ hole theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries cite
   theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntriesHolds()
 
 // `aFiniteProductIsZeroExactlyWhenSomeFactorIsZero`: a finite product in a ring with no zero divisors is zero exactly when one of its factors is (`Finset.prod_eq_zero_iff`)
-// opaque: the finite product of a ring over a finite set; std/set/monoid.b4m sums an abstract commutative monoid, with no model at a ring's multiplication, whose zero is not the identity of the monoid
+// restated-specialized: the ring is std's one commutative ring of `std/set/monoid/ring.b4m`, nontrivial and without zero divisors by hypothesis; the product is the finite product over a finite set of elements
+// general form: for any commutative monoid with zero M₀ that is nontrivial with no zero divisors, a finset s and f : ι → M₀, ∏ i ∈ s, f i = 0 ↔ ∃ i ∈ s, f i = 0
 
-pred aFiniteProductIsZeroExactlyWhenSomeFactorIsZeroHolds()
+macro aFiniteProductIsZeroExactlyWhenSomeFactorIsZeroHolds =
+  ring_sum.ONE_RING != ring_sum.ZERO_RING ->
+  (forall x, y: ring_sum.Ring;
+     ring_sum.mulRing(x, y) = ring_sum.ZERO_RING -> (x = ring_sum.ZERO_RING or y = ring_sum.ZERO_RING)) ->
+  forall A: ring_sum.Set; forall f: ring_sum.RingMap;
+    ring_sum.isFinite(A) ->
+    (ring_sum.setProduct(A, f) = ring_sum.ZERO_RING iff
+     (exists a: ring_sum.Element;
+        set_monoid.member(a, A) and ring_sum.valueAt(f, a) = ring_sum.ZERO_RING))
 
 hole aFiniteProductIsZeroExactlyWhenSomeFactorIsZero cites "std/ring/product.b4m:aFiniteProductIsZeroExactlyWhenSomeFactorIsZero":
   aFiniteProductIsZeroExactlyWhenSomeFactorIsZeroHolds()
