@@ -11,6 +11,7 @@ theory topology <<< "std/topology.b4m"
 theory heine_borel <<< "std/real/heine-borel.b4m"
 theory std_real <<< "std/real.b4m"
 theory quotient <<< "std/ring/module/quotient.b4m"
+theory characteristic <<< "std/ring/characteristic.b4m"
 
 // `Nat.card_congr`: if α and β are in bijection then Nat.card α = Nat.card β
 // opaque: Nat.card of a type, a totalizing cardinality (std states hasSize of sets in bijection)
@@ -79,9 +80,13 @@ hole aSubsetOfASubtypeIsDenseExactlyWhenItsImageDensifiesTheAmbientSubset cites 
   aSubsetOfASubtypeIsDenseExactlyWhenItsImageDensifiesTheAmbientSubsetHolds()
 
 // `Nat.cast_ne_zero`: in a ring of characteristic zero, (n : R) ≠ 0 ↔ n ≠ 0
-// opaque: the natural-number cast into a ring and CharZero (std has no characteristic or Nat.cast)
+// restated-specialized: the ring is std's one commutative ring with its natural-number embedding; `CharZero` is the characteristic of std's `hasCharacteristic`, equal to zero
+// general form: for any additive monoid with one R with `CharZero R` and n : ℕ, (n : R) ≠ 0 ↔ n ≠ 0
 
-pred aNonzeroNaturalNumberIsNonzeroInARingOfCharacteristicZeroHolds()
+macro aNonzeroNaturalNumberIsNonzeroInARingOfCharacteristicZeroHolds =
+  characteristic.hasCharacteristic(characteristic.ZERO_NAT) ->
+  forall n: characteristic.Nat;
+    (characteristic.embedNat(n) != characteristic.ZERO) iff (n != characteristic.ZERO_NAT)
 
 hole aNonzeroNaturalNumberIsNonzeroInARingOfCharacteristicZero cites "std/ring/characteristic.b4m:aNonzeroNaturalNumberIsNonzeroInARingOfCharacteristicZero":
   aNonzeroNaturalNumberIsNonzeroInARingOfCharacteristicZeroHolds()

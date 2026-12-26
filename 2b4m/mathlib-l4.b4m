@@ -2,6 +2,11 @@
 // `new/{trace,exchange,filling,realplace}`. Each result is a nullary predicate quoting the statement and a
 // hole citing the std theorem it becomes, or the mirror that has to state it. The std targets are listed in `GAPS.md` Part 2.
 
+theory peano <<< "std/peano.b4m"
+theory real <<< "std/real.b4m"
+theory set_monoid <<< "std/set/monoid.b4m"
+theory real_sum <<< "std/set/monoid/real.b4m"
+
 // Mathlib `strictAnti_nat_of_succ_lt`. A sequence f : ℕ → α into a preorder with f (n + 1) < f n
 // for every n is strictly decreasing: i < j gives f j < f i.
 // opaque: the vocabulary of the quoted Lean statement
@@ -40,9 +45,17 @@ hole aProductWithAllButOneFactorTrivialIsThatFactor cites "std/monoid/product.b4
 
 // Mathlib `Finset.prod_eq_prod_Ico_succ_bot`. For a < b, ∏ k ∈ Ico a b, f k = f a * ∏ k ∈ Ico (a +
 // 1) b, f k.
-// opaque: Finset, finite products over a Finset, Finset.prod_eq_prod_Ico_succ_bot
+// restated-specialized: the finite product is the finite sum of the commutative monoid of `std/set/monoid.b4m` at its operation; the index n of f n is the numeral n and `Ico a b` is the segment below b without the segment below a
+// general form: for any commutative monoid M, f : ℕ → M and a < b, ∏ k ∈ Ico a b, f k = f a * ∏ k ∈ Ico (a + 1) b, f k
 
-pred aProductOverAnIntervalSplitsOffItsFirstFactorStatement()
+macro aProductOverAnIntervalSplitsOffItsFirstFactorStatement =
+  forall a, b: set_monoid.Nat; forall f: set_monoid.Family;
+    set_monoid.lessThan(a, b) ->
+    set_monoid.isFinite(set_monoid.difference(set_monoid.segment(b), set_monoid.segment(a))) ->
+    set_monoid.isFinite(set_monoid.difference(set_monoid.segment(b), set_monoid.segment(set_monoid.succ(a)))) ->
+    set_monoid.setSum(set_monoid.difference(set_monoid.segment(b), set_monoid.segment(a)), f) =
+      set_monoid.op(set_monoid.valueAt(f, set_monoid.numeral(a)),
+        set_monoid.setSum(set_monoid.difference(set_monoid.segment(b), set_monoid.segment(set_monoid.succ(a))), f))
 
 hole aProductOverAnIntervalSplitsOffItsFirstFactor cites "std/monoid/product.b4m:aProductOverAnIntervalSplitsOffItsFirstFactor":
   aProductOverAnIntervalSplitsOffItsFirstFactorStatement()
@@ -168,9 +181,17 @@ hole theLogarithmOfARealAtLeastOneIsNonnegative cites "std/real/exp/analytic.b4m
   theLogarithmOfARealAtLeastOneIsNonnegativeStatement()
 
 // Mathlib `Finset.prod_range_reflect`. ∏ j ∈ range n, f (n - 1 - j) = ∏ j ∈ range n, f j.
-// opaque: Finset, finite products over a Finset, Finset.prod_range_reflect
+// restated-specialized: the finite product is the finite sum of the commutative monoid of `std/set/monoid.b4m` at its operation; the index j of f j is the numeral j, and the reflected family g has the value of f at k at j whenever j + (k + 1) = n
+// general form: for any commutative monoid M and f : ℕ → M, ∏ j ∈ range n, f (n - 1 - j) = ∏ j ∈ range n, f j
 
-pred aProductOverAReflectedRangeIsTheProductOverTheRangeStatement()
+macro aProductOverAReflectedRangeIsTheProductOverTheRangeStatement =
+  forall n: set_monoid.Nat; forall f, g: set_monoid.Family;
+    set_monoid.isFinite(set_monoid.segment(n)) ->
+    (forall j, k: set_monoid.Nat;
+       set_monoid.lessThan(j, n) ->
+       peano.add(j, set_monoid.succ(k)) = n ->
+       set_monoid.valueAt(g, set_monoid.numeral(j)) = set_monoid.valueAt(f, set_monoid.numeral(k))) ->
+    set_monoid.setSum(set_monoid.segment(n), g) = set_monoid.setSum(set_monoid.segment(n), f)
 
 hole aProductOverAReflectedRangeIsTheProductOverTheRange cites "std/monoid/product.b4m:aProductOverAReflectedRangeIsTheProductOverTheRange":
   aProductOverAReflectedRangeIsTheProductOverTheRangeStatement()
@@ -185,9 +206,23 @@ hole theProductOfTheSuccessorsBelowANumberIsItsFactorial cites "std/monoid/produ
 
 // Mathlib `Finset.prod_congr_of_eq_on_inter`. If f = g on s₁ ∩ s₂, f x = 1 for x ∈ s₁ \ s₂ and g x
 // = 1 for x ∈ s₂ \ s₁, then ∏ s₁ f = ∏ s₂ g.
-// opaque: Finset, finite products over a Finset, Finset.prod_congr_of_eq_on_inter
+// restated-specialized: the finite products are finite sums of the commutative monoid of `std/set/monoid.b4m` at its operation, over finite sets of its elements; the identity is `E`
+// general form: for any commutative monoid M, finsets s₁ s₂ and f g : ι → M, ∏ x ∈ s₁, f x = ∏ x ∈ s₂, g x under the three hypotheses quoted above
 
-pred aProductOverTwoSetsWhoseFactorsAgreeOnTheIntersectionAgreesStatement()
+macro aProductOverTwoSetsWhoseFactorsAgreeOnTheIntersectionAgreesStatement =
+  forall A, B: set_monoid.Set; forall f, g: set_monoid.Family;
+    set_monoid.isFinite(A) ->
+    set_monoid.isFinite(B) ->
+    (forall a: set_monoid.Element;
+       set_monoid.member(a, set_monoid.intersection(A, B)) ->
+       set_monoid.valueAt(f, a) = set_monoid.valueAt(g, a)) ->
+    (forall a: set_monoid.Element;
+       set_monoid.member(a, set_monoid.difference(A, B)) ->
+       set_monoid.valueAt(f, a) = set_monoid.E) ->
+    (forall a: set_monoid.Element;
+       set_monoid.member(a, set_monoid.difference(B, A)) ->
+       set_monoid.valueAt(g, a) = set_monoid.E) ->
+    set_monoid.setSum(A, f) = set_monoid.setSum(B, g)
 
 hole aProductOverTwoSetsWhoseFactorsAgreeOnTheIntersectionAgrees cites "std/monoid/product.b4m:aProductOverTwoSetsWhoseFactorsAgreeOnTheIntersectionAgrees":
   aProductOverTwoSetsWhoseFactorsAgreeOnTheIntersectionAgreesStatement()
@@ -253,17 +288,31 @@ hole twiceAProductIsAtMostTheSumOfTheSquaresWeighted cites "std/field/ordering.b
   twiceAProductIsAtMostTheSumOfTheSquaresWeightedStatement()
 
 // Mathlib `Finset.sum_add_distrib`. ∑ i ∈ s, (f i + g i) = ∑ i ∈ s, f i + ∑ i ∈ s, g i.
-// opaque: Finset, finite sums over a Finset, Finset.sum_add_distrib
+// restated-specialized: the index set is a finite set of elements of the one fixed commutative monoid of `std/set/monoid.b4m`, whose finite sum is read at its operation; the combined family is given by its values
+// general form: for any type ι, any additive commutative monoid M, a finset s of ι and f g : ι → M, ∑ i ∈ s, (f i + g i) = ∑ i ∈ s, f i + ∑ i ∈ s, g i.
 
-pred aSumOfSumsIsTheSumOfTheSumsStatement()
+macro aSumOfSumsIsTheSumOfTheSumsStatement =
+  forall A: set_monoid.Set; forall f, g, total: set_monoid.Family;
+    set_monoid.isFinite(A) ->
+    (forall a: set_monoid.Element;
+       set_monoid.member(a, A) ->
+       set_monoid.valueAt(total, a) =
+         set_monoid.op(set_monoid.valueAt(f, a), set_monoid.valueAt(g, a))) ->
+    set_monoid.setSum(A, total) = set_monoid.op(set_monoid.setSum(A, f), set_monoid.setSum(A, g))
 
 hole aSumOfSumsIsTheSumOfTheSums cites "std/ring/sum.b4m:aSumOfSumsIsTheSumOfTheSums":
   aSumOfSumsIsTheSumOfTheSumsStatement()
 
 // Mathlib `Finset.prod_pos`. If f i > 0 for every i ∈ s then 0 < ∏ i ∈ s, f i.
-// opaque: Finset, finite products over a Finset, Finset.prod_pos
+// restated-specialized: the carrier is ℝ, the finite product is the finite product over a finite set of elements of `std/set/monoid/real.b4m`
+// general form: for any ordered commutative semiring R (nontrivial), a finset s and f : ι → R with 0 < f i for every i ∈ s, 0 < ∏ i ∈ s, f i
 
-pred aProductOfPositivesIsPositiveStatement()
+macro aProductOfPositivesIsPositiveStatement =
+  forall A: real_sum.Set; forall f: real_sum.RealMap;
+    real_sum.isFinite(A) ->
+    (forall a: real_sum.Element;
+       set_monoid.member(a, A) -> real.lessThan(real.ZERO, real_sum.valueAt(f, a))) ->
+    real.lessThan(real.ZERO, real_sum.setProduct(A, f))
 
 hole aProductOfPositivesIsPositive cites "std/monoid/product.b4m:aProductOfPositivesIsPositive":
   aProductOfPositivesIsPositiveStatement()
