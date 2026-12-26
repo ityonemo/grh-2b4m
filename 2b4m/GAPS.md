@@ -395,6 +395,8 @@ one in std, its placeholder becomes an alias and its entry here is deleted.
 
 The std cites in the tree name 299 results in 115 std files; 48 of those files exist now and 67 are files std has yet to create. In the 48 existing files only `killedIffOrderDivides` (`std/group/order.b4m`) is stated; it is in std vocabulary while the hole states the opaque Mathlib form, so it stays a cite until the placeholder is re-expressed over std's statement. Every other cite is still a std need; an entry leaves the table when its result is proved in std and its hole becomes an alias.
 
+Reconciliation pass 0 (std wave 0: finite sums and products, topology and filters, subgroup index, roots of unity, characteristic and Frobenius, submodule spans, choice): 20 opaque predicates became macros over std's sorts (the finite-sum and product lemmas of `mathlib-{l4,e6,e5,e3,e2,d2,l5}.b4m`, ring sums and the zero-divisor product laws of `mathlib-{f6,l1}.b4m`, characteristic zero, the primitive root under an injective homomorphism in `mathlib-{m5,d7}.b4m`, and the factorial, pi and square-root bundle of `mathlib-d4.b4m`). Their holes keep the std cite, so the `cites "std/` count is 2518 before and after, and the `Holds(` line count (`grep -rn 'Holds(' examples/grh-lean/2b4m | wc -l`) fell from 41122 to 41108. A restated hole stays a std need until std proves the statement, so the rows below are unchanged. `AUDIT.md` "Reconciliation pass 0" lists the restated statements and, with the difference in each, the statements left opaque.
+
 ### Definitions
 
 | Mathlib | placeholder | meaning | std target | used by |

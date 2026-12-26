@@ -403,9 +403,25 @@ hole theCurryingOfAFunctionOnAProductIsALinearEquivalence cites "std/ring/module
   theCurryingOfAFunctionOnAProductIsALinearEquivalenceHolds()
 
 // `Finset.sum_prod_type`: a sum over a product type is the iterated sum over the factors
-// opaque: a sum indexed by pairs of elements; std/set/monoid.b4m sums over sets of one element sort, with no pair index
+// restated-specialized: the sum is the finite sum of the commutative ring of `std/set/monoid/ring.b4m`; the product index is a set of elements that has the two projections `first` and `second` onto the finite sets A and B, and the iterated sum is given by the row sums
+// general form: for any additive commutative monoid M, finsets s, t and f : α × β → M, ∑ x ∈ s ×ˢ t, f x = ∑ x ∈ s, ∑ y ∈ t, f (x, y)
 
-pred aSumOverAProductIndexIsTheIteratedSumHolds()
+macro aSumOverAProductIndexIsTheIteratedSumHolds =
+  forall A, B, Product: ring_sum.Set; forall first, second: ring_sum.Fn;
+  forall f, row_sums: ring_sum.RingMap;
+    ring_sum.isFinite(A) ->
+    ring_sum.isFinite(B) ->
+    ring_sum.isProductOf(Product, A, B, first, second) ->
+    (forall x: ring_sum.Element;
+       set_monoid.member(x, A) ->
+       exists row_terms: ring_sum.RingMap;
+         (forall entry: ring_sum.Element;
+            set_monoid.member(entry, Product) ->
+            ring_sum.apply(first, entry) = x ->
+            ring_sum.valueAt(f, entry) = ring_sum.valueAt(row_terms, ring_sum.apply(second, entry))) and
+         ring_sum.hasSetSum(B, row_terms, ring_sum.valueAt(row_sums, x))) ->
+    exists sum_value: ring_sum.Ring;
+      ring_sum.hasSetSum(Product, f, sum_value) and ring_sum.hasSetSum(A, row_sums, sum_value)
 
 hole aSumOverAProductIndexIsTheIteratedSum cites "std/data/finset.b4m:aSumOverAProductIndexIsTheIteratedSum":
   aSumOverAProductIndexIsTheIteratedSumHolds()

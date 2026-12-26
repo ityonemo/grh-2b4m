@@ -2,6 +2,11 @@
 // `lib/{general,gln,local-gl,discrete-series}`. Each result is a nullary predicate quoting the Mathlib statement
 // and a hole citing the std theorem it becomes. The std targets are listed in `GAPS.md` Part 2.
 
+theory peano <<< "std/peano.b4m"
+theory real <<< "std/real.b4m"
+theory sqrt <<< "std/real/sqrt.b4m"
+theory pi <<< "std/real/trig/pi.b4m"
+
 // Mathlib `Finset.sum_comm`. For finite index sets s and t and a function f on pairs, the sum over s of the sum over t of f equals the sum over t of the sum over s of f.
 // opaque: Finset, Finset.sum_comm
 
@@ -59,9 +64,13 @@ hole aSurjectionOntoAFiniteTypeBoundsItsCardinalityAndASigmaTypeCountsBySummingT
   aSurjectionOntoAFiniteTypeBoundsItsCardinalityAndASigmaTypeCountsBySummingTheFibresStatement()
 
 // Mathlib `Nat.factorial_le_pow, Real.two_le_pi, Real.sqrt_le_self_iff`. n! ≤ n^n for a natural number n, 2 ≤ π, and √x ≤ x for x ≥ 1.
-// opaque: Nat, Real, Nat.factorial_le_pow, Real.sqrt_le_self_iff, Real.two_le_pi
-
-pred aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostItStatement()
+macro aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostItStatement =
+  (forall n: peano.Nat; peano.lessOrEqual(peano.factorial(n), peano.power(n, n))) and
+  real.lessOrEqual(real.TWO, pi.pi()) and
+  (forall x: real.Real;
+     real.lessOrEqual(real.ONE, x) ->
+     real.lessOrEqual(real.ZERO, x) ->
+     real.lessOrEqual(sqrt.sqrt(x), x))
 
 hole aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostIt cites "std/real/pi.b4m:aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostIt":
   aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostItStatement()
