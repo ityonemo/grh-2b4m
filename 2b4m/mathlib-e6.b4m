@@ -1127,7 +1127,7 @@ macro aContinuousFunctionTendsToItsValueAtThePointAndTheComapOfAFilterTendsToThe
   (forall l: topology_map.Filter; forall m: topology_map.PointFilter;
      topology_map.tendstoMap(l, m) iff
      (forall B: topology_map.PointSet;
-        topology_map.inPointFilter(B, m) ->
+        topology_map.inFilter(B, m) ->
         topology_map.inFilter(topology_map.preimageUnderPointSet(B), l)))
 
 hole aContinuousFunctionTendsToItsValueAtThePointAndTheComapOfAFilterTendsToTheFilter cites "std/topology/filter.b4m:aContinuousFunctionTendsToItsValueAtThePointAndTheComapOfAFilterTendsToTheFilter":
