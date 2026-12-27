@@ -1,6 +1,7 @@
 // Mathlib needs of the f5 mirrors (new/{realplace,seesaw,forms,data,endgame}): each hole states one Mathlib lemma group and cites its std row.
 
 theory peano <<< "std/peano.b4m"
+theory vec_dot <<< "std/vec/dot.b4m"
 theory real <<< "std/real.b4m"
 theory complex <<< "std/complex.b4m"
 theory set_monoid <<< "std/set/monoid.b4m"
@@ -202,12 +203,21 @@ hole aSubmoduleIsClosedUnderFiniteSumsAndScalarMultiples cites "std/ring/module.
   aSubmoduleIsClosedUnderFiniteSumsAndScalarMultiplesHolds()
 
 // `dotProduct_comm`: the dot product of two vectors is commutative
-// opaque: dotProduct_comm
 
-pred theDotProductOfTwoVectorsIsCommutativeHolds()
+// restated-specialized: the vectors are std's vectors that carry their length, over one commutative scalar ring, and the one index type of the Lean statement is the equality of the two lengths
+// general form: for a commutative multiplication and an additive commutative monoid, v ⬝ᵥ w = w ⬝ᵥ v for v w : m → α
 
-hole theDotProductOfTwoVectorsIsCommutative cites "std/matrix.b4m:theDotProductOfTwoVectorsIsCommutative":
-  theDotProductOfTwoVectorsIsCommutativeHolds()
+macro theDotProductOfTwoVectorsIsCommutativeHolds =
+  forall first: vec_dot.Vec; forall second: vec_dot.Vec;
+    vec_dot.len(first) = vec_dot.len(second) ->
+    vec_dot.dot(first, second) = vec_dot.dot(second, first)
+
+theorem theDotProductOfTwoVectorsIsCommutative: theDotProductOfTwoVectorsIsCommutativeHolds()
+proof
+  @conclusion |
+    theDotProductOfTwoVectorsIsCommutativeHolds()
+    [using theory(vec_dot) dotIsCommutative]
+qed
 
 // `Matrix.conjTranspose_mul`, `Units.mul_inv`: the conjugate transpose of a product reverses the product and a unit times its inverse is one
 // opaque: Matrix.conjTranspose_mul, Units.mul_inv

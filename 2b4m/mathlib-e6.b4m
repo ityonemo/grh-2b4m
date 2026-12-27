@@ -3,6 +3,9 @@
 // use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
 theory field_splitting <<< "std/field/polynomial/splitting.b4m"
+theory ideal_span <<< "std/ring/ideal/span.b4m"
+theory ideal_quotient <<< "std/ring/ideal/quotient.b4m"
+theory cyclotomic_prime <<< "std/field/polynomial/cyclotomic/prime.b4m"
 theory frame_action <<< "lib/adelic/frame-action.b4m"
 theory coprime_valuation <<< "lib/adelic/coprime-valuation.b4m"
 theory idele_hilbert90 <<< "lib/adelic/idele-hilbert90.b4m"
@@ -288,12 +291,22 @@ hole anElementIsKilledByAScalarExactlyWhenItLiesInTheTorsionBySubmodule cites "s
   anElementIsKilledByAScalarExactlyWhenItLiesInTheTorsionBySubmoduleHolds()
 
 // `Submodule.IsPrincipal.mem_iff_eq_smul_generator`: x lies in a principal ideal exactly when x is a scalar multiple of the generator
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred anElementOfAPrincipalIdealIsAMultipleOfItsGeneratorHolds()
+// restated-specialized: the ideal is the principal ideal of std's one ambient commutative ring; divisibility is the existence of a cofactor
+// general form: for a commutative ring R and a x : R, x ∈ span {a} ↔ a ∣ x
 
-hole anElementOfAPrincipalIdealIsAMultipleOfItsGenerator cites "std/ring/ideal/principal.b4m:anElementOfAPrincipalIdealIsAMultipleOfItsGenerator":
+macro anElementOfAPrincipalIdealIsAMultipleOfItsGeneratorHolds =
+  forall a, x: ideal_span.Ring;
+    ideal_span.inIdeal(x, ideal_span.principal(a)) iff
+    (exists b: ideal_span.Ring; x = ideal_span.mul(a, b))
+
+theorem anElementOfAPrincipalIdealIsAMultipleOfItsGenerator:
   anElementOfAPrincipalIdealIsAMultipleOfItsGeneratorHolds()
+proof
+  @conclusion |
+    anElementOfAPrincipalIdealIsAMultipleOfItsGeneratorHolds()
+    [using theory(ideal_span) anElementLiesInAPrincipalIdealExactlyWhenItIsAMultipleOfTheGenerator]
+qed
 
 // `isValuationPair_top`: [Lean: lemma isValuationPair_top [IsDomain A] [ValuationRing A] : @IsValuationPair A _ ⊤]
 // opaque: the vocabulary of the quoted Lean statement
@@ -350,12 +363,24 @@ hole aVectorIsOrthogonalToAFamilyExactlyWhenTheDotProductIsZero cites "std/ring/
   aVectorIsOrthogonalToAFamilyExactlyWhenTheDotProductIsZeroHolds()
 
 // `Ideal.Quotient.eq_zero_iff_dvd`: the class of an element in the quotient by the ideal spanned by a is zero exactly when a divides it
-// opaque: std lacks the quotient ring by an ideal of an arbitrary commutative ring as a quantified object
 
-pred anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesItHolds()
+// restated-specialized: the quotient is std's quotient of one ambient commutative ring by its one modulus, which is the principal ideal of the generator; divisibility is the existence of a cofactor
+// general form: for a commutative ring R and a : R, the class of x in R / (a) is zero exactly when a ∣ x
 
-hole anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesIt cites "std/ring/ideal/quotient.b4m:anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesIt":
+macro anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesItHolds =
+  forall a: ideal_quotient.Ring;
+    ideal_quotient.MODULUS = ideal_quotient.principal(a) ->
+    forall b: ideal_quotient.Ring;
+      ideal_quotient.cls(b) = ideal_quotient.ZERO_QUOT iff
+      (exists c: ideal_quotient.Ring; b = ideal_quotient.mul(a, c))
+
+theorem anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesIt:
   anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesItHolds()
+proof
+  @conclusion |
+    anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesItHolds()
+    [using theory(ideal_quotient) anElementOfTheQuotientByAPrincipalIdealIsZeroExactlyWhenTheGeneratorDividesIt]
+qed
 
 // `IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_eq_top_iff`: the additive valuation of a product is the sum of the valuations and is infinite exactly at zero
 // opaque: the vocabulary of the quoted Mathlib statement
@@ -665,12 +690,31 @@ hole aProductOfNonnegativeTermsIsMonotoneInTheTerms cites "std/order/finset.b4m:
   aProductOfNonnegativeTermsIsMonotoneInTheTermsHolds()
 
 // `Polynomial.eval_one_cyclotomic_prime_pow, Polynomial.cyclotomic_eq_prod_X_sub_primitiveRoots`: the cyclotomic polynomial of order p^(m+1) evaluated at one is p, and it is the product of x minus the primitive roots
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRootsHolds()
+// restated-specialized: a field with a primitive root of the prime order, whose cyclotomic polynomial is std's product of the linear factors X - root^j, evaluated at one
+// restated-partial: the evaluation at one is stated; the factorisation over the primitive roots is the definition of std's product
+// lost: the prime power p^(m+1), taken at the exponent one
+// general form: Φ_(p^(m+1))(1) = p, and Φ_n is the product of X - ζ over the primitive n-th roots ζ
 
-hole theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRoots cites "std/polynomial/cyclotomic.b4m:theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRoots":
+macro theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRootsHolds =
+  forall root: cyclotomic_prime.Field; forall p: cyclotomic_prime.Nat;
+    cyclotomic_prime.lessThanNat(cyclotomic_prime.ONE_NAT, p) ->
+    (forall j: cyclotomic_prime.Nat;
+       j != cyclotomic_prime.ZERO_NAT ->
+       cyclotomic_prime.lessThanNat(j, p) ->
+       cyclotomic_prime.gcdNat(j, p) = cyclotomic_prime.ONE_NAT) ->
+    cyclotomic_prime.isAPrimitiveRoot(root, p) ->
+    cyclotomic_prime.evaluate(cyclotomic_prime.cyclotomicProduct(root, p, p),
+      cyclotomic_prime.ONE_FIELD) =
+      cyclotomic_prime.naturalInField(p)
+
+theorem theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRoots:
   theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRootsHolds()
+proof
+  @conclusion |
+    theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRootsHolds()
+    [using theory(cyclotomic_prime) theCyclotomicPolynomialOfAPrimeOrderEvaluatesAtOneToThePrime]
+qed
 
 // `Polynomial.card_primitiveRoots, Polynomial.mem_primitiveRoots, IsOfFinOrder.norm_eq_one, isPrimitiveRoot_iff`: the primitive roots of order n number the totient of n and each has finite order and norm one
 // opaque: the vocabulary of the quoted Mathlib statement

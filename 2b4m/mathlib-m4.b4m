@@ -23,8 +23,12 @@ macro divisibilityIsTransitiveHolds =
   forall a, b, c: divisibility.Divisible;
     divisibility.divides(a, b) -> divisibility.divides(b, c) -> divisibility.divides(a, c)
 
-hole divisibilityIsTransitive cites "std/ring/divisibility.b4m:divisibilityIsTransitive":
-  divisibilityIsTransitiveHolds()
+theorem divisibilityIsTransitive: divisibilityIsTransitiveHolds()
+proof
+  @conclusion |
+    divisibilityIsTransitiveHolds()
+    [using theory(divisibility) dividesTransitive]
+qed
 
 // `IsCyclotomicExtension.zeta_spec`, `IsPrimitiveRoot.toInteger_isPrimitiveRoot`: the chosen root ζ of a cyclotomic extension of order n is a primitive n-th root of unity, and so is its image in the ring of integers
 // opaque: IsCyclotomicExtension.zeta, IsPrimitiveRoot, ring of integers of a number field

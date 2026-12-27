@@ -10,6 +10,7 @@ theory groups <<< "lib/general/groups.b4m"
 theory integral_away <<< "new/seesaw/integral-away.b4m"
 theory algebra <<< "lib/general/algebra.b4m"
 theory complex_root <<< "std/complex/root-of-unity.b4m"
+theory dedekind <<< "std/field/automorphism/dedekind.b4m"
 theory construction <<< "lib/weil/construction.b4m"
 theory theta <<< "lib/discrete-series/theta.b4m"
 theory crystalline <<< "lib/padic-hodge/crystalline.b4m"
@@ -306,12 +307,27 @@ hole theTraceOfAMatrixPowerOverAnAlgebraicallyClosedFieldIsTheSumOfTheRootPowers
   theTraceOfAMatrixPowerOverAnAlgebraicallyClosedFieldIsTheSumOfTheRootPowersOfItsCharacteristicPolynomialHolds()
 
 // `linearIndependent_monoidHom`: distinct monoid homomorphisms from a monoid into a field are linearly independent over the field
-// opaque: the vector space of functions from a monoid to a field, and monoid homomorphisms as objects
 
-pred distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependentHolds()
+// restated-specialized: the monoid is the multiplicative monoid of one ambient field and the homomorphisms are its ring automorphisms, listed by index with the first n entries pairwise different; linear independence is that a combination with coefficients in the field vanishing at every point has every coefficient zero
+// general form: for a monoid G, a field L and distinct monoid homomorphisms f_0, …, f_{n-1} : G →* L, the family is linearly independent over L (linearIndependent_monoidHom)
 
-hole distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependent cites "std/field/character-independence.b4m:distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependent":
+macro distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependentHolds =
+  forall n: dedekind.Nat; forall coefficients: dedekind.ElementSeq;
+  forall listing: dedekind.AutomorphismSeq;
+    dedekind.hasDistinctEntries(listing, n) ->
+    dedekind.hasAutomorphismEntries(listing, n) ->
+    (forall x: dedekind.Element;
+       dedekind.combination(n, coefficients, listing, x) = dedekind.ZERO) ->
+    forall i: dedekind.Nat;
+      dedekind.lessThanNat(i, n) -> dedekind.atElementSeq(coefficients, i) = dedekind.ZERO
+
+theorem distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependent:
   distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependentHolds()
+proof
+  @conclusion |
+    distinctMonoidHomomorphismsIntoAFieldAreLinearlyIndependentHolds()
+    [using theory(dedekind) distinctAutomorphismsAreIndependent]
+qed
 
 // `Polynomial.Splits.eval_eq_prod_roots_of_monic`: a monic split polynomial evaluates at x to the product of x minus its roots
 // opaque: the vocabulary of the quoted statement

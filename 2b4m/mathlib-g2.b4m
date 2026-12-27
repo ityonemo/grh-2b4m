@@ -2,6 +2,8 @@
 // `lib/general/{geometry,measure,groups,analysis,algebra}` use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
 theory std_roots <<< "std/field/polynomial/roots.b4m"
+theory ideal_power <<< "std/ring/ideal/power.b4m"
+theory ideal_product <<< "std/ring/ideal/product.b4m"
 theory mat_algebra <<< "std/mat/algebra.b4m"
 theory linear_algebra <<< "lib/general/linear-algebra.b4m"
 theory normal_generation <<< "lib/shimura/normal-generation.b4m"
@@ -239,12 +241,24 @@ hole theSpanOfASetRaisedToAPowerIsThePowerOfTheSpan cites "std/ring/ideal/span.b
   theSpanOfASetRaisedToAPowerIsThePowerOfTheSpanHolds()
 
 // `mul_mem_mul`: if a ∈ I and b ∈ J then a b ∈ I J
-// opaque: std has no ideal as an object and no product of ideals (an ideal is a single predicate `inIdeal` per theory)
 
-pred aProductOfElementsOfTwoIdealsIsInTheirProductHolds()
+// restated-specialized: the ideals are those of std's one ambient commutative ring
+// general form: for a ring R and ideals I J, a ∈ I → b ∈ J → a b ∈ I J
 
-hole aProductOfElementsOfTwoIdealsIsInTheirProduct cites "std/ring/ideal/product.b4m:aProductOfElementsOfTwoIdealsIsInTheirProduct":
+macro aProductOfElementsOfTwoIdealsIsInTheirProductHolds =
+  forall FirstIdeal: ideal_product.Ideal; forall SecondIdeal: ideal_product.Ideal;
+  forall a, b: ideal_product.Ring;
+    ideal_product.inIdeal(a, FirstIdeal) ->
+    ideal_product.inIdeal(b, SecondIdeal) ->
+    ideal_product.inIdeal(ideal_product.mul(a, b), ideal_product.product(FirstIdeal, SecondIdeal))
+
+theorem aProductOfElementsOfTwoIdealsIsInTheirProduct:
   aProductOfElementsOfTwoIdealsIsInTheirProductHolds()
+proof
+  @conclusion |
+    aProductOfElementsOfTwoIdealsIsInTheirProductHolds()
+    [using theory(ideal_product) aProductOfElementsOfTwoIdealsIsInTheirProduct]
+qed
 
 // `span_mono`: s ⊆ t implies span s ≤ span t
 // lost: sets are listings (std's span is of a listing); s ⊆ t is every entry of the first listing occurring in the second
@@ -1361,12 +1375,22 @@ hole twoElementsOfAHausdorffModuleAreEqualExactlyWhenTheyAreCongruentModEveryPow
   twoElementsOfAHausdorffModuleAreEqualExactlyWhenTheyAreCongruentModEveryPowerHolds()
 
 // `span_singleton_pow`: span {x} ^ n = span {x ^ n}
-// opaque: std has no ideal as an object, no product or power of ideals, and no span of an element as an ideal
 
-pred thePowerOfAPrincipalIdealIsTheIdealOfThePowerHolds()
+// restated-specialized: the ideals are those of std's one ambient commutative ring, the power of an ideal is std's repeated product
+// general form: for a commutative ring R, x : R and n : ℕ, span {x} ^ n = span {x ^ n}
 
-hole thePowerOfAPrincipalIdealIsTheIdealOfThePower cites "std/ring/ideal/principal.b4m:thePowerOfAPrincipalIdealIsTheIdealOfThePower":
+macro thePowerOfAPrincipalIdealIsTheIdealOfThePowerHolds =
+  forall a: ideal_power.Ring; forall n: ideal_power.Nat;
+    ideal_power.power(ideal_power.principal(a), n) =
+      ideal_power.principal(ideal_power.powerRing(a, n))
+
+theorem thePowerOfAPrincipalIdealIsTheIdealOfThePower:
   thePowerOfAPrincipalIdealIsTheIdealOfThePowerHolds()
+proof
+  @conclusion |
+    thePowerOfAPrincipalIdealIsTheIdealOfThePowerHolds()
+    [using theory(ideal_power) thePowerOfAPrincipalIdealIsTheIdealGeneratedByThePower]
+qed
 
 // `SModEq.sub_mem`: x and y are congruent modulo a submodule exactly when x - y lies in it
 

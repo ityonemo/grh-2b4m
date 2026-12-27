@@ -2,6 +2,7 @@
 // each stated as an opaque nullary predicate whose comment quotes the statement.
 
 theory ennreal <<< "std/real/extended-nonnegative.b4m"
+theory ideal_maximal <<< "std/ring/ideal/maximal.b4m"
 theory local_duality <<< "lib/class-field/local-duality.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
@@ -39,12 +40,24 @@ hole twoValuationsWithTheSameClosedUnitBallAreEquivalent cites "std/field/valuat
   twoValuationsWithTheSameClosedUnitBallAreEquivalentHolds()
 
 // `aMaximalIdealContainedInAProperIdealIsEqualToIt`: a maximal ideal contained in a proper ideal is equal to it (`Ideal.IsMaximal.eq_of_le`, with `Ideal.IsPrime.ne_top'`)
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred aMaximalIdealContainedInAProperIdealIsEqualToItHolds()
+// restated-specialized: the ideals are those of std's one ambient commutative ring; "proper" is being different from the whole ring
+// general form: for a ring R and ideals I J, I maximal → I ≤ J → J ≠ ⊤ → J = I
 
-hole aMaximalIdealContainedInAProperIdealIsEqualToIt cites "std/ring/ideal/maximal.b4m:aMaximalIdealContainedInAProperIdealIsEqualToIt":
+macro aMaximalIdealContainedInAProperIdealIsEqualToItHolds =
+  forall Maximal: ideal_maximal.Ideal; forall Container: ideal_maximal.Ideal;
+    ideal_maximal.isMaximalIdeal(Maximal) ->
+    ideal_maximal.idealOf(Maximal, Container) ->
+    Container != ideal_maximal.TOP ->
+    Container = Maximal
+
+theorem aMaximalIdealContainedInAProperIdealIsEqualToIt:
   aMaximalIdealContainedInAProperIdealIsEqualToItHolds()
+proof
+  @conclusion |
+    aMaximalIdealContainedInAProperIdealIsEqualToItHolds()
+    [using theory(ideal_maximal) aMaximalIdealContainedInAProperIdealIsEqualToIt]
+qed
 
 // `theModularCyclotomicCharacterIsTheExponentOfTheGaloisActionOnRootsOfUnity`: for ζ with ζ^N = 1 and g in the Galois group, g ζ = ζ^(χ_N(g)) with χ_N the modular cyclotomic character (`modularCyclotomicCharacter.spec`)
 // opaque: the vocabulary of the quoted Mathlib statement
