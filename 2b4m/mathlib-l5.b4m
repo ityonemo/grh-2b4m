@@ -2,6 +2,7 @@
 // endgame leaves use, each stated as a macro over std vocabulary where std has it and as an opaque predicate otherwise, with a comment that quotes the statement.
 
 theory mathlib_lib <<< "mathlib-lib.b4m"
+theory cyclotomic <<< "std/field/polynomial/cyclotomic.b4m"
 theory real <<< "std/real.b4m"
 theory peano <<< "std/peano.b4m"
 theory integer <<< "std/integer.b4m"
@@ -271,13 +272,59 @@ hole theLogarithmOfANaturalNumberIsAtMostIt cites "std/peano/log.b4m:theLogarith
   forall b: Nat; forall n: Nat; theLogarithmOfANaturalNumberIsAtMostItHolds(b, n)
 
 // `Polynomial.natDegree_cyclotomic`, `Polynomial.natDegree_expand`: the cyclotomic polynomial of order n has degree the totient of n, and the expansion by a factor multiplies the degree by that factor
-// opaque: Polynomial, Polynomial.natDegree_cyclotomic, Polynomial.natDegree_expand
 
-pred theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n: Nat, k: Nat)
+// restated-partial: the cyclotomic polynomial is std's cyclotomic product at the exponents coprime to n over a field, of degree the totient of n with leading coefficient one; the expansion by the factor k is not stated, so k is unused
+// lost: the degree of the expansion by k, which multiplies the degree by k
+// general form: (cyclotomic n R).natDegree = n.totient and (expand R k p).natDegree = p.natDegree * k
 
-hole theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegrees cites "std/field/polynomial/cyclotomic.b4m:theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegrees":
+macro theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n, k) =
+  forall root: cyclotomic.Field;
+    n != cyclotomic.ZERO_NAT ->
+    (cyclotomic.hasDegreeAtMost(cyclotomic.cyclotomicProduct(root, n, n),
+       cyclotomic.totientNat(n)) and
+     cyclotomic.coeff(cyclotomic.cyclotomicProduct(root, n, n), cyclotomic.totientNat(n)) =
+       cyclotomic.ONE_FIELD)
+
+theorem theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegrees:
   forall n: Nat; forall k: Nat;
     theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n, k)
+proof
+  @the-std-degrees |
+    forall root: cyclotomic.Field; forall n: Nat;
+      n != cyclotomic.ZERO_NAT ->
+      (cyclotomic.hasDegreeAtMost(cyclotomic.cyclotomicProduct(root, n, n),
+         cyclotomic.totientNat(n)) and
+       cyclotomic.coeff(cyclotomic.cyclotomicProduct(root, n, n), cyclotomic.totientNat(n)) =
+         cyclotomic.ONE_FIELD)
+    [using theory(cyclotomic) theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegrees]
+  @generalize-n |
+    fix n: Nat {
+      @generalize-k |
+        fix k: Nat {
+          @generalize-root |
+            fix root: cyclotomic.Field {
+              @conclusion-at-root |
+                n != cyclotomic.ZERO_NAT ->
+                (cyclotomic.hasDegreeAtMost(cyclotomic.cyclotomicProduct(root, n, n),
+                   cyclotomic.totientNat(n)) and
+                 cyclotomic.coeff(cyclotomic.cyclotomicProduct(root, n, n),
+                   cyclotomic.totientNat(n)) =
+                   cyclotomic.ONE_FIELD)
+                [using specialize the-std-degrees(root, n)]
+            }
+          @conclusion-at-n-k |
+            theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n, k)
+            [by generalize generalize-root]
+        }
+      @discharge-k |
+        forall k: Nat; theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n, k)
+        [by generalize generalize-k]
+    }
+  @conclusion |
+    forall n: Nat; forall k: Nat;
+      theCyclotomicPolynomialAndItsExpansionHaveTheExpectedDegreesHolds(n, k)
+    [by generalize generalize-n]
+qed
 
 // `NumberField.norm_embedding_eq`: the value of an infinite place at a field element is the absolute value of the complex embedding of the element
 // opaque: NumberField.norm_embedding_eq

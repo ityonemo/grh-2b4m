@@ -2,6 +2,7 @@
 // `lib/{class-field,analytic,galois-rep,cyclotomic,general,gln,local-gl,discrete-series,cohomology}` and `new/{selmer,columns,rows,heights}`
 // use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory field_splitting <<< "std/field/polynomial/splitting.b4m"
 theory frame_action <<< "lib/adelic/frame-action.b4m"
 theory coprime_valuation <<< "lib/adelic/coprime-valuation.b4m"
 theory idele_hilbert90 <<< "lib/adelic/idele-hilbert90.b4m"
@@ -424,7 +425,8 @@ macro aSumOverAProductIndexIsTheIteratedSumHolds =
 theorem aSumOverAProductIndexIsTheIteratedSum: aSumOverAProductIndexIsTheIteratedSumHolds()
 proof
   @conclusion |
-    aSumOverAProductIndexIsTheIteratedSumHolds() [by cite aSumOverAProductSetIsTheIteratedSum]
+    aSumOverAProductIndexIsTheIteratedSumHolds()
+    [by cite aSumOverAProductSetIsTheIteratedSum]
 qed
 
 // `Valuation.map_eq_of_lt_sub, IsDiscreteValuationRing.addVal_le_iff_dvd`: if the additive valuation of x is below that of y then the valuation of y plus x is the valuation of y, and the valuation is at most n exactly when the uniformiser power divides
@@ -627,12 +629,24 @@ hole anElementWithValueDifferentFromOneOverATrivialBaseIsTranscendental cites "s
   anElementWithValueDifferentFromOneOverATrivialBaseIsTranscendentalHolds()
 
 // `Polynomial.Splits.eq_prod_roots, Polynomial.card_roots_eq_natDegree`: a polynomial over an algebraically closed field equals the leading coefficient times the product of x minus its roots, and the number of roots is the degree
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactorsHolds()
+// restated-specialized: the polynomials are std's polynomials over one field, which is algebraically closed; "the leading coefficient times the product of x minus its roots" is a nonzero constant times a product of linear factors over a listing of entries (the roots with multiplicity)
+// restated-partial: the nonzero polynomial is a constant times a linear product; the constant being the leading coefficient and the number of roots being the degree are not stated
+// general form: for p over an algebraically closed field, p = C p.leadingCoeff * ∏ a ∈ p.roots, (X - C a), and p.roots.card = p.natDegree
 
-hole aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactors cites "std/polynomial/splitting.b4m:aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactors":
+macro aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactorsHolds =
+  forall p: field_splitting.Poly;
+    field_splitting.isAlgebraicallyClosed() ->
+    p != field_splitting.ZERO_POLY ->
+    field_splitting.isAConstantTimesALinearProduct(p)
+
+theorem aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactors:
   aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactorsHolds()
+proof
+  @conclusion |
+    aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactorsHolds()
+    [using theory(field_splitting) aPolynomialOverAnAlgebraicallyClosedFieldIsTheProductOfItsLinearFactors]
+qed
 
 // `normHom_apply, map_multiset_prod`: the norm homomorphism of a normed field maps a multiset product to the product of the norms
 // opaque: std lacks the norm homomorphism of a generic normed field and multisets
@@ -1205,12 +1219,25 @@ hole theClosedBallsFormANeighbourhoodBasisAndTendstoIsCharacterisedByThem cites 
   theClosedBallsFormANeighbourhoodBasisAndTendstoIsCharacterisedByThemHolds()
 
 // `Polynomial.Splits.eval_eq_prod_roots_of_monic, Matrix.charpoly_monic`: a split monic polynomial evaluates to the product over its roots of x minus the root
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred aPolynomialSplitsAsTheProductOverItsRootsWhenMonicHolds()
+// restated-specialized: the polynomials are std's polynomials over one field, which is algebraically closed; the product over the roots of x minus the root is the product of the linear factors of a listing of entries; monic is a leading coefficient one
+// restated-partial: the polynomial is the linear product at a listing; its evaluation at a point as the product of the values of the factors is not stated
+// general form: for a monic p over a field on which p splits, eval x p = ∏ a ∈ p.roots, (x - a)
 
-hole aPolynomialSplitsAsTheProductOverItsRootsWhenMonic cites "std/polynomial/splitting.b4m:aPolynomialSplitsAsTheProductOverItsRootsWhenMonic":
+macro aPolynomialSplitsAsTheProductOverItsRootsWhenMonicHolds =
+  forall p: field_splitting.Poly;
+    field_splitting.isAlgebraicallyClosed() ->
+    field_splitting.isMonicPolynomial(p) ->
+    (exists listing: field_splitting.ScalarSeq; exists m: field_splitting.Nat;
+       p = field_splitting.linearProduct(listing, m))
+
+theorem aPolynomialSplitsAsTheProductOverItsRootsWhenMonic:
   aPolynomialSplitsAsTheProductOverItsRootsWhenMonicHolds()
+proof
+  @conclusion |
+    aPolynomialSplitsAsTheProductOverItsRootsWhenMonicHolds()
+    [using theory(field_splitting) aPolynomialSplitsAsTheProductOverItsRootsWhenMonic]
+qed
 
 // `Submonoid.closure_induction_left`: a statement holding for one and passing from a generator times an element holds on the closure
 // opaque: std lacks quantification over a predicate and the closure of a generating set in an arbitrary monoid
@@ -1264,7 +1291,8 @@ macro aTheSumOverARangeIsTheSumOverTheReversedRangeHolds =
     (forall j, k: set_monoid.Nat;
        set_monoid.lessThan(j, n) ->
        peano.add(j, set_monoid.succ(k)) = n ->
-       set_monoid.valueAt(g, set_monoid.numeral(j)) = set_monoid.valueAt(f, set_monoid.numeral(k))) ->
+       set_monoid.valueAt(g, set_monoid.numeral(j)) =
+         set_monoid.valueAt(f, set_monoid.numeral(k))) ->
     set_monoid.setSum(set_monoid.segment(n), f) = set_monoid.setSum(set_monoid.segment(n), g)
 
 hole aTheSumOverARangeIsTheSumOverTheReversedRange cites "std/data/finset.b4m:aTheSumOverARangeIsTheSumOverTheReversedRange":

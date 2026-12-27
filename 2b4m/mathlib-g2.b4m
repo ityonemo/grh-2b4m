@@ -1,6 +1,8 @@
 // examples/grh-lean/2b4m/mathlib-g2.b4m — the Mathlib results, and the Lib lemmas of other mirrors, that the proofs of
 // `lib/general/{geometry,measure,groups,analysis,algebra}` use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory std_roots <<< "std/field/polynomial/roots.b4m"
+theory mat_algebra <<< "std/mat/algebra.b4m"
 theory linear_algebra <<< "lib/general/linear-algebra.b4m"
 theory normal_generation <<< "lib/shimura/normal-generation.b4m"
 theory std_group <<< "std/group.b4m"
@@ -746,12 +748,23 @@ hole theConjugateTransposeCommutesWithAStarRingHomomorphism cites "std/matrix.b4
   theConjugateTransposeCommutesWithAStarRingHomomorphismHolds()
 
 // `Matrix.mul_assoc`: (A * B) * C = A * (B * C) for matrices of compatible sizes
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred theProductOfMatricesIsAssociativeHolds()
+// restated-specialized: the matrices are std's matrices over one scalar ring, of any shape, with the shape conditions as equations of the row and column counts
+// general form: (A * B) * C = A * (B * C) for matrices of compatible sizes
 
-hole theProductOfMatricesIsAssociative cites "std/matrix.b4m:theProductOfMatricesIsAssociative":
-  theProductOfMatricesIsAssociativeHolds()
+macro theProductOfMatricesIsAssociativeHolds =
+  forall first: mat_algebra.Mat; forall second: mat_algebra.Mat; forall third: mat_algebra.Mat;
+    mat_algebra.cols(first) = mat_algebra.rows(second) ->
+    mat_algebra.cols(second) = mat_algebra.rows(third) ->
+    mat_algebra.mul(mat_algebra.mul(first, second), third) =
+      mat_algebra.mul(first, mat_algebra.mul(second, third))
+
+theorem theProductOfMatricesIsAssociative: theProductOfMatricesIsAssociativeHolds()
+proof
+  @conclusion |
+    theProductOfMatricesIsAssociativeHolds()
+    [using theory(mat_algebra) theProductOfMatricesIsAssociative]
+qed
 
 // `sum_comp`: a finite sum equals the sum over the image of the sums over the fibres of a map
 // opaque: std has no sum over an arbitrary finite set or over the fibres of a map (sums are over an initial segment of a series)
@@ -1398,12 +1411,71 @@ hole theBinomialXToTheNMinusCIsMonic cites "std/polynomial/monic.b4m:theBinomial
   theBinomialXToTheNMinusCIsMonicHolds()
 
 // `pow_rootMultiplicity_not_dvd`: for a nonzero polynomial p, (X - a) ^ (rootMultiplicity a p + 1) does not divide p
-// opaque: std has no rootMultiplicity, and its polynomials are over one field rather than a ring
 
-pred theNextPowerOfALinearFactorDoesNotDivideAPolynomialHolds()
+// restated-specialized: the polynomials are std's polynomials over one field, not over a ring; `rootMultiplicity a p` is std's guarded `rootMultiplicity(p, a)`, the exponent at which the powers of `X - a` stop dividing p, and the guard is the nonzero polynomial of the hypothesis
+// general form: for a nonzero polynomial p over a ring R and a : R, ¬ (X - C a) ^ (rootMultiplicity a p + 1) ∣ p
 
-hole theNextPowerOfALinearFactorDoesNotDivideAPolynomial cites "std/polynomial/root-multiplicity.b4m:theNextPowerOfALinearFactorDoesNotDivideAPolynomial":
+macro theNextPowerOfALinearFactorDoesNotDivideAPolynomialHolds =
+  forall p: std_roots.Poly; forall root: std_roots.Field;
+    p != std_roots.ZERO_POLY ->
+    (not std_roots.dividesPoly(
+       std_roots.linearPower(std_roots.succNat(std_roots.rootMultiplicity(p, root)), root), p))
+
+theorem theNextPowerOfALinearFactorDoesNotDivideAPolynomial:
   theNextPowerOfALinearFactorDoesNotDivideAPolynomialHolds()
+proof
+  @multiplicity |
+    forall p: std_roots.Poly; forall root: std_roots.Field;
+      std_roots.hasRootMultiplicity(p, root, std_roots.rootMultiplicity(p, root))
+    [using theory(std_roots) definition(0) rootMultiplicity]
+  @unfolded |
+    forall p: std_roots.Poly; forall root: std_roots.Field; forall m: std_roots.Nat;
+      std_roots.hasRootMultiplicity(p, root, m) iff
+      (std_roots.dividesPoly(std_roots.linearPower(m, root), p) and
+       (not std_roots.dividesPoly(std_roots.linearPower(std_roots.succNat(m), root), p)))
+    [using theory(std_roots) definition(0) hasRootMultiplicity]
+  @generalize-p |
+    fix p: std_roots.Poly {
+      @generalize-root |
+        fix root: std_roots.Field {
+          @given-p-is-nonzero |
+            assume p != std_roots.ZERO_POLY {
+              @multiplicity-at-p |
+                std_roots.hasRootMultiplicity(p, root, std_roots.rootMultiplicity(p, root))
+                [using specialize multiplicity(p, root)]
+              @unfolded-at-p |
+                std_roots.hasRootMultiplicity(p, root, std_roots.rootMultiplicity(p, root)) iff
+                (std_roots.dividesPoly(
+                   std_roots.linearPower(std_roots.rootMultiplicity(p, root), root), p) and
+                 (not std_roots.dividesPoly(
+                    std_roots.linearPower(std_roots.succNat(std_roots.rootMultiplicity(p, root)),
+                      root), p)))
+                [using specialize unfolded(p, root, std_roots.rootMultiplicity(p, root))]
+              @conclusion-the-next-power-does-not-divide |
+                (not std_roots.dividesPoly(
+                   std_roots.linearPower(std_roots.succNat(std_roots.rootMultiplicity(p, root)),
+                     root), p))
+                [using tautology multiplicity-at-p unfolded-at-p]
+            }
+          @discharge-p-is-nonzero |
+            p != std_roots.ZERO_POLY ->
+            (not std_roots.dividesPoly(
+               std_roots.linearPower(std_roots.succNat(std_roots.rootMultiplicity(p, root)), root),
+               p))
+            [by discharge given-p-is-nonzero]
+        }
+      @discharge-root |
+        forall root: std_roots.Field;
+          p != std_roots.ZERO_POLY ->
+          (not std_roots.dividesPoly(
+             std_roots.linearPower(std_roots.succNat(std_roots.rootMultiplicity(p, root)), root),
+             p))
+        [by generalize generalize-root]
+    }
+  @conclusion |
+    theNextPowerOfALinearFactorDoesNotDivideAPolynomialHolds()
+    [by generalize generalize-p]
+qed
 
 // `dvd_cancel_left_mem_nonZeroDivisors`: a * b divides a * c with a a non-zero-divisor exactly when b divides c
 // lost: a non-zero-divisor is `∀ z, z * a = 0 → z = 0`; divisibility is written out as an existential; the ring is commutative by an explicit hypothesis

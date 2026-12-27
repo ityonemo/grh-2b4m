@@ -1,6 +1,7 @@
 // examples/grh-lean/2b4m/mathlib-f6.b4m — the Mathlib results the proofs of the class-field, galois-rep, general, gln, discrete-series and selmer-side holes use,
 // each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory ennreal <<< "std/real/extended-nonnegative.b4m"
 theory local_duality <<< "lib/class-field/local-duality.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
@@ -198,12 +199,23 @@ hole theLogarithmOfAQuotientIsTheDifferenceOfTheLogarithms cites "std/real/logar
   theLogarithmOfAQuotientIsTheDifferenceOfTheLogarithmsHolds()
 
 // `anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIs`: for a real r and an extended nonnegative real t ≠ ⊤, ofReal r ≤ t exactly when r ≤ t.toReal (`ENNReal.ofReal_le_iff_le_toReal`)
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIsHolds()
+// restated-partial: ofReal is std's `embed`, which is guarded by the nonnegativity of its argument, so the nonnegativity of r is a hypothesis of the statement and the clamping of a negative r to zero is not stated
+// general form: for r : ℝ and t : ℝ≥0∞ with t ≠ ⊤, ENNReal.ofReal r ≤ t ↔ r ≤ t.toReal
 
-hole anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIs cites "std/real/extended-nonnegative.b4m:anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIs":
+macro anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIsHolds =
+  forall z: ennreal.Real; forall b: ennreal.ExtendedNonnegativeReal;
+    ennreal.lessOrEqualReal(ennreal.ZERO_REAL, z) ->
+    b != ennreal.INFINITY ->
+    (ennreal.lessOrEqual(ennreal.embed(z), b) iff ennreal.lessOrEqualReal(z, ennreal.realPart(b)))
+
+theorem anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIs:
   anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIsHolds()
+proof
+  @conclusion |
+    anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIsHolds()
+    [using theory(ennreal) anExtendedNonnegativeRealIsAtLeastTheRealExactlyWhenItsRealPartIs]
+qed
 
 // `aPredicateHoldsEventuallyAtTopExactlyWhenItHoldsBeyondSomeBound`: in a directed order, a predicate holds eventually at the top exactly when it holds at every element above some element (`Filter.eventually_atTop`)
 // opaque: the atTop filter of a directed order; std/topology/filter.b4m has filters on the points of a topological space, none on the elements of an order
@@ -331,7 +343,8 @@ hole theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries cite
 macro aFiniteProductIsZeroExactlyWhenSomeFactorIsZeroHolds =
   ring_sum.ONE_RING != ring_sum.ZERO_RING ->
   (forall x, y: ring_sum.Ring;
-     ring_sum.mulRing(x, y) = ring_sum.ZERO_RING -> (x = ring_sum.ZERO_RING or y = ring_sum.ZERO_RING)) ->
+     ring_sum.mulRing(x, y) = ring_sum.ZERO_RING ->
+     (x = ring_sum.ZERO_RING or y = ring_sum.ZERO_RING)) ->
   forall A: ring_sum.Set; forall f: ring_sum.RingMap;
     ring_sum.isFinite(A) ->
     (ring_sum.setProduct(A, f) = ring_sum.ZERO_RING iff

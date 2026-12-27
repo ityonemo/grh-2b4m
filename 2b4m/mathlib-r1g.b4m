@@ -3,6 +3,7 @@
 theory ring_poly <<< "std/ring/polynomial.b4m"
 theory monomial <<< "std/ring/polynomial/monomial.b4m"
 theory peano <<< "std/peano.b4m"
+theory map_splitting <<< "std/field/polynomial/map/splitting.b4m"
 
 // `Polynomial.Monic.map`: the image of a monic polynomial under a ring homomorphism is monic
 // opaque: the vocabulary of the quoted Mathlib statement
@@ -188,12 +189,40 @@ hole aProductOverEmbeddingsIsAProductOverPlacesOfTheFibreProducts cites "std/fie
   aProductOverEmbeddingsIsAProductOverPlacesOfTheFibreProductsHolds()
 
 // `Polynomial.map_map, IsAlgClosed.splits, Polynomial.Splits.roots_map`: the roots of the image of a polynomial under a ring map composed with a conjugation are the image of the roots under the conjugation, since over an algebraically closed field the polynomial splits and the roots of a mapped split polynomial are the mapped roots
-// opaque: the vocabulary of the quoted Mathlib statement
 
-pred theRootsOfAMappedSplitPolynomialAreTheMappedRootsHolds()
+// restated-specialized: the polynomial ring is std's polynomial ring A[x] over one field A with a field homomorphism φ : A → B, so the mapped polynomial is `mapPoly`; "splits" is Lean's `Splits` as a nonzero constant times a product of linear factors over a listing of n entries; the roots are the entries and the multiplicity of a root is `hasRootMultiplicity`, so `roots (p.map φ) = (roots p).map φ` is the image listing, the multiplicity of φ a equal to the count of a in the listing, and multiplicity zero at the points outside the image
+// restated-partial: the composition with a conjugation and `IsAlgClosed.splits` are not here, the splitting being a hypothesis
+// general form: for a ring homomorphism φ and a split polynomial p, (p.map φ).roots = p.roots.map φ
 
-hole theRootsOfAMappedSplitPolynomialAreTheMappedRoots cites "std/polynomial/splitting.b4m:theRootsOfAMappedSplitPolynomialAreTheMappedRoots":
+macro theRootsOfAMappedSplitPolynomialAreTheMappedRootsHolds =
+  forall p: map_splitting.APoly; forall listing: map_splitting.ASeq; forall n: map_splitting.Nat;
+  forall c: map_splitting.A;
+    c != map_splitting.ZERO_A ->
+    p =
+      map_splitting.mulAPoly(map_splitting.monomialAPoly(c, map_splitting.ZERO_NAT),
+        map_splitting.linearProductAPoly(listing, n)) ->
+    exists mapped: map_splitting.BSeq;
+      (forall i: map_splitting.Nat;
+         map_splitting.atBSeq(mapped, i) = map_splitting.phi(map_splitting.atASeq(listing, i))) and
+      map_splitting.mapPoly(p) =
+        map_splitting.mulBPoly(
+          map_splitting.monomialBPoly(map_splitting.phi(c), map_splitting.ZERO_NAT),
+          map_splitting.linearProductBPoly(mapped, n)) and
+      map_splitting.phi(c) != map_splitting.ZERO_B and
+      (forall a: map_splitting.A;
+         map_splitting.hasRootMultiplicity(map_splitting.mapPoly(p), map_splitting.phi(a),
+           map_splitting.countASeq(listing, a, n))) and
+      (forall b: map_splitting.B;
+         (forall a: map_splitting.A; b != map_splitting.phi(a)) ->
+         map_splitting.hasRootMultiplicity(map_splitting.mapPoly(p), b, map_splitting.ZERO_NAT))
+
+theorem theRootsOfAMappedSplitPolynomialAreTheMappedRoots:
   theRootsOfAMappedSplitPolynomialAreTheMappedRootsHolds()
+proof
+  @conclusion |
+    theRootsOfAMappedSplitPolynomialAreTheMappedRootsHolds()
+    [using theory(map_splitting) theRootsOfAMappedSplitPolynomialAreTheMappedRoots]
+qed
 
 // `DifferentiableAt.hasFDerivAt, HasFDerivAt.lim, tendsto_const_nhds_iff, tendsto_pow_atTop_atTop_of_one_lt`: a map differentiable at a point has its Frechet derivative as the limit of difference quotients along any scalar sequence tending to infinity, and a constant limit of a sequence is the constant
 // opaque: the vocabulary of the quoted Mathlib statement

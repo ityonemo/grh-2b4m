@@ -1,6 +1,7 @@
 // examples/grh-lean/2b4m/mathlib-d1.b4m — the Mathlib results the proofs of the weil, siegel-weil, shimura, cm and padic-hodge leaves
 // use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory mat_trace <<< "std/mat/trace.b4m"
 theory module_span <<< "std/ring/module/span.b4m"
 
 // `LinearMap.finrank_range_add_finrank_ker`: for a linear map f out of a finite-dimensional space V, finrank (range f) + finrank (ker f) = finrank V
@@ -28,12 +29,23 @@ hole aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnit cites "std/matrix.b4m:aMatri
   aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds()
 
 // `Matrix.trace_mul_comm`: for an m×n matrix A and an n×m matrix B, trace (A * B) = trace (B * A)
-// opaque: Matrix, Matrix.trace_mul_comm
 
-pred theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds()
+// restated-specialized: the matrices are std's matrices over one commutative scalar ring, of any shape, with the shape conditions as equations of the row and column counts; the products exist when the columns of each meet the rows of the other
+// general form: for an m×n matrix A and an n×m matrix B, trace (A * B) = trace (B * A)
 
-hole theTraceOfAProductOfMatricesIsSymmetricInTheFactors cites "std/matrix.b4m:theTraceOfAProductOfMatricesIsSymmetricInTheFactors":
+macro theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds =
+  forall first: mat_trace.Mat; forall second: mat_trace.Mat;
+    mat_trace.cols(first) = mat_trace.rows(second) ->
+    mat_trace.cols(second) = mat_trace.rows(first) ->
+    mat_trace.trace(mat_trace.mul(first, second)) = mat_trace.trace(mat_trace.mul(second, first))
+
+theorem theTraceOfAProductOfMatricesIsSymmetricInTheFactors:
   theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds()
+proof
+  @conclusion |
+    theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds()
+    [using theory(mat_trace) theTraceOfAProductOfMatricesIsSymmetricInTheFactors]
+qed
 
 // `Matrix.vec_bijective, Matrix.vec_dotProduct_vec`: stacking the columns of a matrix is a bijection from matrices to vectors, and trace (A * B) is the dot product of vec Aᵀ and vec B
 // opaque: Matrix, Matrix.vec_bijective, Matrix.vec_dotProduct_vec

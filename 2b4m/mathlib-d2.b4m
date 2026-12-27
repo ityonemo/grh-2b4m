@@ -1,5 +1,8 @@
 // examples/grh-lean/2b4m/mathlib-d2.b4m — the Mathlib results the proofs of the `lib/adelic` holes use, each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory unconditional <<< "std/series/unconditional.b4m"
+theory image_values <<< "std/real/continuity/image.b4m"
+theory real_compact <<< "std/real/compact.b4m"
 theory integer <<< "std/integer.b4m"
 theory real <<< "std/real.b4m"
 theory set_monoid <<< "std/set/monoid.b4m"
@@ -110,12 +113,24 @@ hole theStructureMapOfAnIntegralRestrictedProductIsAnEmbeddingOntoItsIntegralPar
   theStructureMapOfAnIntegralRestrictedProductIsAnEmbeddingOntoItsIntegralPartHolds()
 
 // `isCompact_range`: the range of a continuous map out of a compact space is compact
-// opaque: std has no general topological-space, compactness or filter vocabulary; the statement ranges over arbitrary spaces and filters
 
-pred theRangeOfAContinuousMapFromACompactSpaceIsCompactHolds()
+// restated-specialized: the compact space is a compact set of reals with the topology of the real line, the continuous map a real function continuous in that topology at each point of the set, and the range is the image of the set
+// general form: for a continuous f out of a compact space, Set.range f is compact
 
-hole theRangeOfAContinuousMapFromACompactSpaceIsCompact cites "std/topology/compact.b4m:theRangeOfAContinuousMapFromACompactSpaceIsCompact":
+macro theRangeOfAContinuousMapFromACompactSpaceIsCompactHolds =
+  forall f: image_values.Fn; forall CompactSet: image_values.RealSet;
+    (forall x: image_values.Real;
+       image_values.member(x, CompactSet) -> image_values.isTopologicallyContinuousAt(f, x)) ->
+    image_values.isCompact(CompactSet) ->
+    image_values.isCompact(image_values.image(f, CompactSet))
+
+theorem theRangeOfAContinuousMapFromACompactSpaceIsCompact:
   theRangeOfAContinuousMapFromACompactSpaceIsCompactHolds()
+proof
+  @conclusion |
+    theRangeOfAContinuousMapFromACompactSpaceIsCompactHolds()
+    [using theory(image_values) theImageOfACompactSetOfRealsIsCompactWhereTheFunctionIsContinuous]
+qed
 
 // `ValuativeRel.properSpace_iff_completeSpace_and_isDiscreteValuationRing_integer_and_finite_residueField`, `properSpace_iff_compactSpace_integer`: a valued field is a proper space exactly when it is complete, its integers are a discrete valuation ring and its residue field is finite, and then exactly when the integers are compact
 // opaque: Valuation
@@ -256,12 +271,105 @@ hole aMeasurableFunctionBoundedAlmostEverywhereIsIntegrableForAFiniteMeasure cit
   aMeasurableFunctionBoundedAlmostEverywhereIsIntegrableForAFiniteMeasureHolds()
 
 // `IsCompact.image`, `IsCompact.bddAbove`: the image of a compact set under a continuous real function is bounded above
-// opaque: std has no general topological-space, compactness or filter vocabulary; the statement ranges over arbitrary spaces and filters
 
-pred aContinuousFunctionOnACompactSetIsBoundedHolds()
+// restated-specialized: the compact set is a compact set of reals in the topology of the real line, the function a real function continuous in that topology at each point of the set; the image is compact, and bounded above is the existence of a real bound exceeding the absolute value of every member of the image
+// general form: for f continuous on a compact set K, the image f '' K is compact and bounded above
 
-hole aContinuousFunctionOnACompactSetIsBounded cites "std/topology/compact.b4m:aContinuousFunctionOnACompactSetIsBounded":
-  aContinuousFunctionOnACompactSetIsBoundedHolds()
+macro aContinuousFunctionOnACompactSetIsBoundedHolds =
+  forall f: image_values.Fn; forall CompactSet: image_values.RealSet;
+    (forall x: image_values.Real;
+       image_values.member(x, CompactSet) -> image_values.isTopologicallyContinuousAt(f, x)) ->
+    image_values.isCompact(CompactSet) ->
+    (image_values.isCompact(image_values.image(f, CompactSet)) and
+     (exists bound: image_values.Real; forall y: image_values.Real;
+        image_values.member(y, image_values.image(f, CompactSet)) ->
+        real_compact.lessThan(real_compact.abs(y), bound)))
+
+theorem aContinuousFunctionOnACompactSetIsBounded: aContinuousFunctionOnACompactSetIsBoundedHolds()
+proof
+  @the-image-of-a-compact-set-is-compact |
+    forall f: image_values.Fn; forall CompactSet: image_values.RealSet;
+      (forall x: image_values.Real;
+         image_values.member(x, CompactSet) -> image_values.isTopologicallyContinuousAt(f, x)) ->
+      image_values.isCompact(CompactSet) ->
+      image_values.isCompact(image_values.image(f, CompactSet))
+    [using theory(image_values) theImageOfACompactSetOfRealsIsCompactWhereTheFunctionIsContinuous]
+  @a-compact-set-is-bounded |
+    forall CompactSet: image_values.RealSet;
+      image_values.isCompact(CompactSet) ->
+      exists bound: image_values.Real; forall x: image_values.Real;
+        image_values.member(x, CompactSet) -> real_compact.lessThan(real_compact.abs(x), bound)
+    [using theory(real_compact) aCompactSetOfRealsIsBounded]
+  @generalize-f |
+    fix f: image_values.Fn {
+      @generalize-compact-set |
+        fix CompactSet: image_values.RealSet {
+          @given-f-is-continuous-on-the-set |
+            assume forall x: image_values.Real;
+                image_values.member(x, CompactSet) ->
+                image_values.isTopologicallyContinuousAt(f, x) {
+              @given-the-set-is-compact |
+                assume image_values.isCompact(CompactSet) {
+                  @f-is-continuous-on-the-set |
+                    forall x: image_values.Real;
+                      image_values.member(x, CompactSet) ->
+                      image_values.isTopologicallyContinuousAt(f, x)
+                    [by hypothesis given-f-is-continuous-on-the-set]
+                  @the-set-is-compact |
+                    image_values.isCompact(CompactSet)
+                    [by hypothesis given-the-set-is-compact]
+                  @the-image-is-compact |
+                    image_values.isCompact(image_values.image(f, CompactSet))
+                    [using specialize the-image-of-a-compact-set-is-compact(f, CompactSet)
+                      f-is-continuous-on-the-set the-set-is-compact]
+                  @the-image-is-bounded |
+                    exists bound: image_values.Real; forall y: image_values.Real;
+                      image_values.member(y, image_values.image(f, CompactSet)) ->
+                      real_compact.lessThan(real_compact.abs(y), bound)
+                    [using specialize a-compact-set-is-bounded(image_values.image(f, CompactSet))
+                      the-image-is-compact]
+                  @conclusion-the-image-is-compact-and-bounded |
+                    image_values.isCompact(image_values.image(f, CompactSet)) and
+                    (exists bound: image_values.Real; forall y: image_values.Real;
+                       image_values.member(y, image_values.image(f, CompactSet)) ->
+                       real_compact.lessThan(real_compact.abs(y), bound))
+                    [by both the-image-is-compact the-image-is-bounded]
+                }
+              @discharge-the-set-is-compact |
+                image_values.isCompact(CompactSet) ->
+                (image_values.isCompact(image_values.image(f, CompactSet)) and
+                 (exists bound: image_values.Real; forall y: image_values.Real;
+                    image_values.member(y, image_values.image(f, CompactSet)) ->
+                    real_compact.lessThan(real_compact.abs(y), bound)))
+                [by discharge given-the-set-is-compact]
+            }
+          @discharge-f-is-continuous-on-the-set |
+            (forall x: image_values.Real;
+               image_values.member(x, CompactSet) ->
+               image_values.isTopologicallyContinuousAt(f, x)) ->
+            image_values.isCompact(CompactSet) ->
+            (image_values.isCompact(image_values.image(f, CompactSet)) and
+             (exists bound: image_values.Real; forall y: image_values.Real;
+                image_values.member(y, image_values.image(f, CompactSet)) ->
+                real_compact.lessThan(real_compact.abs(y), bound)))
+            [by discharge given-f-is-continuous-on-the-set]
+        }
+      @discharge-compact-set |
+        forall CompactSet: image_values.RealSet;
+          (forall x: image_values.Real;
+             image_values.member(x, CompactSet) ->
+             image_values.isTopologicallyContinuousAt(f, x)) ->
+          image_values.isCompact(CompactSet) ->
+          (image_values.isCompact(image_values.image(f, CompactSet)) and
+           (exists bound: image_values.Real; forall y: image_values.Real;
+              image_values.member(y, image_values.image(f, CompactSet)) ->
+              real_compact.lessThan(real_compact.abs(y), bound)))
+        [by generalize generalize-compact-set]
+    }
+  @conclusion |
+    aContinuousFunctionOnACompactSetIsBoundedHolds()
+    [by generalize generalize-f]
+qed
 
 // `Continuous.aestronglyMeasurable`: a continuous function on an opens measurable space is almost everywhere strongly measurable
 // opaque: continuity, Continuous.aestronglyMeasurable
@@ -392,7 +500,8 @@ macro aSumOverASuccessorRangeSplitsOffTheLastTermHolds =
     set_monoid.isFinite(set_monoid.segment(set_monoid.succ(n))) ->
     set_monoid.isFinite(set_monoid.segment(n)) ->
     set_monoid.setSum(set_monoid.segment(set_monoid.succ(n)), f) =
-      set_monoid.op(set_monoid.setSum(set_monoid.segment(n), f), set_monoid.valueAt(f, set_monoid.numeral(n)))
+      set_monoid.op(set_monoid.setSum(set_monoid.segment(n), f),
+        set_monoid.valueAt(f, set_monoid.numeral(n)))
 
 hole aSumOverASuccessorRangeSplitsOffTheLastTerm cites "std/ring/sum.b4m:aSumOverASuccessorRangeSplitsOffTheLastTerm":
   aSumOverASuccessorRangeSplitsOffTheLastTermHolds()
@@ -590,12 +699,28 @@ hole aProductOfAContinuousFunctionWithAConstantIsContinuous cites "std/topology/
   aProductOfAContinuousFunctionWithAConstantIsContinuousHolds()
 
 // `Equiv.tsum_eq`, `enorm_tsum_le_tsum_enorm`: an unconditional sum is unchanged by reindexing along an equivalence, and the norm of a sum is at most the sum of the norms
-// opaque: tsum, Equiv.tsum_eq
 
-pred theUnconditionalSumIsInvariantUnderReindexingByAnEquivalenceHolds()
+// restated-partial: the unconditional sum is std's `hasUnconditionalSum` of a family of reals over a set, and the equivalence is a bijection between two sets of the one universe, so the sums over the two index sets agree; the norm inequality `enorm_tsum_le_tsum_enorm` is not stated
+// general form: for an equivalence e : γ ≃ β and f : β → α, ∑' c, f (e c) = ∑' b, f b
 
-hole theUnconditionalSumIsInvariantUnderReindexingByAnEquivalence cites "std/real/sequence/finite-sum.b4m:theUnconditionalSumIsInvariantUnderReindexingByAnEquivalence":
+macro theUnconditionalSumIsInvariantUnderReindexingByAnEquivalenceHolds =
+  forall A: unconditional.Set; forall B: unconditional.Set; forall bijection: unconditional.Fn;
+  forall f: unconditional.RealMap; forall g: unconditional.RealMap;
+  forall value: unconditional.Real;
+    unconditional.bijectsOnto(bijection, B, A) ->
+    (forall b: unconditional.Element;
+       unconditional.member(b, B) ->
+       unconditional.valueAt(g, b) = unconditional.valueAt(f, unconditional.apply(bijection, b))) ->
+    (unconditional.hasUnconditionalSum(A, f, value) iff
+     unconditional.hasUnconditionalSum(B, g, value))
+
+theorem theUnconditionalSumIsInvariantUnderReindexingByAnEquivalence:
   theUnconditionalSumIsInvariantUnderReindexingByAnEquivalenceHolds()
+proof
+  @conclusion |
+    theUnconditionalSumIsInvariantUnderReindexingByAnEquivalenceHolds()
+    [using theory(unconditional) theUnconditionalSumIsInvariantUnderReindexingByAnEquivalence]
+qed
 
 // `MeasureTheory.hasSum_integral_of_lintegral`, `lintegral_mul_const'`: the lower integral of a sum of nonnegative functions is the sum of their integrals, and a constant factor passes outside
 // opaque: Measure, MeasureTheory

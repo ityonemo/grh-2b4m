@@ -2,6 +2,7 @@
 // each stated as an opaque nullary predicate whose comment quotes the statement.
 
 theory period_rings <<< "lib/padic-hodge/period-rings.b4m"
+theory profinite <<< "std/topology/profinite.b4m"
 theory measure <<< "lib/general/measure.b4m"
 theory genus <<< "lib/cm/genus.b4m"
 theory flensted_jensen <<< "lib/discrete-series/flensted-jensen.b4m"
@@ -22,12 +23,27 @@ sort TwistingData = twisting_data.TwistingData
 sort Data = index_types.Data
 
 // `anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroup`: an open neighbourhood of 1 in a profinite group contains an open normal subgroup (`ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one`)
-// opaque: a topological group and a profinite group; std/topology.b4m has no group structure on the points
 
-pred anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroupHolds()
+// restated-specialized: the group is std's one ambient topological group, whose carrier is the points, with the profinite property of `std/topology/profinite.b4m` (Hausdorff, with an open normal subgroup of finite index inside every neighbourhood of the identity); the open normal subgroup is a set of points that is a normal subgroup and open
+// general form: for a profinite group G and an open U ∈ 𝓝 1 there is an open normal subgroup N ≤ U
 
-hole anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroup cites "std/group/profinite.b4m:anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroup":
+macro anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroupHolds =
+  forall OpenSet: profinite.Set;
+    profinite.isProfinite() ->
+    profinite.isOpen(OpenSet) ->
+    profinite.member(profinite.E, OpenSet) ->
+    exists Subgroup: profinite.Set;
+      profinite.isOpenSubgroup(Subgroup) and
+      profinite.isNormalSubgroup(Subgroup) and
+      profinite.subset(Subgroup, OpenSet)
+
+theorem anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroup:
   anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroupHolds()
+proof
+  @conclusion |
+    anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroupHolds()
+    [using theory(profinite) anOpenNeighbourhoodOfTheIdentityInAProfiniteGroupContainsAnOpenNormalSubgroup]
+qed
 
 // `continuous_iff_isOpen_ker`: [Lean: lemma continuous_iff_isOpen_ker [TopologicalSpace C] [IsTopologicalGroup C] {f : C →* _} : Continuous f ↔ ∀ χ : QZChar G, ((abelianLift χ).comp f).ker.IsOpen]
 // opaque: the vocabulary of the quoted Lean statement

@@ -2,6 +2,7 @@
 // `lib/{general,gln,local-gl,discrete-series}`. Each result is a nullary predicate quoting the Mathlib statement
 // and a hole citing the std theorem it becomes. The std targets are listed in `GAPS.md` Part 2.
 
+theory profinite <<< "std/topology/profinite.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
 theory sqrt <<< "std/real/sqrt.b4m"
@@ -64,6 +65,7 @@ hole aSurjectionOntoAFiniteTypeBoundsItsCardinalityAndASigmaTypeCountsBySummingT
   aSurjectionOntoAFiniteTypeBoundsItsCardinalityAndASigmaTypeCountsBySummingTheFibresStatement()
 
 // Mathlib `Nat.factorial_le_pow, Real.two_le_pi, Real.sqrt_le_self_iff`. n! ≤ n^n for a natural number n, 2 ≤ π, and √x ≤ x for x ≥ 1.
+
 macro aFactorialIsAtMostItsNthPowerAndPiIsAtLeastTwoAndASquareRootOfANumberAtLeastOneIsAtMostItStatement =
   (forall n: peano.Nat; peano.lessOrEqual(peano.factorial(n), peano.power(n, n))) and
   real.lessOrEqual(real.TWO, pi.pi()) and
@@ -332,12 +334,24 @@ hole aHomomorphismWithAnOpenKernelToATopologicalMonoidIsContinuous cites "std/to
   aHomomorphismWithAnOpenKernelToATopologicalMonoidIsContinuousStatement()
 
 // Mathlib `nhds_basis_clopen, IsTopologicalGroup.exist_openSubgroup_sub_clopen_nhds_of_one`. In a compact totally disconnected topological group every neighbourhood of the identity contains an open subgroup.
-// opaque: Subgroup
 
-pred aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentityStatement()
+// restated-specialized: the group is std's one ambient topological group, with the profinite property of `std/topology/profinite.b4m`; every neighbourhood of the identity contains an open subgroup, the subgroup being a set of points that is a subgroup and open
+// restated-partial: the hypothesis is profinite, which is compact and totally disconnected in Lean, and is Hausdorff with open normal subgroups of finite index inside each neighbourhood in std
 
-hole aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentity cites "std/topology/profinite.b4m:aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentity":
+macro aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentityStatement =
+  forall Neighbourhood: profinite.Set;
+    profinite.isProfinite() ->
+    profinite.isNeighbourhood(Neighbourhood, profinite.E) ->
+    exists Subgroup: profinite.Set;
+      profinite.isOpenSubgroup(Subgroup) and profinite.subset(Subgroup, Neighbourhood)
+
+theorem aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentity:
   aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentityStatement()
+proof
+  @conclusion |
+    aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentityStatement()
+    [using theory(profinite) aProfiniteGroupHasABasisOfOpenSubgroupsAtTheIdentity]
+qed
 
 // Mathlib `QuotientGroup.ker_mk', IsClosed.preimage, continuous_mk, QuotientGroup.forall_mk`. The kernel of the quotient map G → G/H is H, the quotient map is continuous, and the preimage of a closed set is closed.
 // opaque: IsClosed.preimage, QuotientGroup.forall_mk, QuotientGroup.ker_mk

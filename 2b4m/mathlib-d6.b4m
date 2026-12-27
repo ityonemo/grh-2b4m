@@ -1,6 +1,7 @@
 // examples/grh-lean/2b4m/mathlib-d6.b4m — Mathlib results the proofs of `new/{realplace,seesaw,forms,data,endgame}` use.
 // Each result is a nullary predicate quoting the statement and a hole citing the std theorem it becomes.
 
+theory ennreal <<< "std/real/extended-nonnegative.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
 
@@ -80,12 +81,45 @@ hole theValueOfAnAdditiveCharacterOnADifferenceIsTheQuotientOfTheValues cites "s
   theValueOfAnAdditiveCharacterOnADifferenceIsTheQuotientOfTheValuesHolds()
 
 // Mathlib `ENNReal.mul_inv`, `ENNReal.mul_inv_cancel_left`, `ENNReal.inv_pow`, `ENNReal.div_mul_cancel`, `ENNReal.pow_le_pow_left_iff`, `ENNReal.rpow_inv_natCast_pow`, `ENNReal.mul_le_mul`, `ENNReal.rpow_mul`: multiplication, inverse, division and natural and real powers of extended nonnegative reals obey the usual monotonicity and cancellation laws away from zero and infinity
-// opaque: Real, ENNReal.div_mul_cancel, ENNReal.inv_pow, ENNReal.mul_inv, ENNReal.mul_inv_cancel_left, ENNReal.mul_le_mul
 
-pred theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRootsHolds()
+// restated-partial: the multiplication and the natural power of extended nonnegative reals are std's, with the finiteness of the factors as hypotheses; the monotonicity of the product, its cancellation at a nonzero finite factor, and the monotonicity of the natural power and its reflection at finite values are stated; the inverse, the division and the real power are not
+// general form: ENNReal.mul_le_mul, ENNReal.mul_inv_cancel_left, ENNReal.div_mul_cancel, ENNReal.inv_pow, ENNReal.pow_le_pow_left_iff, ENNReal.rpow_inv_natCast_pow, ENNReal.rpow_mul
 
-hole theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRoots cites "std/real/extended-nonnegative.b4m:theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRoots":
+macro theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRootsHolds =
+  (((forall a: ennreal.ExtendedNonnegativeReal; forall b: ennreal.ExtendedNonnegativeReal;
+     forall c: ennreal.ExtendedNonnegativeReal;
+       ennreal.lessOrEqual(a, b) ->
+       (a != ennreal.INFINITY and c != ennreal.INFINITY) ->
+       (b != ennreal.INFINITY and c != ennreal.INFINITY) ->
+       ennreal.lessOrEqual(ennreal.mul(a, c), ennreal.mul(b, c))) and
+    (forall a: ennreal.ExtendedNonnegativeReal; forall b: ennreal.ExtendedNonnegativeReal;
+     forall c: ennreal.ExtendedNonnegativeReal;
+       (c != ennreal.INFINITY and a != ennreal.INFINITY) ->
+       (c != ennreal.INFINITY and b != ennreal.INFINITY) ->
+       c != ennreal.ZERO ->
+       (ennreal.lessOrEqual(ennreal.mul(c, a), ennreal.mul(c, b)) iff
+        ennreal.lessOrEqual(a, b)))) and
+   ((forall a: ennreal.ExtendedNonnegativeReal; forall b: ennreal.ExtendedNonnegativeReal;
+     forall n: ennreal.Nat;
+       ennreal.lessOrEqual(a, b) ->
+       a != ennreal.INFINITY ->
+       b != ennreal.INFINITY ->
+       ennreal.lessOrEqual(ennreal.power(a, n), ennreal.power(b, n))) and
+    (forall a: ennreal.ExtendedNonnegativeReal; forall b: ennreal.ExtendedNonnegativeReal;
+     forall n: ennreal.Nat;
+       a != ennreal.INFINITY ->
+       b != ennreal.INFINITY ->
+       ennreal.lessOrEqual(ennreal.power(a, ennreal.succNat(n)),
+         ennreal.power(b, ennreal.succNat(n))) ->
+       ennreal.lessOrEqual(a, b))))
+
+theorem theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRoots:
   theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRootsHolds()
+proof
+  @conclusion |
+    theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRootsHolds()
+    [using theory(ennreal) theProductsAndPowersOfExtendedNonnegativeRealsAreMonotoneAndCancelAtRoots]
+qed
 
 // Mathlib `ProbabilityTheory.cond_isProbabilityMeasure_of_finite`, `MeasureTheory.lintegral_smul_measure`, `isFiniteMeasure_withDensity`, `ae_cond_of_forall_mem`: conditioning a finite nonzero measure on a set of positive finite measure gives a probability measure whose integrals are the scaled integrals over the set, a measure with a density of finite integral is finite, and a property that holds on a set holds almost everywhere for the conditional measure
 // opaque: Measure, MeasureTheory, MeasureTheory.lintegral_smul_measure
