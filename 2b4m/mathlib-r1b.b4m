@@ -6,7 +6,7 @@ theory module <<< "std/ring/module.b4m"
 sort Element = equivalence.Element
 sort Relation = equivalence.Relation
 
-pred relatesPoints = equivalence.relatesPoints
+pred relates = equivalence.relates
 pred isAnEquivalence = equivalence.isAnEquivalence
 
 oper classOf = equivalence.classOf
@@ -270,8 +270,8 @@ macro twoElementsHaveEqualClassesInAQuotientExactlyWhenTheyAreRelatedHolds =
   forall r: Relation;
     isAnEquivalence(r) ->
     forall a: Element; forall b: Element;
-      (classOf(r, a) = classOf(r, b) -> relatesPoints(r, a, b)) and
-      (relatesPoints(r, a, b) -> classOf(r, a) = classOf(r, b))
+      (classOf(r, a) = classOf(r, b) -> relates(r, a, b)) and
+      (relates(r, a, b) -> classOf(r, a) = classOf(r, b))
 
 hole twoElementsHaveEqualClassesInAQuotientExactlyWhenTheyAreRelated cites "std/set/quotient.b4m:twoElementsHaveEqualClassesInAQuotientExactlyWhenTheyAreRelated":
   twoElementsHaveEqualClassesInAQuotientExactlyWhenTheyAreRelatedHolds()

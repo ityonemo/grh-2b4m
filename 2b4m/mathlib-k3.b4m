@@ -2,6 +2,12 @@
 
 theory group <<< "std/group.b4m"
 theory topology <<< "std/topology.b4m"
+theory set <<< "std/set.b4m"
+theory peano <<< "std/peano.b4m"
+theory ring_sum <<< "std/set/monoid/ring.b4m"
+theory set_pairing <<< "std/set/pairing.b4m"
+theory ring_pairing <<< "std/set/monoid/ring/pairing.b4m"
+theory pairing_size <<< "std/set/pairing/size.b4m"
 
 // `LinearMap.det_restrictScalars, Matrix.det_toLin', Matrix.det_pi`: the determinant over ℝ of a ℂ-linear map restricted to ℝ is the square of the modulus of its determinant over ℂ
 // opaque: LinearMap.det, LinearMap.restrictScalars
@@ -174,13 +180,67 @@ pred theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNatur
 hole theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNaturalSpanOfAClosedSetIsItsClosureUnderSums cites "std/group/character.b4m:theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNaturalSpanOfAClosedSetIsItsClosureUnderSums":
   theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNaturalSpanOfAClosedSetIsItsClosureUnderSumsHolds()
 
+fact aSumOverAProductSetIsTheIteratedSum = ring_pairing.aSumOverAProductSetIsTheIteratedSum
+fact theProductSetOfTwoFiniteSetsIsFinite = pairing_size.theProductSetOfTwoFiniteSetsIsFinite
+fact theSizeOfAProductSetIsTheProductOfTheSizes = pairing_size.theSizeOfAProductSetIsTheProductOfTheSizes
+
 // `Fintype.sum_prod_type`, `Fintype.card_prod`: a finite sum over a product type is the iterated sum, and the cardinality of a product is the product of the cardinalities
-// opaque: the cardinality of a product of two finite sets; std/set/monoid/ring/pairing.b4m has the sum over the product set of std/set/pairing.b4m, but std has neither the finiteness of that product set nor its size as the product of the sizes
+// restated-specialized: the two finite types are two finite sets of std's one universe and their product is the product set of `std/set/pairing.b4m`; the sum is the finite sum of the commutative ring of `std/set/monoid/ring.b4m`; the cardinality is `size` of `std/set/finite.b4m`, which is guarded by finiteness, so the finiteness of the product set is stated beside its size
+// general form: for finite types α, β, an additive commutative monoid M and f : α × β → M, ∑ x, f x = ∑ x, ∑ y, f (x, y); and Fintype.card (α × β) = Fintype.card α * Fintype.card β
 
-pred aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalitiesHolds()
+macro aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalitiesHolds =
+  (forall A, B: set.Set; forall f, row_sums: ring_sum.RingMap;
+     set.isFinite(A) ->
+     set.isFinite(B) ->
+     (forall x: set.Element; forall row_terms: ring_sum.RingMap;
+        set.member(x, A) ->
+        (forall y: set.Element;
+           ring_sum.valueAt(row_terms, y) = ring_sum.valueAt(f, set_pairing.pair(x, y))) ->
+        ring_sum.valueAt(row_sums, x) = ring_sum.setSum(B, row_terms)) ->
+     ring_sum.hasSetSum(set_pairing.productSet(A, B), f, ring_sum.setSum(A, row_sums))) and
+  ((forall A, B: set.Set;
+      set.isFinite(A) -> set.isFinite(B) -> set.isFinite(set_pairing.productSet(A, B))) and
+   (forall A, B: set.Set;
+      set.isFinite(A) ->
+      set.isFinite(B) ->
+      set.size(set_pairing.productSet(A, B)) = peano.mul(set.size(A), set.size(B))))
 
-hole aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalities cites "std/monoid/product.b4m:aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalities":
+theorem aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalities:
   aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalitiesHolds()
+proof
+  @the-sum-half |
+    forall A, B: set.Set; forall f, row_sums: ring_sum.RingMap;
+      set.isFinite(A) ->
+      set.isFinite(B) ->
+      (forall x: set.Element; forall row_terms: ring_sum.RingMap;
+         set.member(x, A) ->
+         (forall y: set.Element;
+            ring_sum.valueAt(row_terms, y) = ring_sum.valueAt(f, set_pairing.pair(x, y))) ->
+         ring_sum.valueAt(row_sums, x) = ring_sum.setSum(B, row_terms)) ->
+      ring_sum.hasSetSum(set_pairing.productSet(A, B), f, ring_sum.setSum(A, row_sums))
+    [by cite aSumOverAProductSetIsTheIteratedSum]
+  @the-product-is-finite |
+    forall A, B: set.Set;
+      set.isFinite(A) -> set.isFinite(B) -> set.isFinite(set_pairing.productSet(A, B))
+    [by cite theProductSetOfTwoFiniteSetsIsFinite]
+  @the-size-is-the-product |
+    forall A, B: set.Set;
+      set.isFinite(A) ->
+      set.isFinite(B) ->
+      set.size(set_pairing.productSet(A, B)) = peano.mul(set.size(A), set.size(B))
+    [by cite theSizeOfAProductSetIsTheProductOfTheSizes]
+  @the-cardinality-half |
+    (forall A, B: set.Set;
+       set.isFinite(A) -> set.isFinite(B) -> set.isFinite(set_pairing.productSet(A, B))) and
+    (forall A, B: set.Set;
+       set.isFinite(A) ->
+       set.isFinite(B) ->
+       set.size(set_pairing.productSet(A, B)) = peano.mul(set.size(A), set.size(B)))
+    [by both the-product-is-finite the-size-is-the-product]
+  @conclusion |
+    aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalitiesHolds()
+    [by both the-sum-half the-cardinality-half]
+qed
 
 // `Equiv.sigmaFiberEquiv`, `Equiv.sigmaEquivProdOfEquiv`, `AddMonoidHom.fiberEquivKerOfSurjective`: the domain of a map is the sigma type of its fibres, and the fibres of a surjective additive homomorphism are in bijection with its kernel
 // opaque: Equiv.sigmaFiberEquiv, AddMonoidHom.fiberEquivKerOfSurjective
