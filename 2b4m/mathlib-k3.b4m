@@ -175,7 +175,7 @@ hole theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNatur
   theCharacterOfADirectSumOfRepresentationsIsTheSumOfTheCharactersAndTheNaturalSpanOfAClosedSetIsItsClosureUnderSumsHolds()
 
 // `Fintype.sum_prod_type`, `Fintype.card_prod`: a finite sum over a product type is the iterated sum, and the cardinality of a product is the product of the cardinalities
-// opaque: the product of two finite types as an index set; std/set/monoid/exchange.b4m exchanges two iterated sums but std/set/monoid.b4m has no sum over pairs and no cardinality of a product
+// opaque: the cardinality of a product of two finite sets; std/set/monoid/ring/pairing.b4m has the sum over the product set of std/set/pairing.b4m, but std has neither the finiteness of that product set nor its size as the product of the sizes
 
 pred aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalitiesHolds()
 

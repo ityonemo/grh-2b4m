@@ -341,3 +341,8 @@ Left opaque although the area is new in std, with the difference:
 - Zorn, well-ordering, `Function.surjInv`, `Classical.skolem` rows: `std/choice.b4m` states choice and Zorn over the one ambient element sort; `surjInv` is a section of a two-sorted function, and a function from the right sort to the left is not an `Fn`.
 - Roots of unity, `geom_sum` and cyclotomic rows: each is bundled with `PowerBasis`, `Polynomial.cyclotomic` irreducibility or `Complex.isPrimitiveRoot_exp` statements std does not state; a bundle is not split into a weaker portion.
 - Span and quotient rows (`std/ring/module/span.b4m`, `quotient/fixed.b4m`): they need a submodule or linear map as a quantified object over a second module, which std states only for the one ambient module.
+
+After the pairing of the universe (`std/set/pairing.b4m`):
+
+- mathlib-e6.b4m :: aSumOverAProductIndexIsTheIteratedSum; mathlib-l5.b4m :: aSumOverAProductOfFiniteTypesIsTheIteratedSum :: restated-specialized(the ring of `std/set/monoid/ring.b4m`; the product index is `productSet(A, B)`, whose members are the pairs `pair(x, y)`; the two finite types of the `Fintype` form are two finite sets of the one universe). Each is a theorem, by citing `std/set/monoid/ring/pairing.b4m:aSumOverAProductSetIsTheIteratedSum`.
+- mathlib-k3.b4m :: aFiniteSumOverAProductTypeIsTheIteratedSumAndTheCardinalityOfAProductIsTheProductOfTheCardinalities :: left opaque: std has the sum half and lacks the cardinality half (the finiteness of the product set and its size as the product of the sizes).

@@ -14,6 +14,8 @@ theory monoid_sum <<< "std/set/monoid.b4m"
 theory ring_sum <<< "std/set/monoid/ring.b4m"
 theory complex <<< "std/complex.b4m"
 theory series <<< "std/complex/sequence/series.b4m"
+theory set_pairing <<< "std/set/pairing.b4m"
+theory ring_pairing <<< "std/set/monoid/ring/pairing.b4m"
 theory mathlib <<< "mathlib.b4m"
 
 sort Nat = mathlib_lib.Nat
@@ -416,13 +418,30 @@ macro aSumWithASingleNonzeroTermIsThatTermHolds =
 hole aSumWithASingleNonzeroTermIsThatTerm cites "std/ring/sum.b4m:aSumWithASingleNonzeroTermIsThatTerm":
   aSumWithASingleNonzeroTermIsThatTermHolds()
 
+fact aSumOverAProductSetIsTheIteratedSum = ring_pairing.aSumOverAProductSetIsTheIteratedSum
+
 // `Fintype.sum_prod_type`: a sum over a product of two finite types is the iterated sum
-// opaque: a sum over a product of two finite types, which needs pairs as the index (std/set/monoid.b4m sums over a finite set of Element and has no pairing)
+// restated-specialized: the two finite types are two finite sets of std's one universe and their product is the product set of `std/set/pairing.b4m`; the sum is the finite sum of the commutative ring of `std/set/monoid/ring.b4m`
+// general form: for finite types α, β, an additive commutative monoid M and f : α × β → M, ∑ x, f x = ∑ x, ∑ y, f (x, y)
 
-pred aSumOverAProductOfFiniteTypesIsTheIteratedSumHolds()
+macro aSumOverAProductOfFiniteTypesIsTheIteratedSumHolds =
+  forall A, B: ring_sum.Set; forall f, row_sums: ring_sum.RingMap;
+    ring_sum.isFinite(A) ->
+    ring_sum.isFinite(B) ->
+    (forall x: ring_sum.Element; forall row_terms: ring_sum.RingMap;
+       monoid_sum.member(x, A) ->
+       (forall y: ring_sum.Element;
+          ring_sum.valueAt(row_terms, y) = ring_sum.valueAt(f, set_pairing.pair(x, y))) ->
+       ring_sum.valueAt(row_sums, x) = ring_sum.setSum(B, row_terms)) ->
+    ring_sum.hasSetSum(set_pairing.productSet(A, B), f, ring_sum.setSum(A, row_sums))
 
-hole aSumOverAProductOfFiniteTypesIsTheIteratedSum cites "std/ring/sum.b4m:aSumOverAProductOfFiniteTypesIsTheIteratedSum":
+theorem aSumOverAProductOfFiniteTypesIsTheIteratedSum:
   aSumOverAProductOfFiniteTypesIsTheIteratedSumHolds()
+proof
+  @conclusion |
+    aSumOverAProductOfFiniteTypesIsTheIteratedSumHolds()
+    [by cite aSumOverAProductSetIsTheIteratedSum]
+qed
 
 // `Equiv.tsum_eq`, `Function.Injective.tsum_eq`: a series is unchanged by reindexing along a bijection, and along an injection whose image contains the support
 // opaque: tsum, Equiv.tsum_eq, Function.Injective.tsum_eq
