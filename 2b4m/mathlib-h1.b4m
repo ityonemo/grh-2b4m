@@ -1,9 +1,22 @@
 // examples/grh-lean/2b4m/mathlib-h1.b4m — the Mathlib results the proofs of lib/weil/{dual-pair,construction,periods,unramified} use that no other mathlib-*.b4m states, each stated as an opaque nullary predicate whose comment quotes the statement.
 
+theory image_values <<< "std/real/continuity/image.b4m"
+
 // `IsCompact.image`: the image of a compact set under a continuous map is compact.
-// opaque: topological spaces and continuous maps between them (std has compactness and continuity for metric spaces only)
 
-pred aContinuousImageOfACompactSetIsCompactHolds()
+// restated-specialized: the compact set is a compact set of reals with the topology of the real line, and the map a real function continuous in that topology at each point of the set
+// general form: for a continuous map f between topological spaces and a compact set s, f '' s is compact
 
-hole aContinuousImageOfACompactSetIsCompact cites "std/topology/compact.b4m:aContinuousImageOfACompactSetIsCompact":
-  aContinuousImageOfACompactSetIsCompactHolds()
+macro aContinuousImageOfACompactSetIsCompactHolds =
+  forall f: image_values.Fn; forall CompactSet: image_values.RealSet;
+    (forall x: image_values.Real;
+       image_values.member(x, CompactSet) -> image_values.isTopologicallyContinuousAt(f, x)) ->
+    image_values.isCompact(CompactSet) ->
+    image_values.isCompact(image_values.image(f, CompactSet))
+
+theorem aContinuousImageOfACompactSetIsCompact: aContinuousImageOfACompactSetIsCompactHolds()
+proof
+  @conclusion |
+    aContinuousImageOfACompactSetIsCompactHolds()
+    [using theory(image_values) theImageOfACompactSetOfRealsIsCompactWhereTheFunctionIsContinuous]
+qed

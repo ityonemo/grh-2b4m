@@ -3,6 +3,7 @@
 // and a hole citing the std theorem it becomes. The std targets are listed in `GAPS.md` Part 2.
 
 theory profinite <<< "std/topology/profinite.b4m"
+theory image_values <<< "std/real/continuity/image.b4m"
 theory peano <<< "std/peano.b4m"
 theory real <<< "std/real.b4m"
 theory sqrt <<< "std/real/sqrt.b4m"
@@ -386,12 +387,24 @@ hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes
   theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposesStatement()
 
 // Mathlib `IsCompact.image`. The image of a compact set under a continuous map is compact.
-// opaque: IsCompact.image
 
-pred theImageOfACompactSetUnderAContinuousMapIsCompactStatement()
+// restated-specialized: the compact set is a compact set of reals with the topology of the real line, and the map a real function continuous in that topology at each point of the set
+// general form: for a continuous map f between topological spaces and a compact set s, f '' s is compact
 
-hole theImageOfACompactSetUnderAContinuousMapIsCompact cites "std/topology/compact.b4m:theImageOfACompactSetUnderAContinuousMapIsCompact":
+macro theImageOfACompactSetUnderAContinuousMapIsCompactStatement =
+  forall f: image_values.Fn; forall CompactSet: image_values.RealSet;
+    (forall x: image_values.Real;
+       image_values.member(x, CompactSet) -> image_values.isTopologicallyContinuousAt(f, x)) ->
+    image_values.isCompact(CompactSet) ->
+    image_values.isCompact(image_values.image(f, CompactSet))
+
+theorem theImageOfACompactSetUnderAContinuousMapIsCompact:
   theImageOfACompactSetUnderAContinuousMapIsCompactStatement()
+proof
+  @conclusion |
+    theImageOfACompactSetUnderAContinuousMapIsCompactStatement()
+    [using theory(image_values) theImageOfACompactSetOfRealsIsCompactWhereTheFunctionIsContinuous]
+qed
 
 // Mathlib `Units.mkOfMulEqOne, Matrix.map_mul, Matrix.map_injective, map_inv, Subring.subtype_injective`. A matrix g over a subring O is a unit of the matrix ring over O exactly when all entries of g and of g⁻¹ lie in O.
 // opaque: Matrix, Matrix.map_injective, Matrix.map_mul, Subring.subtype_injective, Units.mkOfMulEqOne
