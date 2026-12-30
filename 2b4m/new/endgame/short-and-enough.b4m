@@ -144,7 +144,7 @@ oper rowDim = good_idempotent.rowDim
 oper columnDim = setup.columnDim
 oper towerExponent = admissible_data.towerExponent
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred lessThanReal = real.lessThan
 pred lessOrEqualReal = analytic.lessOrEqual
@@ -161,7 +161,7 @@ pred scaledLiftIsIntegral = monomial.scaledLiftIsIntegral
 pred conjugateValuesHaveSquaredNormAtMost = monomial.conjugateValuesHaveSquaredNormAtMost
 pred conjugateClassSumHasSquaredNormAtMost = monomial.conjugateClassSumHasSquaredNormAtMost
 
-macro bigSquare(D) = one_determinant.bigSquare(D)
+oper bigSquare = one_determinant.bigSquare
 
 // `Data.remainder`
 

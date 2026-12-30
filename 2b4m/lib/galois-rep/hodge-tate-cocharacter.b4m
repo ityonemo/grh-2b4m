@@ -9,7 +9,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `aeval_cocharacter_eq_zero`: [Lean: lemma aeval_cocharacter_eq_zero {p} [ThePrime p] {n} [Fintype n] (κ : n → ℤ) (x : n → ℂ_[p]) (F : MvPolynomial n ℂ_[p]) (h : ∀ᶠ g in nhds 1, F.aeval (fun i ↦ (cyclotomicGp g ^ (-κ i)).1 • g • x i) = 0) : F.aeval (fun i ↦ T (κ i) * C (x i)) = 0]
 // opaque: the ℂ_[p] point values x, the cocharacter κ : n → ℤ, MvPolynomial n ℂ_[p], the cyclotomic character, the nhds-eventually hypothesis, aeval

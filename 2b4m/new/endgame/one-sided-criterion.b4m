@@ -69,7 +69,7 @@ pred lessOrEqualReal = analytic.lessOrEqual
 pred hasResidue = mathlib.hasResidue
 pred isPolar = landau.isPolar
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // What this file proves:
 

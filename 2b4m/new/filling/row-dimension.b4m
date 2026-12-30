@@ -37,7 +37,7 @@ oper rankOf = admissible_data.rankOf
 
 pred lessOrEqualReal = analytic.lessOrEqual
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred isBelowChosenLevel = chosen_place_levels.isBelowChosenLevel
 pred stabilisersAreTrivial = chosen_place_levels.stabilisersAreTrivial

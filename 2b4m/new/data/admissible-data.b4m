@@ -244,8 +244,8 @@ oper halfGap(D: Data) => Nat
 
 // Vocabulary of the fields of a record, and the record's constructor below.
 
-macro divides(d, n) = peano.divides(d, n)
-macro isPrime(n) = mathlib.isPrime(n)
+pred divides = peano.divides
+pred isPrime = mathlib.isPrime
 
 sort InfinitePlace = different.InfinitePlace
 

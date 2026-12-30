@@ -51,7 +51,7 @@ oper fieldOfPlace = mathlib_dataexist.fieldOfPlace
 
 pred isCMField = mathlib_lib.isCMField
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred isStablyUnramified = coprime_valuation.isStablyUnramified
 pred lessThanNat = peano.lessThan

@@ -128,7 +128,7 @@ hole aScalarPassesInsideAFinitelySupportedSum cites "std/ring/sum.b4m:aScalarPas
 macro aPowerOfAPrimitiveRootIsPrimitiveExactlyWhenTheExponentIsCoprimeToTheOrderHolds(n, k) =
   n != complex_root.ZERO_NAT ->
   ((forall theta: complex_root.Real;
-      complex_root.scaleReal(n, theta) = complex_root.twoPiReal ->
+      complex_root.scaleReal(n, theta) = complex_root.TWO_PI_REAL ->
       complex_root.isPrimitiveRoot(complex_root.cis(theta), complex_root.toInt(n))) and
    (k != complex_root.ZERO_NAT ->
     forall z: complex_root.CStar;

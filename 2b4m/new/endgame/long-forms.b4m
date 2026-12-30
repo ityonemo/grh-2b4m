@@ -102,7 +102,7 @@ oper chainRank = admissible_data.chainRank
 pred volumesAreNonzero = row_volume.volumesAreNonzero
 pred volumeFactorsThroughLifts = row_volume.volumeFactorsThroughLifts
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred lessThanReal = real.lessThan
 pred lessOrEqualReal = analytic.lessOrEqual

@@ -34,7 +34,7 @@ sort Nat = admissible_data.Nat
 sort CMField = mathlib_d7.CMField
 sort PadicEmbedding = mathlib_lib.PadicEmbedding
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred isStablyUnramified = coprime_valuation.isStablyUnramified
 

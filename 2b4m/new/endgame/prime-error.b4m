@@ -87,7 +87,7 @@ pred isMeasurable = mathlib.isMeasurable
 pred lessOrEqualReal = analytic.lessOrEqual
 pred hasResidue = mathlib.hasResidue
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `Nat.totient`: Euler's totient function
 

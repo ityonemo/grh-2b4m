@@ -76,7 +76,7 @@ pred isIntegrableOnPositiveReals = mathlib.isIntegrableOnPositiveReals
 pred isMeasurable = mathlib.isMeasurable
 pred nonzero = complex.nonzero
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `IsPolar E r`: E is measurable and at most C eᵛ for v ≥ 0, and its Laplace transform
 // Φ(s) = ∫₀^∞ E(v) e^((1 − s) v) dv, for Re s > 2, continues meromorphically, with (s − 1) Φ

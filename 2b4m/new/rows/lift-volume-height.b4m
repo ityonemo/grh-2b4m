@@ -45,7 +45,7 @@ pred hasBoundedDenominators = fit_twists.hasBoundedDenominators
 pred aSubspaceContainingTheLiftsOfTheEigenformsInEachGoodIdempotentImageContainsAllGoodLifts = row_volume.aSubspaceContainingTheLiftsOfTheEigenformsInEachGoodIdempotentImageContainsAllGoodLifts
 pred differsByPowersOfTheLevelNorm = triangle_level_exponent.differsByPowersOfTheLevelNorm
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 oper chainLength = hecke_value_height.chainLength
 oper directionCost = hecke_value_height.directionCost

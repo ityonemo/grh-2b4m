@@ -60,8 +60,8 @@ pred aNaturalNumberLiesInAFinitePlaceExactlyWhenTheResidueCharacteristicDividesI
 pred twoNaturalNumbersHaveTheSameResidueExactlyWhenTheyAreCongruentHolds = mathlib_l5.twoNaturalNumbersHaveTheSameResidueExactlyWhenTheyAreCongruentHolds
 pred aCongruenceModuloAProductHoldsModuloEachFactorHolds = mathlib_l5.aCongruenceModuloAProductHoldsModuloEachFactorHolds
 
-macro isPrime(n) = mathlib.isPrime(n)
-macro divides(d, n) = peano.divides(d, n)
+pred isPrime = mathlib.isPrime
+pred divides = peano.divides
 
 sort Nat = peano.Nat
 sort Parameters = different.Parameters

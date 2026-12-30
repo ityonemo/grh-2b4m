@@ -20,7 +20,7 @@ sort Ring = ring_power.Ring
 
 oper factorial = peano.factorial
 
-macro lessOrEqual(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqual = peano.lessOrEqual
 
 // `Matrix.nonsing_inv_mul_cancel_left`: for a matrix A with unit determinant, A⁻¹ * (A * B) = B
 // opaque: Matrix, Matrix.nonsing_inv_mul_cancel_left

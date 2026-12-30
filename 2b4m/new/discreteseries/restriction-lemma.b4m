@@ -41,9 +41,9 @@ pred lessOrEqualReal = real.lessOrEqual
 pred isParamOf = flensted_jensen.isParamOf
 pred hasBoundedEntries = flensted_jensen.hasBoundedEntries
 
-macro hasLargeGap(eps, l, a) = flensted_jensen.hasLargeGap(eps, l, a)
-macro sizeOfSigns(eps) = flensted_jensen.sizeOfSigns(eps)
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred hasLargeGap = flensted_jensen.hasLargeGap
+oper sizeOfSigns = flensted_jensen.sizeOfSigns
+pred lessOrEqualNat = peano.lessOrEqual
 
 const ONE_REAL = real.ONE
 const ONE_NAT = numerals.ONE_NAT

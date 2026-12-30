@@ -20,7 +20,7 @@ const ONE_NAT = admissible_data.ONE_NAT
 oper liftCount = admissible_data.liftCount
 oper dataOfTameCharacter = algebraic_part_defs.dataOfTameCharacter
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 sort Data = admissible_data.Data
 

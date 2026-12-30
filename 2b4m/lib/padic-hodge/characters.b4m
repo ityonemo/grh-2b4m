@@ -31,7 +31,7 @@ theory mathlib_dataexist <<< "../../mathlib-dataexist.b4m"
 theory peano <<< "std/peano.b4m"
 theory numerals <<< "../../numerals.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort PadicEmbedding = mathlib_lib.PadicEmbedding
 sort FinitePlace = mathlib_dataexist.FinitePlace

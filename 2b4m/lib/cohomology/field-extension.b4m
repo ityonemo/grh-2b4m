@@ -17,7 +17,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 // `IsProperOver.isCohomEquiv_field_extension`: [Lean: lemma IsProperOver.isCohomEquiv_field_extension {a b} {φ : S ⟶ T} (e : a ≫ φ = b) (hS : IsField S) (hT : IsField T) (iS : IsAIC S) (iT : IsAIC T) : Components ⟨ZMod ℓ⟩ (baseChangeTransition s _ e)] instance context: {ℓ n W} [ThePrime ℓ] {R S T : CommRingCat} {s : W ⟶ reprBy R} (h : IsProperOver s) (u : IsUnit (ℓ : R))
 // opaque: the vocabulary of the quoted Lean statement

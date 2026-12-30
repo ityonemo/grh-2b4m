@@ -63,7 +63,7 @@ pred isCMField = mathlib_lib.isCMField
 pred natInIdealSquare = mathlib_lib.natInIdealSquare
 pred idealDividesDifferent = mathlib_lib.idealDividesDifferent
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort CMField = mathlib_lib.CMField
 sort PadicEmbedding = mathlib_lib.PadicEmbedding

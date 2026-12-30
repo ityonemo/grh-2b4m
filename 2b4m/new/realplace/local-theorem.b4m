@@ -50,7 +50,7 @@ pred hasPlace = bruhat.hasPlace
 pred lessEqualExtended = bruhat.lessEqualExtended
 pred lessThanNat = bruhat.lessThanNat
 
-macro lessEqualNat(a, b) = bruhat.lessEqualNat(a, b)
+pred lessEqualNat = bruhat.lessEqualNat
 
 pred holdsAlmostEverywhere = bruhat.holdsAlmostEverywhere
 pred isSFinite = bruhat.isSFinite

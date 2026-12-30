@@ -29,7 +29,7 @@ oper mainScale = admissible_data.mainScale
 pred isFitFamily = fit_twists.isFitFamily
 pred heightLe = heights.heightLe
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 const NINE_HUNDRED_NINETY_NINE_NAT: Nat =
   addNat(mulNat(numerals.NINETY_NINE_NAT, numerals.TEN_NAT), numerals.NINE_NAT)

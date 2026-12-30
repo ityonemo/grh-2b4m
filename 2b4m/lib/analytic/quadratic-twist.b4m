@@ -93,7 +93,7 @@ pred inComplexSet = mathlib_lib.inComplexSet
 pred isCompactSet = mathlib_lib.isCompactSet
 pred isPrimitive = mathlib.isPrimitive
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // What this file proves:
 

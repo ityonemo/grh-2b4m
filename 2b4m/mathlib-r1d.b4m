@@ -16,7 +16,7 @@ oper fromReal = complex.fromReal
 oper mulReal = real.mul
 oper pi = real.pi
 
-macro twoPi = real.twoPi
+const TWO_PI = real.TWO_PI
 
 // `Real.fourierChar`: the standard additive character of the reals, as a map ℝ → ℂ
 // to relocate to lib/shimura/lie-exponential-r1.b4m
@@ -203,7 +203,7 @@ hole aMorphismOfSchemesLocallyOfFinitePresentationAtTheSourceIsLocallyOfFinitePr
 // `Real.fourierChar_apply, Complex.exp_pi_mul_I`: the standard additive character of the reals sends t to the complex exponential of 2 pi i t, and the exponential of pi times i is minus one
 
 macro theStandardAdditiveCharacterOfTheRealsIsTheComplexExponentialOfTwoPiITAndTheExponentialOfPiITimesOneHalfIsMinusOneHolds =
-  (forall t: Real; fourierChar(t) = exp(mul(fromReal(mulReal(twoPi, t)), i))) and
+  (forall t: Real; fourierChar(t) = exp(mul(fromReal(mulReal(TWO_PI, t)), i))) and
   exp(mul(fromReal(pi), i)) = neg(ONE)
 
 hole theStandardAdditiveCharacterOfTheRealsIsTheComplexExponentialOfTwoPiITAndTheExponentialOfPiITimesOneHalfIsMinusOne cites "std/complex/exp.b4m:theStandardAdditiveCharacterOfTheRealsIsTheComplexExponentialOfTwoPiITAndTheExponentialOfPiITimesOneHalfIsMinusOne":

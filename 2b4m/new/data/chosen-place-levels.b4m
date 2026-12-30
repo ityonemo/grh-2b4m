@@ -55,8 +55,8 @@ oper towerExponent = admissible_data.towerExponent
 const TWO_NAT = numerals.TWO_NAT
 const ZERO_REAL = real.ZERO
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
-macro divides(d, n) = peano.divides(d, n)
+pred lessOrEqualNat = peano.lessOrEqual
+pred divides = peano.divides
 
 // A subgroup K of the finite adelic general linear group of an index type of `cardinality` indices
 

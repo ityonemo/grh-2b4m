@@ -35,7 +35,7 @@ const ZERO_NAT = peano.ZERO
 oper mulNat = peano.mul
 oper powerNat = peano.power
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // A finite point of the unitary group: an element g of `Gf E n`
 
@@ -104,7 +104,7 @@ pred isInPadicValuationRing(l: Nat, n: Nat)
 
 // Lean: `natCast_mem (valRingCp l)`: a natural number lies in the valuation ring of `ℂ_[l]`.
 
-macro aNaturalNumberLiesInTheValuationRingHolds(l, n) = isInPadicValuationRing(l, n)
+pred aNaturalNumberLiesInTheValuationRingHolds = isInPadicValuationRing
 
 hole aNaturalNumberLiesInTheValuationRing cites "std/field/valuation.b4m:aNaturalNumberLiesInTheValuationRing":
   forall l: Nat; forall n: Nat; aNaturalNumberLiesInTheValuationRingHolds(l, n)

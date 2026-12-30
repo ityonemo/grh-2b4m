@@ -46,7 +46,7 @@ oper gainOrZero = size_estimates.gainOrZero
 oper gainLogSum = size_estimates.gainLogSum
 oper heightPerRow = size_estimates.heightPerRow
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred lessThanReal = real.lessThan
 pred isGoodDatum = good_datum_exists.isGoodDatum

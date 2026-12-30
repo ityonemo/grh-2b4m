@@ -60,7 +60,7 @@ oper mulScalar(c: TwistScalar, cOther: TwistScalar) => TwistScalar
 
 pred hasNormSquaredAPowerOfTheResidueRingSize(D: Data, c: TwistScalar)
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 // for a ramified pair p, e ≥ 1 and 1 ≤ n ≤ m, each (νϑⁿ)⁻¹ is tame for the modulus
 // M^e·Q, and every c with |c(ϑ)|² = C·Π(z) costs one square

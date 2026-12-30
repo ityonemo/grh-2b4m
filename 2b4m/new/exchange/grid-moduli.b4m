@@ -48,7 +48,7 @@ sort RowIndex = algebraic_part_defs.RowIndex
 pred lessThanNat = peano.lessThan
 pred lessThanInt = integer.lessThan
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred theAuxiliaryPairOfALiftFitsTheDoubledParameter = algebraic_part_defs.theAuxiliaryPairOfALiftFitsTheDoubledParameter
 pred theLemmaCardDetIndexAddBigCharExpHolds = line_coordinates.theLemmaCardDetIndexAddBigCharExpHolds

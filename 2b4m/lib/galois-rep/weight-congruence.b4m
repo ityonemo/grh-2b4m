@@ -30,7 +30,7 @@ sort Real = real.Real
 
 oper fieldOfPlace = mathlib_dataexist.fieldOfPlace
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 oper numberFieldOf = mathlib_lib.numberFieldOf
 

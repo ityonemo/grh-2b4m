@@ -11,7 +11,7 @@ theory test_cover <<< "test-cover.b4m"
 theory mathlib <<< "../../mathlib.b4m"
 theory peano <<< "std/peano.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort Nat = peano.Nat
 

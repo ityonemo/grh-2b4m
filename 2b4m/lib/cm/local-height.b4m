@@ -47,7 +47,7 @@ oper natAsComplex = sigma.natAsComplex
 
 pred inCMLattice = sigma.inCMLattice
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 pred isPrimeSevenModEight = sigma.isPrimeSevenModEight
 

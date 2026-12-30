@@ -10,7 +10,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 // `ellAdicCohom.map_galoisAction`: [Lean: lemma ellAdicCohom.map_galoisAction {X Y} (f : X ⟶ Y) (g : Γ) x : (ellAdicCohom R Ω n).map f.op ((galoisAction ..) g x) = (galoisAction ..) g ((ellAdicCohom ..).map f.op x)] instance context: {ℓ} [ThePrime ℓ] {n : ℕ} (R : CommRingCat) (Ω) [CommRing Ω] [Algebra R Ω] (Γ) [Group Γ] [MulSemiringAction Γ Ω] [SMulCommClass Γ R Ω]
 // opaque: the vocabulary of the quoted Lean statement

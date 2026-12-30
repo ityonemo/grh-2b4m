@@ -42,7 +42,7 @@ oper liftCount = admissible_data.liftCount
 oper blockIndexCount = algebraic_part_defs.blockIndexCount
 oper chainRank = algebraic_part_defs.chainRank
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 // `D.goodProjTranslate s z`: the form |𝖦|·e₀·s·z, the good part of the translate of z by s
 

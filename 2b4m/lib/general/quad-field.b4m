@@ -101,9 +101,9 @@ pred spanDividesDifferent = mathlib_lib.spanDividesDifferent
 pred differentIsSpanOf = mathlib_lib.differentIsSpanOf
 pred adjoinIsAll = mathlib_lib.adjoinIsAll
 
-macro isPrime(n) = mathlib.isPrime(n)
-macro divides(d, n) = peano.divides(d, n)
-macro dividesInt(d, n) = integer.divides(d, n)
+pred isPrime = mathlib.isPrime
+pred divides = peano.divides
+pred dividesInt = integer.divides
 
 // `QuadField d`: ℚ(√−d)
 

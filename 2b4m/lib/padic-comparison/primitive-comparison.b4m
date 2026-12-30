@@ -23,7 +23,7 @@ theory smooth_base_change_c <<< "../cohomology/smooth-base-change-c.b4m"
 theory mathlib <<< "../../mathlib.b4m"
 theory peano <<< "std/peano.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort Nat = peano.Nat
 

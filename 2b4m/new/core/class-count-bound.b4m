@@ -24,7 +24,7 @@ oper addNat = peano.add
 oper mulNat = peano.mul
 oper powerNat = peano.power
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 sort Nat = peano.Nat
 sort CMField = mathlib_lib.CMField

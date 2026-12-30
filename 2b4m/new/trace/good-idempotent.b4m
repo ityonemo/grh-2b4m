@@ -58,7 +58,7 @@ sort Data = admissible_data.Data
 const TWO_NAT = numerals.TWO_NAT
 const ONE_NAT = admissible_data.ONE_NAT
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 oper addNat = peano.add
 oper mulNat = peano.mul

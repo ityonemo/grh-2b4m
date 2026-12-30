@@ -75,7 +75,7 @@ sort Element = finite.Element
 sort Set = finite.Set
 sort Fn = finite.Fn
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 oper residueFieldSize = adele_topology.residueFieldSize
 oper placeNorm = adele_topology.placeNorm

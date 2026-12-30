@@ -8,7 +8,7 @@ theory mathlib <<< "../../mathlib.b4m"
 theory peano <<< "std/peano.b4m"
 theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort Nat = peano.Nat
 

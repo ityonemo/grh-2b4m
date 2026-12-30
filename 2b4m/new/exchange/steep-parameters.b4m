@@ -27,7 +27,7 @@ oper gridSigns = grid_parameters.gridSigns
 oper liftWeight = admissible_data.liftWeight
 oper toReal = admissible_data.toReal
 
-macro isFlag(z) = grid_parameters.isFlag(z)
+pred isFlag = grid_parameters.isFlag
 
 const ZERO_NAT = admissible_data.ZERO_NAT
 

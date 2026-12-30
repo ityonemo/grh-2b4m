@@ -28,7 +28,7 @@ pred isIndexOf = bruhat.isIndexOf
 pred isHermUnitForm = bruhat.isHermUnitForm
 pred lessThanNat = bruhat.lessThanNat
 
-macro lessEqualNat(a, b) = bruhat.lessEqualNat(a, b)
+pred lessEqualNat = bruhat.lessEqualNat
 
 oper addNat = bruhat.addNat
 oper mulNat = bruhat.mulNat

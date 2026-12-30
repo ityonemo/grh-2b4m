@@ -17,7 +17,7 @@ sort Nat = number_theory.Nat
 sort CMField = number_theory.CMField
 sort WeilData = number_theory.WeilData
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `exists_sub_residueOverN_mem_iff`: for z there is b such that for all residues y, the idempotent times (z - residueOverN y) is integral iff y = b
 // opaque: the vocabulary of the quoted Lean statement

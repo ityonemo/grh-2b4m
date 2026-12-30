@@ -17,7 +17,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 // `Comparison.coeffCompBij_id_iff_restrict`: [Lean: lemma Comparison.coeffCompBij_id_iff_restrict {C C' D S} [Category C] [Category C'] [Category D] [CommRing S] {φ N} {N' : AbFunctor C'} {α : N' ⟶ φ ⋙ N} {Ψ : C ⥤ D} {G M} (θ : Ψ ⋙ G ≅ M) : CoeffCompBij (S := S) (𝟙 (φ ⋙ Ψ)) α G ↔ (restrict φ (moduleCoeff M)).IsBijective α]
 // opaque: the vocabulary of the quoted Lean statement

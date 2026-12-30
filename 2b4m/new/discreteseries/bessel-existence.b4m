@@ -68,9 +68,9 @@ pred isParamOf = flensted_jensen.isParamOf
 pred lessOrEqualReal = real.lessOrEqual
 pred isInBesselS = bessel.isInBesselS
 
-macro hasLargeGap(eps, l, a) = flensted_jensen.hasLargeGap(eps, l, a)
-macro isElementOf(g, sh) = bessel.isElementOf(g, sh)
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred hasLargeGap = flensted_jensen.hasLargeGap
+pred isElementOf = bessel.isElementOf
+pred lessOrEqualNat = peano.lessOrEqual
 
 const TWO_NAT = numerals.TWO_NAT
 const FIVE_NAT = numerals.FIVE_NAT

@@ -44,7 +44,7 @@ pred isMeasurableFunction = bruhat.isMeasurableFunction
 pred lessThanNat = bruhat.lessThanNat
 pred lessEqualExtended = bruhat.lessEqualExtended
 
-macro lessEqualNat(a, b) = bruhat.lessEqualNat(a, b)
+pred lessEqualNat = bruhat.lessEqualNat
 
 pred isLevelOf = level_gauge.isLevelOf
 pred isGaugeOf = level_gauge.isGaugeOf

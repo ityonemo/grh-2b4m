@@ -84,8 +84,8 @@ pred lessThanReal = real.lessThan
 pred lessThanNat = peano.lessThan
 pred congruentMod = mathlib_dataexist.congruentMod
 
-macro isPrime(n) = mathlib.isPrime(n)
-macro divides(d, n) = peano.divides(d, n)
+pred isPrime = mathlib.isPrime
+pred divides = peano.divides
 
 const THIRTEEN_NAT: Nat = addNat(numerals.TEN_NAT, numerals.THREE_NAT)
 const TWELVE_NAT = numerals.TWELVE_NAT

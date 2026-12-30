@@ -18,7 +18,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 // `Devissage.bijective_of_sigma_repr`: [Lean: lemma Devissage.bijective_of_sigma_repr {A B f} (h : @Devissage C _ A B f) (k : ∀ ι (c : ι → C), AllBijective (f (freeAb.obj (sigma (reprBy <| c ·))))) S : AllBijective (f S)] instance context: {C} [Category C] {N K : AbFunctor C} {A} {C : _} [Category A] [Category C] {Φ} [@IsExactFunctor A C _ _ Φ] {G S S' n e F} {N : _} {M I} {d : I → ℕ} (θ : ∀ i, H (Φ G) F (d i)) {X : ShortComplex (AbFunctor A)} (h : X.ShortExact) {θ}
 // opaque: the vocabulary of the quoted Lean statement

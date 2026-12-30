@@ -71,7 +71,7 @@ pred hasGap = flensted_jensen.hasGap
 pred hasLargeGap = flensted_jensen.hasLargeGap
 pred hasMatrixDerivativeAt = flensted_jensen.hasMatrixDerivativeAt
 
-macro sizeOfSigns(eps) = flensted_jensen.sizeOfSigns(eps)
+oper sizeOfSigns = flensted_jensen.sizeOfSigns
 
 const ZERO_NAT = haar.ZERO_NAT
 

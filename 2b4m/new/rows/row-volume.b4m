@@ -16,7 +16,7 @@ sort Data = admissible_data.Data
 sort Nat = peano.Nat
 sort TwistScalar = cost_of_squares.TwistScalar
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred costsSquares = cost_of_squares.costsSquares
 pred hasNormSquaredAPowerOfTheResidueRingSize = cost_of_squares.hasNormSquaredAPowerOfTheResidueRingSize

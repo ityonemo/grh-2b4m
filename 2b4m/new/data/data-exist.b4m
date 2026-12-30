@@ -29,8 +29,8 @@ pred theClassOfAProductOfIdealsIsTheProductOfTheClassesHolds = mathlib_l5.theCla
 pred anIdealIsPrincipalExactlyWhenItsClassIsOneHolds = mathlib_l5.anIdealIsPrincipalExactlyWhenItsClassIsOneHolds
 pred aMapFromAFiniteSetToAStrictlySmallerFiniteSetIdentifiesTwoElementsHolds = mathlib_l5.aMapFromAFiniteSetToAStrictlySmallerFiniteSetIdentifiesTwoElementsHolds
 
-macro divides(d, n) = peano.divides(d, n)
-macro isPrime(n) = mathlib.isPrime(n)
+pred divides = peano.divides
+pred isPrime = mathlib.isPrime
 
 sort Real = real.Real
 sort Parameters = different.Parameters
@@ -79,7 +79,7 @@ oper mulInt = integer.mul
 oper subInt = integer.sub
 oper toInt = embedding.toInt
 
-macro dividesInt(d, n) = integer.divides(d, n)
+pred dividesInt = integer.divides
 
 oper unitValue = different.unitValue
 oper placeOfInt = different.placeOfInt

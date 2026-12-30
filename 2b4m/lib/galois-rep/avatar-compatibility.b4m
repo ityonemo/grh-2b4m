@@ -46,7 +46,7 @@ oper fieldOfPlace = mathlib_dataexist.fieldOfPlace
 
 pred placeContainsNat = mathlib_dataexist.placeContainsNat
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort CMField = mathlib_lib.CMField
 sort PadicEmbedding = mathlib_lib.PadicEmbedding

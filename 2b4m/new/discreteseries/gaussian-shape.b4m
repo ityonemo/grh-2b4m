@@ -126,9 +126,9 @@ pred isParamOf = flensted_jensen.isParamOf
 pred isInMaxCompactU = flensted_jensen.isInMaxCompactU
 pred hasBoundedEntries = flensted_jensen.hasBoundedEntries
 
-macro hasLargeGap(eps, l, a) = flensted_jensen.hasLargeGap(eps, l, a)
-macro sizeOfSigns(eps) = flensted_jensen.sizeOfSigns(eps)
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred hasLargeGap = flensted_jensen.hasLargeGap
+oper sizeOfSigns = flensted_jensen.sizeOfSigns
+pred lessOrEqualNat = peano.lessOrEqual
 
 const ONE_REAL = real.ONE
 const ZERO_REAL = real.ZERO

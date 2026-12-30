@@ -11,7 +11,7 @@ sort NumberField = mathlib_dataexist.NumberField
 
 const ONE_NAT = peano.ONE
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 // `exists_fixed_orthonormal_frame`: Lean signature: lemma exists_fixed_orthonormal_frame {O n} [CommRing O] [Fintype n] [StarRing O] {τ p} (hO : IsProfiniteRing O) {m c : O} (he : IsTameAtLevel τ p 0) (hc : τ c = c) (uc : IsUnit (c - star c)) (hτ : ∀ x, τ (star x) = star (τ x)) {Y : Matrix n n O} (u : IsUnit Y) (h₁ : Yᴴ = Y) (h₂ : Y.map τ = Y) : ∃ g W, g = 1 + W * (Y - 1) ∧ g.map τ = g ∧ gᴴ * Y * g = 1
 // opaque: commutative star rings O, IsProfiniteRing, IsTameAtLevel τ p m, the automorphism τ, Matrix n n O, conjugate transpose, IsUnit, Matrix.map

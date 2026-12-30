@@ -106,7 +106,7 @@ pred lessThanReal = real.lessThan
 pred isUOf = haar.isUOf
 pred isParamOf = flensted_jensen.isParamOf
 
-macro hasLargeGap(eps, l, a) = flensted_jensen.hasLargeGap(eps, l, a)
+pred hasLargeGap = flensted_jensen.hasLargeGap
 
 const ONE_MATRIX = minor_expansion.ONE_MATRIX
 const ONE_REAL = real.ONE

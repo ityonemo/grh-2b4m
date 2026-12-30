@@ -28,7 +28,7 @@ const TWO_NAT = numerals.TWO_NAT
 const ONE_INT = mathlib_dataexist.ONE_INT
 const THREE_REAL = numerals.THREE
 
-macro divides(d, n) = peano.divides(d, n)
+pred divides = peano.divides
 
 sort Complex = complex.Complex
 sort DirichletCharacter = mathlib.DirichletCharacter
@@ -45,7 +45,7 @@ oper fromReal = complex.fromReal
 
 pred congruentMod = mathlib_dataexist.congruentMod
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 oper derivativeAt = complex.derivativeAt
 oper powerNat = peano.power

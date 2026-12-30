@@ -28,7 +28,7 @@ sort PadicEmbedding = mathlib_lib.PadicEmbedding
 
 const ZERO_NAT = peano.ZERO
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `exists_rep_span_diagonal`: [Lean: lemma exists_rep_span_diagonal {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E] (F : Filter (FinPlace E)) J (P : FinPlace E → (PadicAlgCl ℓ)[X]) (h : ∀ τ, ∃ ρ : PadicRep Gal(Ω/E) ℓ, Continuous ρ.rep ∧ ∀ᶠ w in F, SphericalClause ρ.rep OccursIn (Set.indicator {τ} J) w (P w)) : ∃ b, ∃ r : GalRep ℓ E (Fin b), Continuous r ∧ (∀ v, diagonal v ∈ span (PadicAlgCl ℓ) (.range fun g ↦ (r g).1)) ∧ ∀ᶠ w in F, SphericalClause r OccursIn J w (P w)] instance context: {k K N R S A : Type} [NormedField k] [Fintype N] [CommRing R] [CommRing S] {m n} {e : Fin n → ℤ} (y : Matrix N N R) [NormedField K] [NormedAlgebra K k] [CommRing A] [Algebra A R] [Algebra A S] {E K₀ ℓ} [Field E] [EmbeddedNumberField E] [Field K₀] [NumberField K₀] [ThePrime ℓ]
 // opaque: filters on FinPlace E, the Hecke polynomials P w over PadicAlgCl ℓ, PadicRep and Galois representations Gal(Ω/E) →* GL (Fin b) over PadicAlgCl ℓ, SphericalClause, diagonal matrices, spans, cofinite filters; instance [EmbeddedNumberField E]

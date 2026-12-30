@@ -21,7 +21,7 @@ pred aPrimeIdealContainingAProductContainsAFactorHolds = mathlib_l3.aPrimeIdealC
 sort Data = admissible_data.Data
 sort Nat = admissible_data.Nat
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // for a twist ϑ with level places L, each chosen place of L is a chosen place of the datum, is trivial for ϑ.ψ, and lies above the group order
 

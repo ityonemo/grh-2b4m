@@ -21,8 +21,8 @@ sort FinitePlace = quad_field.FinitePlace
 
 pred placeContainsNat = quad_field.placeContainsNat
 
-macro isPrime(n) = mathlib.isPrime(n)
-macro divides(d, n) = peano.divides(d, n)
+pred isPrime = mathlib.isPrime
+pred divides = peano.divides
 
 pred anIdealContainmentOfADifferentIsDetectedByMembershipInASpanHolds = mathlib_j5.anIdealContainmentOfADifferentIsDetectedByMembershipInASpanHolds
 pred theAbsoluteValueOfAPowerIsThePowerOfTheAbsoluteValueAndRootsCompareHolds = mathlib_j5.theAbsoluteValueOfAPowerIsThePowerOfTheAbsoluteValueAndRootsCompareHolds
@@ -100,8 +100,8 @@ const SIX_NAT = different.SIX_NAT
 const ZERO_NAT = peano.ZERO
 const ONE_PADIC: PadicNumber
 
-macro lessOrEqualReal(a, b) = real.lessOrEqual(a, b)
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualReal = real.lessOrEqual
+pred lessOrEqualNat = peano.lessOrEqual
 
 // `l ∈ N.primeFactors`
 

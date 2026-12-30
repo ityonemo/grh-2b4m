@@ -42,7 +42,7 @@ oper absReal = real.abs
 oper mulReal = real.mul
 oper fieldOfInteger = mathlib_dataexist.fieldOfInteger
 
-macro dividesNat(d, n) = peano.divides(d, n)
+pred dividesNat = peano.divides
 macro lessEqualReal(a, b) = lessThanReal(a, b) or a = b
 
 // `QuadField d`, `c₀ d`, `sqrtNegDInt d` of `Lib/General/NumberTheory/QuadField`
@@ -240,7 +240,7 @@ oper fieldOfIdeal = mathlib_lib.fieldOfIdeal
 pred isPrincipal = mathlib.isPrincipal
 pred isPrimitive = mathlib.isPrimitive
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `class WeilData extends StablyUnram E, SplittingChar E where j : E; star_j : star j = -j; im_pos w : 0 < (Φ w j).im; α : (𝔸f E)ˣ; self_dual w : …; isIntegral_traceOne; υ_inert w : …`
 // A Weil datum is a member of this sort; `[Field E] [CMType E] [WeilData E]` is one binder `W: WeilData`, and `cmFieldOf` recovers E.

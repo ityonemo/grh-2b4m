@@ -55,7 +55,7 @@ oper rowParameter = index_types.rowParameter
 oper basisNumber = index_types.basisNumber
 oper paramW = index_types.paramW
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred lessThanNat = peano.lessThan
 pred lessThanInt = integer.lessThan

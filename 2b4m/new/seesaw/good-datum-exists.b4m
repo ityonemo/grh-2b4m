@@ -120,8 +120,8 @@ sort DenominatorWeights = admissible_evaluation.DenominatorWeights
 sort IntegralAdele = admissible_evaluation.IntegralAdele
 sort Reindexing = admissible_evaluation.Reindexing
 
-macro divides(d, n) = peano.divides(d, n)
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred divides = peano.divides
+pred lessOrEqualNat = peano.lessOrEqual
 macro isPrime(n) = primes.isPrime(embedding.toInt(n))
 
 // `Data.cutBound`: the bound on the denominators of the cuts of the stages

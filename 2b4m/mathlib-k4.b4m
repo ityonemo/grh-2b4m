@@ -218,7 +218,7 @@ hole theUnitsOfAFiniteFieldNumberOneFewerThanTheFieldAndEachUnitHasThatPowerOne 
 macro aPrimitiveRootOfUnityOfAGivenOrderHasEveryRootOfUnityOfThatOrderAsAPowerHolds =
   forall m: complex_root_of_unity.Nat; forall theta: complex_root_of_unity.Real;
     complex_root_of_unity.scaleReal(complex_root_of_unity.succNat(m), theta) =
-      complex_root_of_unity.twoPiReal ->
+      complex_root_of_unity.TWO_PI_REAL ->
     (complex_root_of_unity.isPrimitiveRoot(complex_root_of_unity.cis(theta),
        complex_root_of_unity.toInt(complex_root_of_unity.succNat(m))) and
      (forall z: complex_root_of_unity.CStar;

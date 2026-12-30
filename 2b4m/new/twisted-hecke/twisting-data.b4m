@@ -18,7 +18,7 @@ oper toReal = real.toReal
 
 pred lessThanReal = real.lessThan
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 pred aPowerWithBaseAtLeastOneIsAtLeastTheBaseHolds = mathlib_d5.aPowerWithBaseAtLeastOneIsAtLeastTheBaseHolds
 

@@ -20,7 +20,7 @@ oper liftCount = admissible_data.liftCount
 oper rowDim = good_idempotent.rowDim
 oper goodFormDim = good_form_transfer.goodFormDim
 
-macro lessOrEqualNat(a, b) = peano.lessOrEqual(a, b)
+pred lessOrEqualNat = peano.lessOrEqual
 
 // the data γ ϑ ≠ 0 with |γ ϑ/γ 1|² the ratio of Hecke value products, the surjection A from tables
 // onto the good forms on U(W_j), and the linear maps Ξ_ϑ with u_ϑ* Ξ_ϑ = γ_ϑ A, tested, integral

@@ -4,7 +4,7 @@
 theory cusp_forms <<< "../../lib/adelic/cusp-forms.b4m"
 theory mathlib <<< "../../mathlib.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 theory schur_module <<< "../../lib/gln/schur-module.b4m"
 theory mathlib_g7 <<< "../../mathlib-g7.b4m"

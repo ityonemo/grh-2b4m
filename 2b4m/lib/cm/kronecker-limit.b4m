@@ -15,7 +15,7 @@ sort Complex = complex.Complex
 sort Nat = peano.Nat
 sort PadicPlace = mathlib_lib.PadicPlace
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 pred isPrimeSevenModEight = sigma.isPrimeSevenModEight
 

@@ -84,7 +84,7 @@ pred absoluteDiscriminantIsAPowerOfTheRootDiscriminant(F: NumberField)
 
 pred degreeIsTwiceTheInfinitePlaceCount(F: NumberField)
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // What this file proves:
 

@@ -107,9 +107,9 @@ pred isUniformiser = frobenius.isUniformiser
 pred isCharacterOf = local_duality.isCharacterOf
 pred isOpenSubgroupOf = local_duality.isOpenSubgroupOf
 
-macro isLocalArtin(gamma, k, a, f) = local_duality.isLocalArtin(gamma, k, a, f)
-macro isLocalArtinOver(gamma, k, l, a, f) = local_duality.isLocalArtinOver(gamma, k, l, a, f)
-macro isPrime(p) = mathlib.isPrime(p)
+pred isLocalArtin = local_duality.isLocalArtin
+pred isLocalArtinOver = local_duality.isLocalArtinOver
+pred isPrime = mathlib.isPrime
 
 // `ideleAt w (principalIdele x)`: the image of a unit x of K in K_w^×
 

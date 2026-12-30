@@ -21,7 +21,7 @@ macro theLemmaNeDOfPlaceClassEqHolds(D, p, e) =
       placeClass(parametersOf(D), admissible_data.towerExponent(D),
         levelTower(parametersOf(D), admissible_data.towerExponent(D)), sigma) ->
     p != primeOf(parametersOf(D))
-macro divides(d, n) = peano.divides(d, n)
+pred divides = peano.divides
 
 pred leanPowDNeNegOneHolds = different.leanPowDNeNegOneHolds
 

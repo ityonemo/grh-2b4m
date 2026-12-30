@@ -92,8 +92,8 @@ oper aevalInteger = mathlib_lib.aevalInteger
 oper fieldOfInteger = mathlib_dataexist.fieldOfInteger
 oper zeroInteger = mathlib_lib.zeroInteger
 
-macro divides(d, n) = peano.divides(d, n)
-macro isPrime(n) = mathlib.isPrime(n)
+pred divides = peano.divides
+pred isPrime = mathlib.isPrime
 
 // `Parameters`: a positive multiple N₀ of 18480 and a prime d ≡ N₀/2 − 1 mod N₀.
 

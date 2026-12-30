@@ -96,7 +96,7 @@ oper levelGroupOrder = setup.levelGroupOrder
 oper besselDegree = setup.besselDegree
 oper massOfRank = setup.massOfRank
 
-macro bigSquare(D) = one_determinant.bigSquare(D)
+oper bigSquare = one_determinant.bigSquare
 
 pred isAdmissibleFilling = setup.isAdmissibleFilling
 pred realisesAmplitudeSums = setup.realisesAmplitudeSums

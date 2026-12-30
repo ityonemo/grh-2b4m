@@ -25,7 +25,7 @@ theory mathlib <<< "../../mathlib.b4m"
 sort NumberField = mathlib_dataexist.NumberField
 sort Real = real.Real
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 sort FinitePlace = mathlib_dataexist.FinitePlace
 sort Nat = peano.Nat

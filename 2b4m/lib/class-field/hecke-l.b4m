@@ -57,8 +57,8 @@ oper toReal = real.toReal
 oper absComplex = complex.abs
 oper reOfComplex = complex.re
 
-macro isPrime(n) = mathlib.isPrime(n)
-macro lessOrEqualReal(x, y) = real.lessOrEqual(x, y)
+pred isPrime = mathlib.isPrime
+pred lessOrEqualReal = real.lessOrEqual
 
 pred lessThanReal = real.lessThan
 

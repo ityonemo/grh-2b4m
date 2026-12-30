@@ -855,13 +855,13 @@ hole theTraceOfAnElementOfANumberFieldIsTheSumOfItsEmbeddingsAtThePlaces cites "
 
 macro theFourierCharacterIsOneExactlyWhenTheArgumentIsAnIntegerHolds =
   (forall x: real.Real;
-     (complex.exp(complex.mul(complex.fromReal(real.mul(real.twoPi(), x)), complex.i)) =
+     (complex.exp(complex.mul(complex.fromReal(real.mul(real.TWO_PI(), x)), complex.i)) =
         complex.ONE iff
       real.isInteger(x))) and
   (forall x: real.Real; forall y: real.Real;
-     complex.exp(complex.mul(complex.fromReal(real.mul(real.twoPi(), real.add(x, y))), complex.i)) =
-       complex.mul(complex.exp(complex.mul(complex.fromReal(real.mul(real.twoPi(), x)), complex.i)),
-         complex.exp(complex.mul(complex.fromReal(real.mul(real.twoPi(), y)), complex.i))))
+     complex.exp(complex.mul(complex.fromReal(real.mul(real.TWO_PI(), real.add(x, y))), complex.i)) =
+       complex.mul(complex.exp(complex.mul(complex.fromReal(real.mul(real.TWO_PI(), x)), complex.i)),
+         complex.exp(complex.mul(complex.fromReal(real.mul(real.TWO_PI(), y)), complex.i))))
 
 hole theFourierCharacterIsOneExactlyWhenTheArgumentIsAnInteger cites "std/real/fourier-character.b4m:theFourierCharacterIsOneExactlyWhenTheArgumentIsAnInteger":
   theFourierCharacterIsOneExactlyWhenTheArgumentIsAnIntegerHolds()

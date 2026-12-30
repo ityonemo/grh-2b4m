@@ -46,7 +46,7 @@ oper powerReal = real.power
 pred isCMField = mathlib_lib.isCMField
 pred lessOrEqualReal = analytic.lessOrEqual
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred isStablyUnramified = coprime_valuation.isStablyUnramified
 
@@ -73,7 +73,7 @@ pred theLengthOfASubmoduleOfCocyclesDetectedAtFinitelyManyPointsIsBoundedStateme
 // `length_le_of_detecting_points`.
 hole aSubmoduleOfFunctionsDetectedAtFinitelyManyPointsHasLengthAtMostTheValuationOfTheProductOfTheOrdersInternals:
   mathlib_l2.aModuleThatInjectsIntoAnotherHasAtMostItsLengthStatement() ->
-  mathlib_l2.theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesStatement() ->
+  mathlib_l2.theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesHolds() ->
   mathlib_l2.theCastOfAProductIsTheProductOfTheCastsStatement() ->
   theLengthOfASubmoduleOfCocyclesDetectedAtFinitelyManyPointsIsBoundedStatement()
 
@@ -86,7 +86,7 @@ proof
     mathlib_l2.aModuleThatInjectsIntoAnotherHasAtMostItsLengthStatement()
     [using theory(mathlib_l2) aModuleThatInjectsIntoAnotherHasAtMostItsLength]
   @the-determinant-of-a-diagonal-matrix-is-the-product-of-its-entries |
-    mathlib_l2.theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesStatement()
+    mathlib_l2.theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesHolds()
     [using theory(mathlib_l2) theDeterminantOfADiagonalMatrixIsTheProductOfItsEntries]
   @the-cast-of-a-product-is-the-product-of-the-casts |
     mathlib_l2.theCastOfAProductIsTheProductOfTheCastsStatement()

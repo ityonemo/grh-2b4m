@@ -34,7 +34,7 @@ sort Nat = peano.Nat
 
 const TWO_NAT = numerals.TWO_NAT
 
-macro divides(d, n) = peano.divides(d, n)
+pred divides = peano.divides
 
 pred theExistsIsEquivariantLiftResultHolds = exchange_difference.theExistsIsEquivariantLiftResultHolds
 pred theRhoBoxProdFactHolds = construction.theRhoBoxProdFactHolds

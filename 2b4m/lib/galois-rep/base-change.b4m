@@ -38,7 +38,7 @@ theory mathlib_dataexist <<< "../../mathlib-dataexist.b4m"
 theory peano <<< "std/peano.b4m"
 theory mathlib <<< "../../mathlib.b4m"
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 oper placeNorm = mathlib_dataexist.placeNorm
 

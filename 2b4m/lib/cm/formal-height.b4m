@@ -12,7 +12,7 @@ theory mathlib_lib <<< "../../mathlib-lib.b4m"
 
 sort Nat = peano.Nat
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 pred isPrimeSevenModEight = sigma.isPrimeSevenModEight
 pred theSquaringMapOfTheClassGroupOfAPrimeDiscriminantQuadraticFieldIsBijectiveStatement = genus.theSquaringMapOfTheClassGroupOfAPrimeDiscriminantQuadraticFieldIsBijectiveStatement

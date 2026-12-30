@@ -30,8 +30,8 @@ pred hasPlace = bruhat.hasPlace
 pred isMeasurableFunction = bruhat.isMeasurableFunction
 pred lessEqualExtended = bruhat.lessEqualExtended
 
-macro lessEqualNat(a, b) = bruhat.lessEqualNat(a, b)
-macro fixesLeftBy(sub, f) = level_gauge.fixesLeftBy(sub, f)
+pred lessEqualNat = bruhat.lessEqualNat
+pred fixesLeftBy = level_gauge.fixesLeftBy
 
 pred isLevelOf = level_gauge.isLevelOf
 pred isNear = flat_charts.isNear

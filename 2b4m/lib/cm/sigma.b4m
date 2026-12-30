@@ -48,7 +48,7 @@ const SIX_NAT = numerals.SIX_NAT
 const NINE_NAT = numerals.NINE_NAT
 const TWELVE_NAT = numerals.TWELVE_NAT
 
-macro isPrime(n) = mathlib_lib.isPrime(n)
+pred isPrime = mathlib_lib.isPrime
 
 // `[PrimeSevenModEight d]`: d is prime and d % 8 = 7
 

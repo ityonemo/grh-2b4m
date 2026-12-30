@@ -18,7 +18,7 @@ oper succ = peano.succ
 pred member = finite.member
 pred lessThan = peano.lessThan
 
-macro hasSize(A, n) = finite.hasSize(A, n)
+pred hasSize = finite.hasSize
 
 // `Mathlib.Algebra.Star`: a type with an involutive star.
 // lost: the type is one opaque sort, standing for each InvolutiveStar type

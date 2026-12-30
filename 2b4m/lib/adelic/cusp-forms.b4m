@@ -122,7 +122,7 @@ sort WeilData = number_theory.WeilData
 
 oper cmFieldOf = number_theory.cmFieldOf
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 pred isCMField = mathlib_lib.isCMField
 

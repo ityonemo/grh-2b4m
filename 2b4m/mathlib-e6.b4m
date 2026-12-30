@@ -58,7 +58,7 @@ const ZERO_REAL = real.ZERO
 
 pred lessOrEqualReal = analysis.lessOrEqualReal
 
-macro isPrime(n) = mathlib.isPrime(n)
+pred isPrime = mathlib.isPrime
 
 // `norm_algebraMap'`: for a normed algebra F over a normed field the norm of the image of x is the norm of x
 // opaque: the vocabulary of the quoted Mathlib statement
