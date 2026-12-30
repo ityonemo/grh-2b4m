@@ -511,7 +511,7 @@ hole anAdditiveCharacterSendsSumsToProducts cites "std/group/character.b4m:anAdd
 
 pred aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAreHolds()
 
-hole aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAre cites "std/matrix.b4m:aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAre":
+hole aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAre cites "std/mat.b4m:aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAre":
   aBlockUpperTriangularMatrixIsInvertibleExactlyWhenItsDiagonalBlocksAreHolds()
 
 // `Nat.card_pi`, `Fintype.card_eq_nat_card`, `Nat.card_congr`: the cardinality of a product of finite sets is the product of the cardinalities, and a bijection preserves cardinality

@@ -272,7 +272,7 @@ hole theIdentityConstantAndProjectionsHaveTheirEvidentFrechetDerivativesAndDeriv
 
 pred theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalenceHolds()
 
-hole theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence cites "std/matrix.b4m:theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence":
+hole theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence cites "std/mat/determinant.b4m:theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence":
   theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalenceHolds()
 
 // `cayleyChart_col_injective` (`Lib/DiscreteSeries/Haar/HaarColumnChart`): Lean signature: lemma cayleyChart_col_injective : (fun θ ↦ (cayleyChart 1 (skewColumnEquiv k₀ (θ, 0))).1.1.col k₀).Injective

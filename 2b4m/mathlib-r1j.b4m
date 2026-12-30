@@ -32,7 +32,7 @@ hole aMapIntoTheUnitsOfATopologicalMonoidIsContinuousExactlyWhenItsValueAndInver
 
 pred aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzeroHolds()
 
-hole aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzero cites "std/matrix/charpoly.b4m:aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzero":
+hole aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzero cites "std/mat/polynomial/characteristic-polynomial.b4m:aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzero":
   aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzeroHolds()
 
 // `Submonoid.closure_induction_left, Polynomial.Splits.eval_eq_prod_roots_of_monic, Matrix.charpoly_monic, Polynomial.card_roots_eq_natDegree, Matrix.eval_charpoly`: for a square complex matrix A and polynomial q the determinant of q(-A) is the product of q(-x) over the roots x of the characteristic polynomial of A counted with multiplicity
@@ -40,7 +40,7 @@ hole aRootOfTheCharacteristicPolynomialOfAnInvertibleMatrixIsNonzero cites "std/
 
 pred theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRootsHolds()
 
-hole theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRoots cites "std/matrix/charpoly.b4m:theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRoots":
+hole theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRoots cites "std/mat/polynomial/characteristic-polynomial.b4m:theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRoots":
   theDeterminantOfAPolynomialInTheNegatedMatrixIsTheProductOverTheCharacteristicRootsHolds()
 
 // `finsum_mem_finset_eq_sum, Finset.sum_image', Finset.sum_div, Finset.sum_eq_card_nsmul, mul_div_cancel₀`: a sum over the image of a finite set under a map vanishes when the sum over the set vanishes and each fibre contribution F(psi t) divided by the fibre size equals G t divided by a constant
@@ -88,7 +88,7 @@ hole theTotalDegreeAndHomogeneityLawsOfMultivariatePolynomialsAndTheirOneVariabl
 
 pred theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomialHolds()
 
-hole theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomial cites "std/matrix/charpoly.b4m:theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomial":
+hole theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomial cites "std/mat/polynomial/characteristic-polynomial.b4m:theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomial":
   theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLiftsAndDividesTheCharacteristicPolynomialHolds()
 
 // `Matrix.linearIndependent_pow, Matrix.det_vandermonde_eq_zero_iff, Matrix.det_apply, Fintype.card_of_bijective, Submodule.span_induction, Matrix.diagonal_pow, map_mul_right_nhds_one, isClosed_eq, IsClosed.closure_eq, mem_nhds_iff, Filter.univ_mem'`: powers of a matrix are linearly independent up to the degree of its minimal polynomial, a Vandermonde determinant vanishes exactly when two nodes agree, span induction, closure of a closed set is itself, and translation by an element maps neighbourhoods of one to neighbourhoods of that element
@@ -96,7 +96,7 @@ hole theMinimalPolynomialOfAMatrixOverAFractionFieldOfAnIntegrallyClosedDomainLi
 
 pred theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocksHolds()
 
-hole theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocks cites "std/matrix.b4m:theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocks":
+hole theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocks cites "std/mat.b4m:theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocks":
   theMatrixPowersVandermondeAndClosednessFactsUsedToReadOffEigenvalueBlocksHolds()
 
 // `Algebra.norm_eq_prod_embeddings, Finset.prod_fiberwise, Finset.prod_equiv, Complex.ofReal_pow`: the norm of a field extension is the product over its embeddings, a product over a finite type regroups by the fibres of a map and is reindexed along an equivalence
@@ -120,7 +120,7 @@ hole aConstantMultipleDividesAndEvaluationCommutesWithScalarsAndUnitValuedMapsAr
 
 pred theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatricesHolds()
 
-hole theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatrices cites "std/matrix/block.b4m:theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatrices":
+hole theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatrices cites "std/mat/block.b4m:theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatrices":
   theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsComposeWithMatricesHolds()
 
 // `Module.projective_lifting_property, LinearMap.exists_leftInverse_of_injective, Module.finrank_le_iff_exists_linearMap, LinearMap.surjective_rangeRestrict, Matrix.ext_iff_mulVec, Matrix.sum_mulVec, Pi.basis, Basis.sum_repr`: a linear map between finite free modules of ranks in the right order lifts through a surjection onto the range and has a left inverse when injective, matrices are equal when they agree on all vectors, mulVec commutes with finite sums, and a product of standard bases expands every element in terms of its basis
@@ -128,7 +128,7 @@ hole theTraceOfABlockDiagonalMatrixIsTheSumOfTheBlockTracesAndOuterProductsCompo
 
 pred theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractionsHolds()
 
-hole theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractions cites "std/matrix/linear-map.b4m:theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractions":
+hole theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractions cites "std/mat/linear-map.b4m:theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractions":
   theLiftingAndLeftInverseOfLinearMapsAndTheMatrixVectorAndBasisExpansionLawsUsedForRetractionsHolds()
 
 // `Lagrange.eval_interpolate_at_node`: the Lagrange interpolant of values at distinct nodes takes the prescribed value at each node
@@ -144,7 +144,7 @@ hole theLagrangeInterpolantTakesThePrescribedValueAtEachNode cites "std/ring/pol
 
 pred theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMapsHolds()
 
-hole theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMaps cites "std/matrix/charpoly.b4m:theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMaps":
+hole theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMaps cites "std/mat/polynomial/characteristic-polynomial.b4m:theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMaps":
   theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPolynomialsAndEvaluationCommuteWithRingMapsHolds()
 
 // `Matrix.IsDiag.diagonal_diag, Matrix.PosDef.diag_pos, CStarAlgebra.nonneg_iff_eq_star_mul_self, map_eq_zero, MulAction.orbitRel, Equiv.prodCongrLeft, Quotient.congr, Finset.prod_product, Finset.prod_eq_single, NumberField.InfinitePlace.mk_eq_iff`: a diagonal part of a matrix with off-diagonal zeros is diagonal, a positive definite matrix has positive diagonal, a nonnegative element of a C-star algebra is a star-square, orbit relations and quotients along product equivalences, a finite product with one nonzero index, and two embeddings give the same infinite place exactly when equal or conjugate
@@ -152,7 +152,7 @@ hole theRootsOfASeparablePolynomialUnderAMapAreListedOnceEachAndCharacteristicPo
 
 pred theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSignsHolds()
 
-hole theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSigns cites "std/matrix/positive.b4m:theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSigns":
+hole theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSigns cites "std/mat/positive.b4m:theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSigns":
   theDiagonalAndPositivityFactsAndQuotientAndPlaceFactsUsedToChangeSignsHolds()
 
 // `AdjoinRoot.lift, AdjoinRoot.mk_surjective, AdjoinRoot.ringHom_ext_iff, AdjoinRoot.mk_eq_zero, Irreducible.coprime_iff_not_dvd, RingHom.liftOfRightInverse, MonoidHom.liftOfSurjective, div_eq_of_eq_mul'`: the quotient of a polynomial ring by an irreducible polynomial has the lifting and surjection properties of AdjoinRoot, an irreducible is coprime to a polynomial exactly when it does not divide it, and ring homomorphisms lift along surjections with a right inverse
@@ -168,7 +168,7 @@ hole theAdjoinRootLiftingAndCoprimeFactsUsedToChangeSigns cites "std/ring/polyno
 
 pred theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClassesHolds()
 
-hole theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClasses cites "std/matrix/unitary.b4m:theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClasses":
+hole theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClasses cites "std/mat/unitary.b4m:theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClasses":
   theFunctionalCalculusAndCompactnessFactsUsedToBoundSignedFrameClassesHolds()
 
 // `RingHom.ext_zmod`: two ring homomorphisms out of the p-adic integers into a ring of characteristic p agree

@@ -193,12 +193,12 @@ pred aMonotoneSequenceOfSubmodulesIsDeterminedByItsSuccessorStepsAndAnInfimumCon
 hole aMonotoneSequenceOfSubmodulesIsDeterminedByItsSuccessorStepsAndAnInfimumContainsTheElementsOfAllItsMembers cites "std/ring/module/submodule.b4m:aMonotoneSequenceOfSubmodulesIsDeterminedByItsSuccessorStepsAndAnInfimumContainsTheElementsOfAllItsMembers":
   aMonotoneSequenceOfSubmodulesIsDeterminedByItsSuccessorStepsAndAnInfimumContainsTheElementsOfAllItsMembersStatement()
 
-// Mathlib `std/matrix/positive.b4m`. Matrix.PosDef.det_pos, Matrix.IsAccretive.det_pos, Matrix.PosSemidef | The determinant of a positive definite Hermitian matrix is positive, and the determinant of an accretive matrix has positive real part.
+// Mathlib `std/mat/positive.b4m`. Matrix.PosDef.det_pos, Matrix.IsAccretive.det_pos, Matrix.PosSemidef | The determinant of a positive definite Hermitian matrix is positive, and the determinant of an accretive matrix has positive real part.
 // opaque: the vocabulary of the quoted Lean statement
 
 pred theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositiveStatement()
 
-hole theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositive cites "std/matrix/positive.b4m:theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositive":
+hole theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositive cites "std/mat/positive.b4m:theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositive":
   theDeterminantOfAnAccretiveMatrixIsNonzeroOnItsPositiveSemidefinitePartAndTheDeterminantOfAPositiveDefiniteMatrixIsPositiveStatement()
 
 // Mathlib `CStarRing.norm_mul_mem_unitary, CStarRing.norm_mem_unitary_mul, CStarRing.norm_coe_unitary, Matrix.l2_opNorm_conjTranspose, Matrix.det_ne_zero_of_left_inverse`. In a C-star ring the norm of a product with a unitary element on either side is the norm of the other factor, a unitary element has norm one, the L2 operator norm of the conjugate transpose of a matrix equals its norm, and a matrix with a left inverse has nonzero determinant.
@@ -265,7 +265,7 @@ pred theGammaFunctionAtANaturalNumberIsTheFactorialAndTheDoublingGammaIsTheGamma
 hole theGammaFunctionAtANaturalNumberIsTheFactorialAndTheDoublingGammaIsTheGammaFunction cites "std/real/gamma.b4m:theGammaFunctionAtANaturalNumberIsTheFactorialAndTheDoublingGammaIsTheGammaFunction":
   theGammaFunctionAtANaturalNumberIsTheFactorialAndTheDoublingGammaIsTheGammaFunctionStatement()
 
-// Mathlib `std/matrix.b4m`. lintegral_inv_add_rpow, lintegral_norm_add_rpow, lintegral_eq_det_mul, Matrix.det_updateCol_sum, twoBlockTriangular_det₀ | The lower integral over the real line of the reciprocal of one plus the square raised to a real exponent is a gamma quotient, the lower integral of a power of a complex norm is the corresponding gamma quotient, the lower integral of a function composed with a real linear map of nonzero determinant is the integral divided by the determinant, and the determinant of a block triangular matrix is the product of the diagonal block determinants.
+// Mathlib `std/mat.b4m`. lintegral_inv_add_rpow, lintegral_norm_add_rpow, lintegral_eq_det_mul, Matrix.det_updateCol_sum, twoBlockTriangular_det₀ | The lower integral over the real line of the reciprocal of one plus the square raised to a real exponent is a gamma quotient, the lower integral of a power of a complex norm is the corresponding gamma quotient, the lower integral of a function composed with a real linear map of nonzero determinant is the integral divided by the determinant, and the determinant of a block triangular matrix is the product of the diagonal block determinants.
 // opaque: the vocabulary of the quoted Lean statement
 
 pred theLowerIntegralOfAPowerOfOnePlusTheSquaredNormOverARealSpaceIsAGammaQuotientAndTheDeterminantOfAColumnUpdateSumIsTheBlockTriangularDeterminantStatement()
@@ -371,7 +371,7 @@ qed
 
 pred aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuousStatement()
 
-hole aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuous cites "std/matrix/smooth.b4m:aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuous":
+hole aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuous cites "std/mat/smooth.b4m:aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuous":
   aSmoothFunctionOfAMatrixIsDifferentiableAndHenceContinuousAndTheEntryMapIsContinuousStatement()
 
 // Mathlib `Fintype.card_subtype_compl, Fintype.card_subtype_le, Int.units_ne_iff_eq_neg`. The numbers of elements of a finite type satisfying a predicate and its negation add up to the cardinality of the type, and a unit of the integers is different from one exactly when it is minus one.

@@ -187,7 +187,7 @@ hole theImageOfACompactSetInTheQuotientByAnOpenSubgroupIsFinite cites "std/topol
 
 pred aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInversesStatement()
 
-hole aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInverses cites "std/matrix.b4m:aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInverses":
+hole aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInverses cites "std/mat.b4m:aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInverses":
   aMatrixTimesItsInverseTimesAnotherMatrixIsTheOtherAndASubgroupIsClosedUnderProductsAndInversesStatement()
 
 // Mathlib `DoubleCoset.eq, DoubleCoset.mk, DoubleCoset.mem_quotToDoubleCoset`. For a homomorphism e : Δ → G, a subgroup K and representatives r c of the double cosets of the image of e and K, every g equals e γ · r c · k for some class c, γ ∈ Δ and k ∈ K.
@@ -383,7 +383,7 @@ hole aProductWithAnInverseIsAnElementExactlyWhenTheProductIsTheElementTimesTheOt
 
 pred theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposesStatement()
 
-hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes cites "std/matrix.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes":
+hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes cites "std/mat.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes":
   theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposesStatement()
 
 // Mathlib `IsCompact.image`. The image of a compact set under a continuous map is compact.
@@ -411,7 +411,7 @@ qed
 
 pred aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInItStatement()
 
-hole aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInIt cites "std/matrix.b4m:aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInIt":
+hole aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInIt cites "std/mat.b4m:aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInIt":
   aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesInItStatement()
 
 // Mathlib `Matrix.PosDef.of_dotProduct_mulVec_pos, Matrix.IsSymm.ext`. A complex matrix M with Mᵀ = M and ξᴴ M ξ > 0 (as a real number) for every nonzero ξ is positive definite.
@@ -419,7 +419,7 @@ hole aMatrixOverASubringIsInvertibleOverItExactlyWhenItAndItsInverseHaveEntriesI
 
 pred aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefiniteStatement()
 
-hole aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefinite cites "std/matrix/positive.b4m:aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefinite":
+hole aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefinite cites "std/mat/positive.b4m:aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefinite":
   aSymmetricComplexMatrixWithAPositiveQuadraticFormOnNonzeroVectorsIsPositiveDefiniteStatement()
 
 // Mathlib `Finset.sum_pos, Finset.prod_pos, Nat.factorial_pos, star_right_conjugate_pos, isRegular_iff_ne_zero`. A finite sum of positive terms over a nonempty index set is positive, a finite product of positive terms is positive, n! > 0, and a conjugate-symmetric product x̄ x is positive for x ≠ 0 in an ordered star ring that is a domain.
@@ -572,7 +572,7 @@ hole theExtendedNormOfAScalarMultipleIsTheProductOfTheExtendedNorms cites "std/r
 
 pred aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOneStatement()
 
-hole aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOne cites "std/matrix.b4m:aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOne":
+hole aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOne cites "std/mat/determinant.b4m:aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOne":
   aDeterminantOfAConjugateTransposeIsTheConjugateOfTheDeterminantAndAUnitriangularMatrixHasDeterminantOneStatement()
 
 // Mathlib `MeasureTheory.lintegral_mconv, MeasureTheory.lintegral_lintegral_swap, MeasureTheory.Measure.mconv`. For measures μ and ν on a group and a measurable f, the lower integral of f against the convolution μ ∗ ν is the iterated lower integral of f (x y) over μ then ν, and iterated lower integrals of a jointly measurable function can be exchanged.
@@ -589,7 +589,7 @@ hole theLowerIntegralAgainstAConvolutionOfMeasuresIsTheIteratedLowerIntegralInEi
 
 pred aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumnsStatement()
 
-hole aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumns cites "std/matrix.b4m:aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumns":
+hole aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumns cites "std/mat/determinant.b4m:aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumns":
   aDeterminantIsTheSumOverPermutationsOfSignedProductsAndIsInvariantUnderTransposeAndPermutingColumnsStatement()
 
 // Mathlib `AddMonoidAlgebra.coeff_mul_apply_left, Finset.sum_eq_single, Finsupp.sum`. For elements f, g of a monoid algebra, the coefficient of f g at x is the sum over the support of g of f (x − y) g y; a sum with one nonzero term is that term.

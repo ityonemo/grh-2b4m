@@ -77,8 +77,82 @@ macro aPrimitiveRootHasInjectivePowersModuloItsOrderHolds =
       root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
       root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
 
-hole aPrimitiveRootHasInjectivePowersModuloItsOrder cites "std/field/cyclotomic.b4m:aPrimitiveRootHasInjectivePowersModuloItsOrder":
+fact powersAgreeExactlyWhenTheExponentsAreCongruent = root_of_unity.powersAgreeExactlyWhenTheExponentsAreCongruent
+
+theorem aPrimitiveRootHasInjectivePowersModuloItsOrder:
   aPrimitiveRootHasInjectivePowersModuloItsOrderHolds()
+proof
+  @generalize-root |
+    fix root: root_of_unity.FStar {
+      @root-nonzero |
+        root_of_unity.nonzero(root)
+        [by predicate generalize-root]
+      @generalize-n |
+        fix n: root_of_unity.Int {
+          @defined-at-n |
+            root_of_unity.nonzero(root) or root_of_unity.nonnegInt(n)
+            [using tautology root-nonzero]
+          @given-primitive |
+            assume root_of_unity.isPrimitiveRoot(root, n) {
+              @the-primitive |
+                root_of_unity.isPrimitiveRoot(root, n)
+                [by hypothesis given-primitive]
+              @the-law-for-every-pair |
+                forall i, j: root_of_unity.Int;
+                  (root_of_unity.power(root, i) = root_of_unity.power(root, j) iff
+                   root_of_unity.dividesInt(n, root_of_unity.subInt(i, j)))
+                [using specialize powersAgreeExactlyWhenTheExponentsAreCongruent(root, n)
+                  the-primitive]
+              @generalize-i |
+                fix i: root_of_unity.Int {
+                  @defined-at-i |
+                    root_of_unity.nonzero(root) or root_of_unity.nonnegInt(i)
+                    [using tautology root-nonzero]
+                  @generalize-j |
+                    fix j: root_of_unity.Int {
+                      @defined-at-j |
+                        root_of_unity.nonzero(root) or root_of_unity.nonnegInt(j)
+                        [using tautology root-nonzero]
+                      @the-law-at-the-pair |
+                        (root_of_unity.power(root, i) = root_of_unity.power(root, j) iff
+                         root_of_unity.dividesInt(n, root_of_unity.subInt(i, j)))
+                        [by apply_at(i, j) the-law-for-every-pair]
+                      @the-forward-direction |
+                        root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
+                        root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
+                        [by equiv_forward the-law-at-the-pair]
+                    }
+                  @discharge-j |
+                    forall j: root_of_unity.Int;
+                      root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
+                      root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
+                    [by generalize generalize-j]
+                }
+              @conclusion-the-powers-are-injective |
+                forall i, j: root_of_unity.Int;
+                  root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
+                  root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
+                [by generalize generalize-i]
+            }
+          @discharge-primitive |
+            root_of_unity.isPrimitiveRoot(root, n) ->
+            forall i, j: root_of_unity.Int;
+              root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
+              root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
+            [by discharge given-primitive]
+        }
+      @discharge-n |
+        forall n: root_of_unity.Int;
+          root_of_unity.isPrimitiveRoot(root, n) ->
+          forall i, j: root_of_unity.Int;
+            root_of_unity.power(root, i) = root_of_unity.power(root, j) ->
+            root_of_unity.dividesInt(n, root_of_unity.subInt(i, j))
+        [by generalize generalize-n]
+    }
+  @conclusion |
+    aPrimitiveRootHasInjectivePowersModuloItsOrderHolds()
+    [by generalize generalize-root]
+qed
 
 // `aPowerOfAnElementOfFiniteOrderDependsOnlyOnTheExponentModuloTheOrder`: for x with x^N = 1, x^a = x^(a mod N) (`pow_eq_pow_mod`)
 // lost: the case N = 0, where Lean's a % 0 = a makes the conclusion trivial; N != ZERO is assumed because peano.mod is guarded.
@@ -243,7 +317,7 @@ hole aPredicateHoldsEventuallyAtTopExactlyWhenItHoldsBeyondSomeBound cites "std/
 
 pred theBlockEliminationIdentitiesForMatricesOverACommutativeRingHoldHolds()
 
-hole theBlockEliminationIdentitiesForMatricesOverACommutativeRingHold cites "std/matrix.b4m:theBlockEliminationIdentitiesForMatricesOverACommutativeRingHold":
+hole theBlockEliminationIdentitiesForMatricesOverACommutativeRingHold cites "std/mat.b4m:theBlockEliminationIdentitiesForMatricesOverACommutativeRingHold":
   theBlockEliminationIdentitiesForMatricesOverACommutativeRingHoldHolds()
 
 // `thePiNormIsBoundedExactlyWhenEveryCoordinateIsBounded`: the sup norm of a finite family is at most c ≥ 0 exactly when every coordinate norm is (`pi_norm_le_iff_of_nonneg`, `norm_le_pi_norm`)
@@ -273,7 +347,7 @@ hole aDifferenceDividesTheDifferenceOfTheValuesOfAPolynomial cites "std/polynomi
 
 pred theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds()
 
-hole theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial cites "std/matrix.b4m:theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial":
+hole theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial":
   theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds()
 
 // `theDeterminantMapPreservesDivisibility`: if a divides b in a matrix algebra over a commutative ring then det a divides det b (`map_dvd detMonoidHom`)
@@ -281,7 +355,7 @@ hole theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolyno
 
 pred theDeterminantMapPreservesDivisibilityHolds()
 
-hole theDeterminantMapPreservesDivisibility cites "std/matrix.b4m:theDeterminantMapPreservesDivisibility":
+hole theDeterminantMapPreservesDivisibility cites "std/mat/determinant.b4m:theDeterminantMapPreservesDivisibility":
   theDeterminantMapPreservesDivisibilityHolds()
 
 // `aLinearMapOutOfABasisTakesTheValuesOfItsConstructionData`: the linear map constructed from values on a basis agrees with the linear combination of those values (`Basis.constr_apply`)
@@ -346,7 +420,7 @@ hole aRingHomomorphismCommutesWithTheEvaluationOfAPolynomial cites "std/polynomi
 
 pred theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntriesHolds()
 
-hole theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries cites "std/matrix.b4m:theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries":
+hole theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries cites "std/mat/determinant.b4m:theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntries":
   theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntriesHolds()
 
 // `aFiniteProductIsZeroExactlyWhenSomeFactorIsZero`: a finite product in a ring with no zero divisors is zero exactly when one of its factors is (`Finset.prod_eq_zero_iff`)

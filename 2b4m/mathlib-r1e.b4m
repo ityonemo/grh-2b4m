@@ -9,7 +9,7 @@ theory ring_preserves <<< "std/ring/homomorphism/preserves.b4m"
 
 pred aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitianHolds()
 
-hole aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitian cites "std/matrix.b4m:aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitian":
+hole aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitian cites "std/mat.b4m:aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitian":
   aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItIsHermitianHolds()
 
 // `Matrix.PosDef.trace_pos, Matrix.PosDef.dotProduct_mulVec_pos, Matrix.PosDef.smul, IsUnit.posDef_star_left_conjugate_iff`: a positive definite matrix has positive trace and positive quadratic form on nonzero vectors, a positive scalar multiple is positive definite, and positive definiteness is preserved by conjugation with a unit
@@ -17,7 +17,7 @@ hole aMatrixMappedAlongAStarCompatibleInjectiveRingHomomorphismIsHermitianIffItI
 
 pred aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugationHolds()
 
-hole aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugation cites "std/matrix.b4m:aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugation":
+hole aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugation cites "std/mat/trace.b4m:aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugation":
   aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPositiveScalingAndUnitConjugationHolds()
 
 // `Matrix.charpoly_map, Matrix.eval_charpoly, Matrix.exists_mulVec_eq_zero_iff, Matrix.map_trace, Matrix.map_injective`: the characteristic polynomial commutes with ring homomorphism mapping, its value at a scalar vanishes exactly when the matrix less that scalar kills a nonzero vector, trace commutes with mapping, and mapping along an injective ring homomorphism is injective
@@ -25,7 +25,7 @@ hole aPositiveDefiniteMatrixHasPositiveTraceAndQuadraticFormAndIsPreservedByPosi
 
 pred theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvaluesHolds()
 
-hole theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvalues cites "std/matrix.b4m:theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvalues":
+hole theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvalues cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvalues":
   theCharacteristicPolynomialAndTraceCommuteWithMappingAndItsRootsAreTheEigenvaluesHolds()
 
 // `Rat.den_intCast, Rat.inv_intCast_den, IsIntegral.isIntegral_ratCast_iff`: a rational number integral over the integers is an integer and an integer has denominator one
@@ -49,7 +49,7 @@ hole theNormOfAnElementOfAnIdealIsDivisibleByTheIdealNormAndASmallMultipleIsZero
 
 pred theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositiveHolds()
 
-hole theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositive cites "std/matrix.b4m:theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositive":
+hole theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositive cites "std/mat/determinant.b4m:theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositive":
   theTraceIsTheSumOfTheCharacteristicRootsAndPositiveDefiniteDeterminantAndKroneckerArePositiveHolds()
 
 // `NumberField.classNumber_eq, abs_choice, Subgroup.mem_sup`: the class number of the rationals is one, an element of a linearly ordered ring equals its absolute value or its negation, and membership in a join of two subgroups is a product of members
@@ -105,7 +105,7 @@ hole aFinitelySupportedSumOverAllIndicesEqualsTheFiniteSumOverAFiniteSetContaini
 
 pred aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTermHolds()
 
-hole aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTerm cites "std/matrix.b4m:aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTerm":
+hole aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTerm cites "std/mat.b4m:aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTerm":
   aPolynomialAtADiagonalMatrixIsTheDiagonalOfValuesAndASumWithOneNonzeroTermIsThatTermHolds()
 
 // `Finite.le_ciSup, ciSup_le', lt_ciSup_iff, le_ciSup, v.map_sum_le, Valuation.pos_iff`: bounds on a supremum of a bounded family of reals: each member is at most it, it is at most any common bound, and a strict inequality below it is witnessed by a member, with the ultrametric bound of a valuation on a finite sum
@@ -137,7 +137,7 @@ hole aFinitelySupportedSumTransportsAlongBijectionsAndCancelsOverAPartitionWhose
 
 pred theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOneHolds()
 
-hole theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOne cites "std/matrix.b4m:theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOne":
+hole theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOne cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOne":
   theCharacteristicPolynomialIsMonicAndTransposeInvariantAndTheLagrangeBasisSumsToOneHolds()
 
 // `IncidenceAlgebra.moebius_inversion_bot, Finset.sum_fiberwise_eq_sum_filter, FreeAbelianGroup.equivFinsupp, CharP.charP_of_injective_ringHom, Int.cast_inj`: Mobius inversion over a lattice of subspaces determines a finitely supported integer combination by its sums over lower sets, with counting of fibres, a free abelian group identified with finitely supported functions, and the characteristic of a field mapping injectively into another
@@ -265,7 +265,7 @@ hole aPrimeCoprimeToAModulusRecursInProgressionsAndUnitsOfFiniteQuotientsHaveFin
 
 pred theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpectedHolds()
 
-hole theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpected cites "std/matrix.b4m:theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpected":
+hole theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpected cites "std/mat/determinant.b4m:theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpected":
   theVandermondeDeterminantAndDiagonalAndConjugateCharacteristicPolynomialsAndTraceOfALinearMapAreComputedAsExpectedHolds()
 
 // `zorn IsChain.exists_maxChain, IsDedekindDomain.exists_add_spanSingleton_mul_eq, Ideal.exists_isMaximal_dvd_of_dvd_absNorm, NumberField.coeIdeal_differentIdeal, NumberField.differentIdeal_eq_differentIdeal_mul_differentIdeal, Nat.self_le_factorial, Nat.dvd_factorial, Filter.map_add_atTop_eq_nat, Nat.coprime_of_dvd, FractionalIdeal.spanSingleton_le_iff_mem`: a chain in a set with a relation lies in a maximal chain, an ideal of a Dedekind domain avoiding a prime is represented by a sum with a principal ideal, a prime dividing the absolute norm of an ideal lies under a maximal ideal dividing it, the different ideal of a number field is a product of the different ideals of a tower and agrees with its fractional ideal, factorials are at least their argument and divisible by smaller naturals, and naturals sharing no prime divisor are coprime

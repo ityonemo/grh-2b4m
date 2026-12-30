@@ -72,7 +72,7 @@ hole aStrictlyDifferentiableMapWithSurjectiveDerivativeMapsNeighbourhoodsOntoNei
 
 pred theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefiniteHolds()
 
-hole theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefinite cites "std/matrix/positive.b4m:theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefinite":
+hole theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefinite cites "std/mat/positive.b4m:theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefinite":
   theDeterminantIsInvariantUnderReindexingAndASubmatrixOfAPositiveSemidefiniteMatrixIsPositiveSemidefiniteHolds()
 
 // `Finset.Ioc_self, abs_le, Finset.single_le_sum`: Ioc a a is empty, |x| ≤ c exactly when -c ≤ x ≤ c, and a term of a finite sum of nonnegative terms is at most the sum
@@ -168,7 +168,7 @@ hole theCardinalityOfATypeWithOneElementIsOne cites "std/set/finite.b4m:theCardi
 
 pred aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds()
 
-hole aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant cites "std/matrix/block.b4m:aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant":
+hole aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant cites "std/mat/block.b4m:aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant":
   aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds()
 
 // `map_pow`: a ring homomorphism φ satisfies φ (x ^ n) = (φ x) ^ n
@@ -259,7 +259,7 @@ hole aFiniteSumOverAFintypeIsTheFullSumAndAConstantFactorMovesThroughIt cites "s
 
 pred similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpolyHolds()
 
-hole similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpoly cites "std/matrix/charpoly.b4m:similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpoly":
+hole similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpoly cites "std/mat/polynomial/characteristic-polynomial.b4m:similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpoly":
   similarMatricesHaveTheSameCharacteristicPolynomialAndCharpolyOfAMapIsTheMapOfTheCharpolyHolds()
 
 // `Polynomial.exists_monic_irreducible_factor, Polynomial.squarefree_mul_iff, Polynomial.natDegree_mul, IsAlgClosed.exists_aeval_eq_zero, Irreducible.natDegree_pos`: a nonunit polynomial over a field has a monic irreducible factor, a product is squarefree exactly when the factors are squarefree and coprime, degrees add for nonzero factors, and an irreducible polynomial over an algebraically closed field has a root in it
@@ -275,7 +275,7 @@ hole aPolynomialOverAFieldHasAMonicIrreducibleFactorAndFactorizationRespectsSqua
 
 pred theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotientHolds()
 
-hole theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotient cites "std/matrix/charpoly.b4m:theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotient":
+hole theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotient cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotient":
   theCharacteristicPolynomialOfAnEndomorphismIsTheProductOverAStableSubspaceAndItsQuotientHolds()
 
 // `Polynomial.scaleRoots_aeval_eq_zero`: if ξ is a root of a polynomial c over k in an algebra K, then (algebraMap a) • ξ is a root of c.scaleRoots a
@@ -315,7 +315,7 @@ hole aContinuousLinearMapCommutesWithTheIntervalIntegralAndAContinuousFunctionIs
 
 pred theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProductHolds()
 
-hole theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProduct cites "std/matrix/trace.b4m:theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProduct":
+hole theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProduct cites "std/mat/trace.b4m:theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProduct":
   theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInnerProductHolds()
 
 // `isStarProjection_iff'`: an element p of a star ring is a star projection exactly when p is self-adjoint and idempotent
@@ -323,7 +323,7 @@ hole theTraceOfAProductOfMatricesIsBoundedByTheProductOfTheNormsUnderTheTraceInn
 
 pred aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotentHolds()
 
-hole aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotent cites "std/matrix/projection.b4m:aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotent":
+hole aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotent cites "std/mat/projection.b4m:aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotent":
   aDiagonalZeroOneMatrixOfAPredicateIsASelfAdjointIdempotentHolds()
 
 // `Cardinal.mk_complex, Cardinal.continuum_le_cardinal_of_module, Algebra.IsAlgebraic.cardinalMk_le_max, Cardinal.mk_quotient_le, Cardinal.mk_set_le`: #ℂ = 2^ℵ₀; a vector space over ℚ_p of positive dimension has at least continuum many elements; an algebraic extension of an infinite field F has at most max(#F, ℵ₀) elements; a quotient has at most as many elements as the type; the cardinality of the set of functions ℕ → ℚ is the continuum

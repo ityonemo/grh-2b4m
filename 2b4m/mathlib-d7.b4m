@@ -299,7 +299,7 @@ hole aSumOverAFiniteSetIsInvariantUnderABijectionOfTheIndexSet cites "std/ring/s
 
 pred theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds()
 
-hole theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomial cites "std/matrix.b4m:theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomial":
+hole theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomial cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomial":
   theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds()
 
 // `Matrix.trace_eq_neg_charpoly_coeff`, `Matrix.charpoly_mul_comm'`: the trace of a square matrix is minus the coefficient of X^(n-1) of its characteristic polynomial, and AB and BA have the same characteristic polynomial for rectangular A, B up to the power of X.
@@ -307,7 +307,7 @@ hole theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheIm
 
 pred theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomialHolds()
 
-hole theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomial cites "std/matrix.b4m:theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomial":
+hole theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomial cites "std/mat/polynomial/characteristic-polynomial.b4m:theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomial":
   theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomialHolds()
 
 // `det_classical`: [Lean: @[simp] lemma det_classical {i} : @det m i _ R _ A = A.det]
@@ -329,7 +329,7 @@ qed
 
 pred theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds()
 
-hole theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks cites "std/matrix.b4m:theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks":
+hole theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks cites "std/mat/determinant.b4m:theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks":
   theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds()
 
 // `Finset.prod_add_ordered`, `Fintype.prod_sum`, `Finset.prod_fiberwise_eq_prod_filter`, `Finset.dvd_prod_of_mem`: a product over a finite set of sums expands as an ordered sum of products, a product may be taken over the fibres of a map, and each factor divides the product.
@@ -1265,7 +1265,7 @@ qed
 
 pred theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRulesHolds()
 
-hole theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRules cites "std/matrix.b4m:theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRules":
+hole theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRules cites "std/mat/trace.b4m:theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRules":
   theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRulesHolds()
 
 // `Algebra.norm_eq_prod_embeddings`, `norm_prod`, `prod_le_prod₀`: the field norm of an element of a finite extension of ℚ is the product of its images under the embeddings into an algebraically closed field, the norm of a finite product is the product of the norms, and a product of nonnegative factors bounded termwise is bounded by the product of the bounds.
@@ -2335,7 +2335,7 @@ qed
 
 pred theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwiseHolds()
 
-hole theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwise cites "std/matrix.b4m:theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwise":
+hole theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwise cites "std/mat/determinant.b4m:theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwise":
   theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwiseHolds()
 
 // `auxLift_injective`: For 1 ≤ j ≤ m, the lift θ_j^* from W_j to V_j is injective on forms of parameter ς and principal level g. [Lean: lemma Data.auxLift_injective : Injective (D.auxLift ϑ j)]
@@ -3069,7 +3069,7 @@ qed
 
 pred theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRulesHolds()
 
-hole theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRules cites "std/matrix.b4m:theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRules":
+hole theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRules cites "std/mat/determinant.b4m:theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRules":
   theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRulesHolds()
 
 // `denseRange_polyVector`: The vectors v_P = P(ζ)·exp(−|x|²/2), P a complex polynomial, are dense in the Fock space 𝓕. [Lean: lemma denseRange_polyVector : DenseRange (polyVector ε)]
@@ -3411,7 +3411,7 @@ qed
 
 pred theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds()
 
-hole theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRules cites "std/matrix.b4m:theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRules":
+hole theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRules cites "std/mat/determinant.b4m:theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRules":
   theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds()
 
 // `exists_short_basis`: For a natural number N ≠ 0 in the different of E, the lattice of V contains a basis of E^n of vectors of length at most 6N(fn)²/λ; f counts the infinite places, λ = min(1, first minimum of the lattice of V). Known result: Transference theorem: covering radius of a lattice against the first minimum of its dual. [Lean: lemma exists_short_basis {N} [NeZero N] (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) : ∃ Y : GL n E, ∀ j, Y.1.col j ∈ V.latticeBall (shortBasisConst E n N / V.firstMinimum)]

@@ -46,7 +46,7 @@ hole theLowerIntegralOfAProductOfIndependentFactorsIsTheProductOfTheLowerIntegra
 
 pred aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntriesStatement()
 
-hole aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntries cites "std/matrix.b4m:aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntries":
+hole aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntries cites "std/mat/trace.b4m:aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntries":
   aFiniteDoubleSumCanBeSummedInEitherOrderAndTheTraceIsTheSumOfTheDiagonalEntriesStatement()
 
 // Mathlib `MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm`, `MeasureTheory.integral_exp`. For a normalised Gaussian on a finite dimensional real space (the Haar volume has integral one against exp (-π q)), the lower integral of the extended norm of exp (-π q x) is 1.

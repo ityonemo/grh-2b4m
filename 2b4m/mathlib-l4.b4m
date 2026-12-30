@@ -374,7 +374,7 @@ hole aSumOverTheFibresOfAMapIsTheSumOverTheTarget cites "std/ring/sum.b4m:aSumOv
 
 pred theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefiniteStatement()
 
-hole theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefinite cites "std/matrix.b4m:theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefinite":
+hole theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefinite cites "std/mat.b4m:theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefinite":
   theGramMatrixOfAFamilyOfVectorsIsPositiveSemidefiniteStatement()
 
 // Mathlib `NormedRing.inverse_continuousAt`. In a complete normed ring, ring inversion on units is
@@ -391,7 +391,7 @@ hole theInverseOfAUnitIsContinuousAtOne cites "std/real/normed.b4m:theInverseOfA
 
 pred theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProductStatement()
 
-hole theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProduct cites "std/matrix.b4m:theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProduct":
+hole theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProduct cites "std/mat.b4m:theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProduct":
   theProductOfAMatrixWithAProductMatrixAndAVectorIsTheIteratedProductStatement()
 
 // Mathlib `Real.log_pow, Real.log_rpow, Real.log_sqrt, Real.log_inv, Real.log_one`. log (x ^ n) = n
@@ -532,7 +532,7 @@ hole anExtendedRealCastOfAReciprocalAndANaturalMultipleAreTheCast cites "std/rea
 
 pred theOperatorNormBoundsTheNormOfAMatrixVectorProductStatement()
 
-hole theOperatorNormBoundsTheNormOfAMatrixVectorProduct cites "std/matrix.b4m:theOperatorNormBoundsTheNormOfAMatrixVectorProduct":
+hole theOperatorNormBoundsTheNormOfAMatrixVectorProduct cites "std/mat.b4m:theOperatorNormBoundsTheNormOfAMatrixVectorProduct":
   theOperatorNormBoundsTheNormOfAMatrixVectorProductStatement()
 
 // Mathlib `Equiv.iInf_congr, exists_lt_of_ciInf_lt`. For an equivalence e, ⨅ i, f (e i) = ⨅ j, f j;
@@ -550,5 +550,5 @@ hole anInfimumOverAnEquivalentIndexSetIsTheSame cites "std/ordering.b4m:anInfimu
 
 pred aMatrixVectorProductIsTheSumOfItsColumnsStatement()
 
-hole aMatrixVectorProductIsTheSumOfItsColumns cites "std/matrix.b4m:aMatrixVectorProductIsTheSumOfItsColumns":
+hole aMatrixVectorProductIsTheSumOfItsColumns cites "std/mat.b4m:aMatrixVectorProductIsTheSumOfItsColumns":
   aMatrixVectorProductIsTheSumOfItsColumnsStatement()

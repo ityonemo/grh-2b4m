@@ -543,7 +543,7 @@ hole anOpenSubgroupOfATopologicalGroupIsClosed cites "std/topology/group.b4m:anO
 
 pred aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatricesHolds()
 
-hole aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatrices cites "std/matrix.b4m:aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatrices":
+hole aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatrices cites "std/mat.b4m:aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatrices":
   aFiniteRingHasAtMostAsManyInvertibleMatricesAsMatricesHolds()
 
 // `Subgroup.index_ker`, `Subgroup.card_le_card_group`: the index of the kernel of a homomorphism is the cardinality of its range, and a subgroup has at most the cardinality of the ambient finite group
@@ -831,7 +831,7 @@ hole aSumOverTheImageOfAnInjectiveMapOnASetIsTheSumOverTheSet cites "std/ring/su
 
 pred aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrixHolds()
 
-hole aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrix cites "std/matrix/transvection.b4m:aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrix":
+hole aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrix cites "std/mat/transvection.b4m:aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrix":
   aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrixHolds()
 
 // `IsCMField.complexEmbedding_complexConj`: for a CM field E, a complex embedding φ and x in E, φ (conj x) is the complex conjugate of φ x

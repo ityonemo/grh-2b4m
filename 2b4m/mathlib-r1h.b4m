@@ -21,7 +21,7 @@ hole aFieldFinitelyGeneratedOverAFieldMapsIntoAnyAlgebraicallyClosedExtension ci
 
 pred aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrixHolds()
 
-hole aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrix cites "std/matrix/charpoly.b4m:aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrix":
+hole aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrix cites "std/mat/polynomial/characteristic-polynomial.b4m:aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrix":
   aDistinctRootOfTheCharacteristicPolynomialHasEigenvectorsThatAreLinearlyIndependentAndFormAnInvertibleMatrixHolds()
 
 // `Module.FinitePresentation, Algebra.FinitePresentation.of_restrict_scalars_finitePresentation, Module.Finite.of_fg, ker_fG_of_surjective, LinearMap.liftBaseChangeEquiv, Module.nontrivial_dual_iff, Module.mem_support_iff_nontrivial_residueField_tensorProduct, Module.mem_support_iff_of_finite, Ideal.annihilator_map_mkQ_eq_colon, Ideal.Quotient.eq_zero_iff_mem, TrivSqZeroExt.algebraMap_eq_inl'`: tangent form of Nakayama: the kernel of a surjection from a finite type algebra onto a finitely presented base is a finitely generated module, a finite module is supported at a prime exactly when its tensor with the residue field is nontrivial, its annihilator modulo an ideal is the colon ideal, and a nontrivial finite dimensional space has a nonzero dual functional

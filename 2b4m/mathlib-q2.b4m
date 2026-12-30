@@ -95,7 +95,7 @@ hole aPolynomialIdentityFamilyOnATraceAlgebraIsDeterminedByTraceIdentitiesAndAFi
 
 pred theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBoundedHolds()
 
-hole theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBounded cites "std/matrix/kronecker.b4m:theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBounded":
+hole theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBounded cites "std/mat/kronecker.b4m:theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBounded":
   theSumOverAFiniteIndexAndKroneckerAndMatrixVectorProductsRearrangeAndAnAlgebraicClosureCompactImageIsBoundedHolds()
 
 // `IsCompact.isBounded, Bornology.IsBounded.exists_pos_norm_le, Submodule.span_le, Submodule.sum_mem, Submodule.map_span_le, norm_sum_le_of_forall_le_of_nonneg, norm_le_pi_norm`: the range of a continuous function on a compact space is bounded by a positive constant, a linear image of a span lies in a span exactly when the images of the generators do, submodules are closed under finite sums, and the norm of a finite sum is at most the sum of bounds on the terms
@@ -167,7 +167,7 @@ hole aFiniteFieldHasAnExtensionOfEveryDegreeWhoseGeneratorHasIrreducibleCharacte
 
 pred theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocksHolds()
 
-hole theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocks cites "std/matrix/charpoly.b4m:theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocks":
+hole theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocks cites "std/mat/polynomial/characteristic-polynomial.b4m:theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocks":
   theCharacteristicPolynomialIsInvariantUnderConjugationAndMapsAndBlockTriangularDeterminantsAreProductsOfDiagonalBlocksHolds()
 
 // `MonoidHom.normal_ker, Subgroup.Normal.conj_mem, adicCompletionIntegers.isUnit_iff_valued_eq_one, Subgroup.ofDiv, Multiplicative.ext, MonoidHom.mk', Units.coeHom, Circle.toUnits`: the kernel of a group homomorphism is normal and so closed under conjugation, a unit of the integers of the completion of a number field at a place is an element of valuation one, a subgroup of quotients is determined by its numerators, a map of an additive group to the circle defines a character of the multiplicative copy, and the circle embeds as units of the complex numbers

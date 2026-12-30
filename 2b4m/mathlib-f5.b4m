@@ -45,7 +45,7 @@ hole theSwapAndTheSumElimEquivalenceOnAProductOfMeasurePreservingMapsPreserveThe
 
 pred theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSameHolds()
 
-hole theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSame cites "std/matrix.b4m:theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSame":
+hole theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSame cites "std/mat.b4m:theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSame":
   theOperatorNormOfAProductIsAtMostTheProductOfTheOperatorNormsAndOfAConjugateTransposeIsTheSameHolds()
 
 // `norm_fderiv_le_of_lip'`: a function that is Lipschitz with constant c on a neighbourhood of a point has Fréchet derivative of norm at most c there
@@ -150,7 +150,7 @@ macro aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTermHolds =
        set_monoid.member(b, A) -> b != a -> set_monoid.valueAt(f, b) = set_monoid.E) ->
     set_monoid.setSum(A, f) = set_monoid.valueAt(f, a)
 
-hole aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTerm cites "std/matrix.b4m:aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTerm":
+hole aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTerm cites "std/mat.b4m:aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTerm":
   aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTermHolds()
 
 // `Valuation.valuationSubring`, `Subring.matrix`: the matrices over a valuation subring form a subring of the matrix ring, closed under products
@@ -224,7 +224,7 @@ qed
 
 pred theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertibleHolds()
 
-hole theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertible cites "std/matrix.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertible":
+hole theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertible cites "std/mat.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertible":
   theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertibleHolds()
 
 // `Subgroup.index_ker`, `MonoidHom.range_eq_top`: the index of the kernel of a group homomorphism is the cardinality of its range, and a surjective homomorphism has full range

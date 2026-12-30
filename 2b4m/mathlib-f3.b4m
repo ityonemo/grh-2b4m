@@ -128,7 +128,7 @@ hole anAdditiveCharacterAtAnIntegerMultipleIsThePowerOfItsValue cites "std/group
 
 pred theConjugateTransposeMovesAcrossTheDotProductHolds()
 
-hole theConjugateTransposeMovesAcrossTheDotProduct cites "std/matrix.b4m:theConjugateTransposeMovesAcrossTheDotProduct":
+hole theConjugateTransposeMovesAcrossTheDotProduct cites "std/mat.b4m:theConjugateTransposeMovesAcrossTheDotProduct":
   theConjugateTransposeMovesAcrossTheDotProductHolds()
 
 // `AddSubgroup.relIndex_map_map_of_injective`: for an injective homomorphism f and subgroups H, K, the relative index of f(H) in f(K) is the relative index of H in K
@@ -160,7 +160,7 @@ hole aRationalNumberIsIntegralOverTheIntegersExactlyWhenItIsAnInteger cites "std
 
 pred aPositiveDefiniteMatrixHasPositiveTraceHolds()
 
-hole aPositiveDefiniteMatrixHasPositiveTrace cites "std/matrix.b4m:aPositiveDefiniteMatrixHasPositiveTrace":
+hole aPositiveDefiniteMatrixHasPositiveTrace cites "std/mat/trace.b4m:aPositiveDefiniteMatrixHasPositiveTrace":
   aPositiveDefiniteMatrixHasPositiveTraceHolds()
 
 // `MeasureTheory.hasSum_integral_of_dominated_convergence`: if the integrals of a sequence of functions F n are dominated in norm by an integrable bound, the series of the F n converges almost everywhere and the series of their integrals converges to the integral of the sum

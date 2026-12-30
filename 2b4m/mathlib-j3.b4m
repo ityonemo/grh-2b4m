@@ -333,7 +333,7 @@ hole theRootChoiceRestrictsToTheCentralizerAndInducedClassFunctionsAreComputedOn
 
 pred aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubringHolds()
 
-hole aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubring cites "std/matrix/gl.b4m:aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubring":
+hole aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubring cites "std/mat/gl.b4m:aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubring":
   aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImageOfAnElementOfTheSubringHolds()
 
 // `Function.factorsThrough_iff, Matrix.toLin, Units.ext_iff, LinearMap.ext_iff, eq_mul_inv_iff_mul_eq`: a function on the general linear group constant on conjugacy classes factors through the similarity class of the endomorphism
@@ -341,7 +341,7 @@ hole aGeneralLinearGroupElementFixedEntrywiseByAnEndomorphismOfTheRingIsTheImage
 
 pred aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClassHolds()
 
-hole aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClass cites "std/matrix/gl.b4m:aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClass":
+hole aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClass cites "std/mat/gl.b4m:aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClass":
   aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClassHolds()
 
 // `Finset.induction_on_max, Matrix.fromBlocks_toBlocks, Matrix.isUnit_fromBlocks_zero₁₂', Equiv.sumCompl, Fintype.card_sum, Matrix.blockTriangular_reindex_iff, LinearEquiv.sumArrowLequivProdArrow, Matrix.fromBlocks_mulVec, Finset.prod_insert`: a block triangular invertible matrix has invertible diagonal blocks, the parabolic subgroup is the semidirect product of its Levi and unipotent parts, and the mean over it is the iterated mean
@@ -349,7 +349,7 @@ hole aClassFunctionOnTheGeneralLinearGroupIsAFunctionOfTheSimilarityClass cites 
 
 pred aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMeanHolds()
 
-hole aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMean cites "std/matrix/block.b4m:aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMean":
+hole aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMean cites "std/mat/block.b4m:aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMean":
   aBlockTriangularInvertibleMatrixSplitsIntoItsDiagonalBlocksAndTheMeanOverTheParabolicSubgroupIsTheIteratedMeanHolds()
 
 // `Finset.sum_apply, Finset.prod_apply, Subgroup.comap, Nat.card_fin, Finset.mem_Iic, Submodule.finrank_quotient`: sums and products of functions evaluate pointwise, preimages of subgroups are subgroups, and the dimension of a quotient is a difference of dimensions
@@ -453,7 +453,7 @@ hole aSquarefreePolynomialMapsToASquarefreePolynomialUnderAFieldExtensionOfAPerf
 
 pred theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuationsHolds()
 
-hole theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuations cites "std/matrix/gl/iwahori.b4m:theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuations":
+hole theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuations cites "std/mat/gl/iwahori.b4m:theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuations":
   theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialMatricesWithCompatibleValuationsHolds()
 
 // `tendsto_zero_pow_of_v_lt_one, Filter.eventually_all, isOpen_integer, Valuation.integer, Matrix.GeneralLinearGroup.permGL, diagGL_mul_permGL, residue_eq_one_iff_lt, Matrix.BlockTriangular, intGL.map, mem_proIwahori_iff_of_unitriangular, conj_unitriangular_mem_proIwahori`: powers of an element of valuation below one tend to zero, a general linear group over a local field is a product of a unitriangular, a monomial and an integral part, a unitriangular matrix lies in the pro-p Iwahori subgroup exactly when its valuation conditions hold, and the residue map identifies the kernel of reduction with the entries of positive valuation
@@ -461,7 +461,7 @@ hole theBlockParahoricAndProIwahoriSubgroupsAreStableUnderConjugationByMonomialM
 
 pred thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHoldsHolds()
 
-hole thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHolds cites "std/matrix/gl/bruhat.b4m:thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHolds":
+hole thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHolds cites "std/mat/gl/bruhat.b4m:thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHolds":
   thePowersOfAnElementOfValuationBelowOneTendToZeroAndTheIwasawaBruhatDecompositionOfAGeneralLinearGroupHoldsHolds()
 
 // `exists_eigencharacter, exists_eigenvector_of_functional', exists_antitone_of_swap, Module.End.eigenspace, Module.End.invtSubmodule, Submodule.IsInvariant, Perm.monotone_iff, Tuple.monotone_sort, Finset.induction_on`: commuting operators on a finite-dimensional complex space have a common eigencharacter, a functional on an invariant subspace yields an eigenvector, and a property of permutations closed under swaps of inverted adjacent pairs reaches a sorted permutation

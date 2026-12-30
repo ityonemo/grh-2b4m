@@ -6,7 +6,7 @@
 
 pred aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumnStatement()
 
-hole aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumn cites "std/matrix.b4m:aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumn":
+hole aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumn cites "std/mat.b4m:aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumn":
   aMatrixTimesAStandardBasisVectorIsTheCorrespondingColumnStatement()
 
 // `Fin.reverseInduction`, `Nat.decreasingInduction`: a property of the indices of Fin n that holds at the last index and passes from each index to the one before it holds at every index

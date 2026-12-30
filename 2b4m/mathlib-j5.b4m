@@ -86,7 +86,7 @@ hole anEntireFunctionEqualsItsTaylorSeries cites "std/complex/analytic.b4m:anEnt
 
 pred theMatrixVectorProductIsAdditiveAndASumOfColumnsHolds()
 
-hole theMatrixVectorProductIsAdditiveAndASumOfColumns cites "std/matrix.b4m:theMatrixVectorProductIsAdditiveAndASumOfColumns":
+hole theMatrixVectorProductIsAdditiveAndASumOfColumns cites "std/mat.b4m:theMatrixVectorProductIsAdditiveAndASumOfColumns":
   theMatrixVectorProductIsAdditiveAndASumOfColumnsHolds()
 
 // `MeasureTheory.integral_div`: for a function f and a constant c, ∫ f / c = (∫ f) / c
@@ -118,7 +118,7 @@ hole theCoefficientOfAPartialDerivativeOfAPowerSeriesIsTheShiftedCoefficientTime
 
 pred aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNormHolds()
 
-hole aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNorm cites "std/matrix/positive.b4m:aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNorm":
+hole aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNorm cites "std/mat/positive.b4m:aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNorm":
   aStarProjectionTimesAMatrixOfBoundedNormHasBoundedNormHolds()
 
 // `intervalIntegral.integral_eq_sub_of_hasDerivAt, Matrix.hasDerivAt_det, Matrix.nonsing_inv_mul, intervalIntegral.integral_hasDerivAt_right, HasDerivAt.cexp, HasDerivAt.const_mul, HasDerivAt.div`: the fundamental theorem of calculus for an interval integral of a derivative, the derivative of the determinant along a differentiable family of matrices, and the derivative rules for products, quotients and the exponential
@@ -142,7 +142,7 @@ hole theFrobeniusNormOfAnEntryMaskIsAtMostTheFrobeniusNormOfTheMatrix cites "std
 
 pred aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPartHolds()
 
-hole aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPart cites "std/matrix/positive.b4m:aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPart":
+hole aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPart cites "std/mat/positive.b4m:aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPart":
   aMatrixWithinOneOfTheIdentityInNormHasPositiveDefiniteHermitianPartHolds()
 
 // `LipschitzOnWith.zero_iff, Convex.lipschitzOnWith_of_nnnorm_hasFDerivWithin_le, convex_iff_forall_pos, IsAnalyticFamily.of_analyticAt, HasFDerivAt.comp_hasFDerivWithinAt, strongIntegral_eval`: a function with zero derivative on a convex set is constant (zero Lipschitz constant), the Frechet derivative of an analytic family of Bochner integrals is the integral of the derivatives, and the chain rule within a submodule
@@ -166,7 +166,7 @@ hole theConjugateOfAnIntegralIsTheIntegralOfTheConjugateAndATriangularProductHas
 
 pred theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHoldHolds()
 
-hole theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHold cites "std/matrix/positive.b4m:theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHold":
+hole theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHold cites "std/mat/positive.b4m:theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHold":
   theDeterminantOfAnIdentityPlusProductIsSymmetricAndTheCompressionIdentitiesOfTracesHoldHolds()
 
 // `Algebra.trace_eq_sum_automorphisms, Equiv.sum_comp, Equiv.bijective`: for a Galois extension the trace of an element is the sum of its images under the automorphisms, and a sum over a finite type is unchanged by precomposition with a bijection

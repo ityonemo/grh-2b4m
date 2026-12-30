@@ -160,7 +160,7 @@ hole theNormOfADifferenceAndTheSquareOfASumAreBoundedByTheNormsAndTheSumOfSquare
 
 pred theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminantHolds()
 
-hole theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminant cites "std/matrix.b4m:theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminant":
+hole theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminant cites "std/mat/determinant.b4m:theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminant":
   theDeterminantOfANegatedMatrixIsTheSignedDeterminantAndAMatrixWithAnInverseHasAUnitDeterminantHolds()
 
 // Mathlib `WithZero.exp_add`, `WithZero.lt_mul_exp_iff_le`, `div_le_iff₀`: the exponential of an integer is multiplicative in the exponent, and for a valuation v with values in a group with zero, v (a / b) ≤ 1 exactly when v a ≤ v b

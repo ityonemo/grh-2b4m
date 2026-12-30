@@ -121,7 +121,7 @@ hole aSpanOfAFamilyConsistsOfFinitelySupportedCombinationsAndIsPreservedByMapsPr
 
 pred theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependentHolds()
 
-hole theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependent cites "std/matrix.b4m:theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependent":
+hole theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependent cites "std/mat.b4m:theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependent":
   theMinorsOfAFamilyOfFunctionsAllVanishExactlyWhenTheFamilyIsLinearlyDependentHolds()
 
 // `CategoryTheory.freeAb.homEquiv, CategoryTheory.Adjunction.homEquiv, CategoryTheory.exact_cokernel, CategoryTheory.ShortComplex.exact_delta_f, Abelian.Ext.eq_zero_of_injective, CategoryTheory.Injective.ι, CategoryTheory.Limits.sigma.desc`: maps out of a free abelian group on an object correspond to maps out of the object, a coproduct inclusion family corresponds to a product of hom sets, and cokernels of injective presentations give exact sequences with vanishing connecting maps
@@ -137,7 +137,7 @@ hole theHomSetsOutOfAFreeAbelianGroupOnACoproductAreProductsAndInjectivePresenta
 
 pred theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrixHolds()
 
-hole theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrix cites "std/matrix.b4m:theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrix":
+hole theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrix cites "std/mat/determinant.b4m:theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrix":
   theDeterminantExpandsAlongAnyColumnOfASuccessorSizeMatrixHolds()
 
 // `MvPolynomial.PreSubmersivePresentation.naive, Algebra.IsEtaleAt.exists_isStandardEtale, Algebra.SubmersivePresentation.isStandardSmoothOfRelativeDimension, MvPolynomial.jacobian_eq_jacobiMatrix_det, MvPolynomial.aeval_val_relation, MvPolynomial.coeff_pderiv, MvPolynomial.comp_aeval_apply, Algebra.IsStandardEtale`: a system X = p(X) of polynomials is a standard smooth presentation of relative dimension zero with invertible Jacobian determinant, and an etale algebra at a prime has a standard etale neighbourhood presented by a monic polynomial

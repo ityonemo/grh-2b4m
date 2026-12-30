@@ -7,7 +7,7 @@ theory ideal_span <<< "std/ring/ideal/span.b4m"
 
 pred aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantStatement()
 
-hole aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant cites "std/matrix.b4m:aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant":
+hole aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant cites "std/mat/determinant.b4m:aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant":
   aRingAutomorphismCommutesWithFiniteProductsAndQuotientsAndTheDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantStatement()
 
 // Mathlib `analyticAt_congr, ContinuousAt.eventually_ne, Finset.prod_attach`. two functions that agree near a point are analytic there together, a continuous function nonzero at a point is nonzero at all nearby points, and a product over a Finset equals the product over its attached subtype.
@@ -39,7 +39,7 @@ hole theInverseFunctionTheoremForStrictlyDifferentiableMapsAndTheProductAndChain
 
 pred theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithItStatement()
 
-hole theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithIt cites "std/matrix/exponential.b4m:theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithIt":
+hole theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithIt cites "std/mat/exponential.b4m:theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithIt":
   theMatrixExponentialIsAnalyticAndTheExponentialOfAnElementCommutingWithAMatrixCommutesWithItStatement()
 
 // Mathlib `isCompact_closedBall, IsCompact.eventually_forall_mem, Differentiable.analyticAt, differentiable_pi, zpow_sub₀, zpow_ne_zero`. a closed ball is compact, a property that holds near the base value holds, for all parameters near the base point simultaneously, uniformly over a compact set of indices, a complex differentiable map into a finite product is analytic, and integer powers of a nonzero number are nonzero and subtract their exponents.
@@ -79,7 +79,7 @@ hole aContinuousLinearMapIsAnalyticAndAnalyticityIsPreservedByCompositionAndEven
 
 pred aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculusStatement()
 
-hole aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculus cites "std/matrix/spectral.b4m:aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculus":
+hole aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculus cites "std/mat/spectral.b4m:aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculus":
   aUnitaryMatrixCommutingWithAMatrixIsTheExponentialOfIfTimesTheArgumentOfItsContinuousFunctionalCalculusStatement()
 
 // Mathlib `Module.finBasis, Basis.equivFunL, ContinuousLinearEquiv.analyticAt, AnalyticAt.fun_comp, AnalyticAt.pi, MeasureTheory.integral_dirac`. a finite-dimensional complex normed space is continuously linearly equivalent to ℂ^n by a basis, a map into it is analytic at a point when each coordinate is, and the integral of a function against a Dirac measure is its value at the point.
@@ -119,7 +119,7 @@ hole aFunctionWithZeroDerivativeOnAConvexSetIsConstantThereAndLineDerivativesAre
 
 pred aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefiniteStatement()
 
-hole aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefinite cites "std/matrix/positive.b4m:aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefinite":
+hole aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefinite cites "std/mat/positive.b4m:aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefinite":
   aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongruenceByInjectiveMapsAndAPositiveDefinitePlusSemidefiniteMatrixIsPositiveDefiniteStatement()
 
 // Mathlib `isOpen_Ioi.mem_nhdsSet, upperHemicontinuous_spectrum, CStarAlgebra.isStrictlyPositive_iff_isSelfAdjoint_and_spectrum_pos, isStrictlyPositive_iff_posDef`. the spectrum of a complex matrix is upper hemicontinuous in the matrix, a self-adjoint matrix is strictly positive exactly when its spectrum is positive, and strictly positive matrices are the positive definite ones, so that the set of accretive matrices is open.
@@ -127,7 +127,7 @@ hole aPositiveDefiniteMatrixIsAccretiveAndAccretiveMatricesAreStableUnderCongrue
 
 pred theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPointsStatement()
 
-hole theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPoints cites "std/matrix/positive.b4m:theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPoints":
+hole theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPoints cites "std/mat/positive.b4m:theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPoints":
   theSetOfMatricesWithPositiveDefiniteHermitianPartIsAnOpenNeighbourhoodOfEachOfItsPointsStatement()
 
 // Mathlib `AnalyticAt.div_const, analyticAt_fst, analyticAt_snd, AnalyticAt.prodMk, AnalyticAt.mul`. an analytic function divided by a constant is analytic, the coordinate projections are analytic, and the pair and the product of analytic functions are analytic.
@@ -175,7 +175,7 @@ hole aSumOverAnInvolutiveSetOfPairsOfAnAntisymmetricTermIsZeroAndSumsOfIndicator
 
 pred aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHoldStatement()
 
-hole aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHold cites "std/matrix.b4m:aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHold":
+hole aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHold cites "std/mat.b4m:aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHold":
   aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTransposeIdentitiesForMatrixVectorProductsHoldStatement()
 
 // Mathlib `Matrix.replicateCol_inj`. the column matrix with one column x equals the column matrix with one column y exactly when x = y.
@@ -183,7 +183,7 @@ hole aMatrixOfFullRankActsOnVectorsByLeftAndRightMultiplicationAndTheFormAndTran
 
 pred aColumnMatrixDeterminesItsVectorStatement()
 
-hole aColumnMatrixDeterminesItsVector cites "std/matrix.b4m:aColumnMatrixDeterminesItsVector":
+hole aColumnMatrixDeterminesItsVector cites "std/mat.b4m:aColumnMatrixDeterminesItsVector":
   aColumnMatrixDeterminesItsVectorStatement()
 
 // Mathlib `QuotientGroup.lift, isOfFinOrder_of_finite, IsOfFinOrder.eq_one, MonoidHom.codRestrict, Continuous.subtype_mk, MonoidHom.toHomUnits, Units.coeHom, mul_zpow`. a homomorphism trivial on a subgroup descends to the quotient, an element of a finite group has finite order, a complex number of finite order with norm one in the relevant quotient is one, a homomorphism with values in a subgroup corestricts continuously to it, a homomorphism into a monoid factors through its units, and integer powers distribute over products.

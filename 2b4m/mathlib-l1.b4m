@@ -191,7 +191,7 @@ hole theNormOfAScalarMultipleIsTheNormOfTheScalarTimesTheNorm cites "std/real/no
 
 pred theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProductHolds()
 
-hole theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProduct cites "std/matrix.b4m:theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProduct":
+hole theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProduct cites "std/mat.b4m:theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProduct":
   theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProductHolds()
 
 // `Matrix.mulVec_sum`: M *ᵥ ∑ a ∈ s, f a = ∑ a ∈ s, M *ᵥ f a
@@ -200,7 +200,7 @@ hole theProductOfAMatrixWithAScalarMultipleOfAVectorIsTheScalarMultipleOfTheProd
 
 pred theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProductsHolds()
 
-hole theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProducts cites "std/matrix.b4m:theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProducts":
+hole theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProducts cites "std/mat.b4m:theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProducts":
   theProductOfAMatrixWithASumOfVectorsIsTheSumOfTheProductsHolds()
 
 // `Finset.sum_fn`: (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i for functions into a product
@@ -548,7 +548,7 @@ hole aPropertyOfAllEntriesOfAFinitelyIndexedFamilyIsAPropertyOfTheInitialEntries
 
 pred theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntriesHolds()
 
-hole theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntries cites "std/matrix.b4m:theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntries":
+hole theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntries cites "std/mat.b4m:theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntries":
   theEntryOfAProductOfMatricesIsTheSumOfTheProductsOfTheEntriesHolds()
 
 // `Finset.sum_comm'`: if x ∈ s ∧ y ∈ t x iff y ∈ t' ∧ x ∈ s' y, then ∑ x ∈ s, ∑ y ∈ t x, f x y = ∑ y ∈ t', ∑ x ∈ s' y, f x y

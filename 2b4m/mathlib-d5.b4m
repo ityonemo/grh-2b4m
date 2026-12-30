@@ -27,7 +27,7 @@ macro lessOrEqual(a, b) = peano.lessOrEqual(a, b)
 
 pred aNonsingularMatrixCancelsOnTheLeftOfAProductHolds()
 
-hole aNonsingularMatrixCancelsOnTheLeftOfAProduct cites "std/matrix.b4m:aNonsingularMatrixCancelsOnTheLeftOfAProduct":
+hole aNonsingularMatrixCancelsOnTheLeftOfAProduct cites "std/mat.b4m:aNonsingularMatrixCancelsOnTheLeftOfAProduct":
   aNonsingularMatrixCancelsOnTheLeftOfAProductHolds()
 
 // `MulChar.inv_apply_eq_inv'`: for a multiplicative character χ of a ring into a field, χ⁻¹ a = (χ a)⁻¹
@@ -45,7 +45,7 @@ hole theInverseOfAMultiplicativeCharacterTakesTheInverseValue cites "std/group/c
 
 pred theBilinearFormOfAMatrixAppliesThroughItsEntriesHolds()
 
-hole theBilinearFormOfAMatrixAppliesThroughItsEntries cites "std/matrix.b4m:theBilinearFormOfAMatrixAppliesThroughItsEntries":
+hole theBilinearFormOfAMatrixAppliesThroughItsEntries cites "std/mat.b4m:theBilinearFormOfAMatrixAppliesThroughItsEntries":
   theBilinearFormOfAMatrixAppliesThroughItsEntriesHolds()
 
 // `finprod_mem_union`: for disjoint sets s and t with finite multiplicative support on each, the finite product of f over s ∪ t is the product of the finite products over s and over t
@@ -146,7 +146,7 @@ hole theCardinalityOfAFiniteTypeIsInvariantUnderAnEquivalence cites "std/set/car
 
 pred aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItselfHolds()
 
-hole aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItself cites "std/matrix/positive.b4m:aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItself":
+hole aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItself cites "std/mat/positive.b4m:aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItself":
   aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItselfHolds()
 
 // `CStarRing.norm_of_mem_unitary`: a unitary element of a C*-ring has norm one
@@ -154,7 +154,7 @@ hole aStrictlyPositiveElementOfACStarAlgebraIsAStarMultipleOfItself cites "std/m
 
 pred theNormOfAUnitaryElementOfACStarRingIsOneHolds()
 
-hole theNormOfAUnitaryElementOfACStarRingIsOne cites "std/matrix/positive.b4m:theNormOfAUnitaryElementOfACStarRingIsOne":
+hole theNormOfAUnitaryElementOfACStarRingIsOne cites "std/mat/positive.b4m:theNormOfAUnitaryElementOfACStarRingIsOne":
   theNormOfAUnitaryElementOfACStarRingIsOneHolds()
 
 // `abs_prod`: |∏ i ∈ s, f i| = ∏ i ∈ s, |f i|

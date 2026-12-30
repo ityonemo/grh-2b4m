@@ -38,6 +38,7 @@ theory std_field_polynomial <<< "std/field/polynomial.b4m"
 theory number_theory <<< "lib/general/number-theory.b4m"
 theory integer <<< "std/integer.b4m"
 theory field_root <<< "std/field/root-of-unity.b4m"
+theory adjugate_left <<< "std/mat/determinant/adjugate-left.b4m"
 
 sort CMField = mathlib_lib.CMField
 sort Nat = mathlib_lib.Nat
@@ -226,12 +227,23 @@ hole overAPerfectFieldAPolynomialIsSeparableExactlyWhenItIsSquarefree cites "std
   overAPerfectFieldAPolynomialIsSeparableExactlyWhenItIsSquarefreeHolds()
 
 // `Matrix.adjugate_mul`: for a square matrix A, adjugate A * A = det A • 1.
-// opaque: the vocabulary of the quoted Mathlib statement
+// restated-specialized: std's matrices over one commutative scalar ring, the adjugate as the relation of std's adjugate, and the identity of the order of the matrix
+// general form: for a square matrix A over a commutative ring, adjugate A * A = det A • 1
 
-pred theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds()
+macro theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds =
+  forall matrix: adjugate_left.Mat; forall adjugate_matrix: adjugate_left.Mat;
+    (adjugate_left.rows(matrix) = adjugate_left.cols(matrix) and
+     adjugate_left.isTheAdjugateOf(adjugate_matrix, matrix)) ->
+    adjugate_left.mul(adjugate_matrix, matrix) =
+      adjugate_left.scale(adjugate_left.determinant(matrix), adjugate_left.identity(adjugate_left.rows(matrix)))
 
-hole theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentity cites "std/matrix.b4m:theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentity":
+theorem theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentity:
   theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds()
+proof
+  @conclusion |
+    theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds()
+    [using theory(adjugate_left) theProductOfTheAdjugateAndAMatrixIsTheDeterminantTimesTheIdentity]
+qed
 
 // `average_const`: the average of a constant function over a finite measure space is the constant.
 // opaque: the vocabulary of the quoted Mathlib statement

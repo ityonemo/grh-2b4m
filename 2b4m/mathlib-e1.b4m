@@ -94,7 +94,7 @@ hole theExponentialOfARealIsAtLeastOnePlusItAndTheLogarithmIsAtMostTheArgument c
 
 pred theMatrixInvMulVecEqVecMatrixBlockTriangularInvOfBlockTriangularMathlibFactHolds()
 
-hole aBlockTriangularInvertibleMatrixHasABlockTriangularInverseAndInvertingAMatrixVectorProductSolvesTheSystem cites "std/matrix.b4m:aBlockTriangularInvertibleMatrixHasABlockTriangularInverseAndInvertingAMatrixVectorProductSolvesTheSystem":
+hole aBlockTriangularInvertibleMatrixHasABlockTriangularInverseAndInvertingAMatrixVectorProductSolvesTheSystem cites "std/mat.b4m:aBlockTriangularInvertibleMatrixHasABlockTriangularInverseAndInvertingAMatrixVectorProductSolvesTheSystem":
   theMatrixInvMulVecEqVecMatrixBlockTriangularInvOfBlockTriangularMathlibFactHolds()
 
 // `MvPolynomial.sum_homogeneousComponent,MvPolynomial.IsHomogeneous.sum_X_mul_pderiv`: P is the sum of its homogeneous components, and for homogeneous P of degree n, ∑ i, X i * pderiv i P = n • P
@@ -235,7 +235,7 @@ hole aMultivariatePolynomialSupportedOnASetOfVariablesHasZeroPartialDerivativeIn
 
 pred theMatrixDetRowAlternatingAlternatingMapMapSumMultilinearMapMapSmulUnivFintypeProdSumMathlibFactHolds()
 
-hole theDeterminantIsAlternatingAndMultilinearInTheRowsSoItExpandsAlongALinearCombinationOfRows cites "std/matrix.b4m:theDeterminantIsAlternatingAndMultilinearInTheRowsSoItExpandsAlongALinearCombinationOfRows":
+hole theDeterminantIsAlternatingAndMultilinearInTheRowsSoItExpandsAlongALinearCombinationOfRows cites "std/mat/determinant.b4m:theDeterminantIsAlternatingAndMultilinearInTheRowsSoItExpandsAlongALinearCombinationOfRows":
   theMatrixDetRowAlternatingAlternatingMapMapSumMultilinearMapMapSmulUnivFintypeProdSumMathlibFactHolds()
 
 // `MeasureTheory.integral_sub_right_eq_self`: for a right-invariant (Haar) measure, ∫ f (x - a) = ∫ f x

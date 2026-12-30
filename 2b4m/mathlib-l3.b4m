@@ -169,7 +169,7 @@ hole theSquaredNormOfAVectorIsTheSumOfTheSquaredNormsOfItsOrthogonalProjectionAn
 
 pred theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutesHolds()
 
-hole theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutes cites "std/matrix.b4m:theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutes":
+hole theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutes cites "std/mat/trace.b4m:theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutes":
   theTraceOfAnOperatorIsTheSumOfTheDiagonalInnerProductsAndTheTraceOfACompositeCommutesHolds()
 
 // `Finite.ciInf_le`: for a finite family of reals indexed by a finite type, the infimum is at most every member
@@ -185,7 +185,7 @@ hole theInfimumOfAFiniteFamilyIsAtMostEachMember cites "std/ordering.b4m:theInfi
 
 pred theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminantsHolds()
 
-hole theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminants cites "std/matrix.b4m:theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminants":
+hole theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminants cites "std/mat/determinant.b4m:theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminants":
   theDeterminantOfAProductOfMatricesIsTheProductOfTheDeterminantsHolds()
 
 // `norm_mul`, `norm_prod`: in a normed field the norm of a finite product is the product of the norms
@@ -328,7 +328,7 @@ hole aGroupActingBySemiringMapsActsByAlgebraMaps cites "std/group/action.b4m:aGr
 
 pred theDeterminantAndTraceAreInvariantUnderConjugationByAUnitHolds()
 
-hole theDeterminantAndTraceAreInvariantUnderConjugationByAUnit cites "std/matrix.b4m:theDeterminantAndTraceAreInvariantUnderConjugationByAUnit":
+hole theDeterminantAndTraceAreInvariantUnderConjugationByAUnit cites "std/mat/determinant.b4m:theDeterminantAndTraceAreInvariantUnderConjugationByAUnit":
   theDeterminantAndTraceAreInvariantUnderConjugationByAUnitHolds()
 
 // `sub_smul`: (a − b)·v = a·v − b·v

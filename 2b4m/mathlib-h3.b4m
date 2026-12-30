@@ -146,7 +146,7 @@ hole aPowerOfAPrimitiveRootIsPrimitiveExactlyWhenTheExponentIsCoprimeToTheOrder 
 
 pred aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrderHolds(n: Nat)
 
-hole aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrder cites "std/field/polynomial/cyclotomic.b4m:aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrder":
+hole aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrder cites "std/field/polynomial/cyclotomic/primitive.b4m:aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrder":
   forall n: Nat; aRootOfTheCyclotomicPolynomialIsAPrimitiveRootOfTheSameOrderHolds(n)
 
 // `asAlgebraHom_eq_sum`: [Lean: lemma asAlgebraHom_eq_sum (σ : Representation ℂ H V) {e : ℂ[H]} [Fintype H] : σ.asAlgebraHom e = ∑ s, e.coeff s • σ s]

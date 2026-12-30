@@ -66,7 +66,7 @@ hole theImageOfARangeUnderAMapIsTheRangeOfTheComposite cites "std/set.b4m:theIma
 
 pred theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatricesHolds()
 
-hole theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatrices cites "std/matrix.b4m:theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatrices":
+hole theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatrices cites "std/mat.b4m:theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatrices":
   theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatricesHolds()
 
 // `Matrix.mul_right_injective_of_inv`: multiplication by a matrix that has a one-sided inverse is injective on matrices
@@ -74,7 +74,7 @@ hole theEntrywiseMapOfAnInjectiveFunctionIsInjectiveOnMatrices cites "std/matrix
 
 pred theMultiplicationByAMatrixWithAOneSidedInverseIsInjectiveHolds()
 
-hole theMultiplicationByAMatrixWithAOneSidedInverseIsInjective cites "std/matrix.b4m:theMultiplicationByAMatrixWithAOneSidedInverseIsInjective":
+hole theMultiplicationByAMatrixWithAOneSidedInverseIsInjective cites "std/mat.b4m:theMultiplicationByAMatrixWithAOneSidedInverseIsInjective":
   theMultiplicationByAMatrixWithAOneSidedInverseIsInjectiveHolds()
 
 // `Set.Finite.cast_ncard_eq`: for a finite set s, the extended natural number (s.ncard : ℕ∞) equals s.encard

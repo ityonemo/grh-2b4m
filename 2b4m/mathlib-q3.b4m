@@ -62,7 +62,7 @@ hole aFunctionSupportedOnTheBasicDoubleCosetHasFiniteCosetsAndAnIndicatorFilterI
 
 pred aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmasHolds()
 
-hole aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmas cites "std/matrix.b4m:aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmas":
+hole aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmas cites "std/mat.b4m:aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmas":
   aMonomialConjugateOfAParahoricElementLiesInTheParahoricOfTheValuationBoundMathlibLemmasHolds()
 
 // `Finset.card_congr, LinearMap.fiberEquivKerOfSurjective, Module.natCard_eq_pow_finrank, LinearMap.finrank_ker_add_one_of_ne_zero, Fintype.piFinset, Finset.sum_smul, Finset.smul_sum, finsum_smul, finsum_sum_comm, finsum_sub_distrib, Quotient.out_equiv_out, Finset.sum_ite, Finset.card_filter, Finset.filter_ne', Set.mem_ofPred_eq, subtype_card, Nat.card_eq_fintype_card, Function.surjInv`: the cardinality of a finite set is preserved by a bijection, the fibre of a surjective linear map is equivalent to its kernel, the cardinality of a finite vector space is the power of its dimension, the kernel of a nonzero linear functional has one dimension fewer, a product of finite index sets is a finite set of functions, sums and finite sums commute with scalars, differences and each other, equivalent representatives of a quotient coincide, a sum of conditionals counts a filter, and the cardinality of a subtype is the cardinality of the filter
@@ -110,7 +110,7 @@ hole aSumOverNonzeroVectorsOfAFiniteFieldByTheLastNonzeroCoordinateMathlibLemmas
 
 pred theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmasHolds()
 
-hole theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmas cites "std/matrix.b4m:theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmas":
+hole theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmas cites "std/mat.b4m:theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmas":
   theLineOrbitSumsOfAParahoricFixedVectorMathlibLemmasHolds()
 
 // `Fin.induction, Equiv.swap, Equiv.Perm.one_def, Finset.sum_eq_zero, Finset.sum_Ioi_add_eq_sum_Ici, Finite.one_lt_card, Nat.cast_eq_one, NeZero.ne, Function.update`: induction over a finite order, swaps of indices, a sum of zero terms is zero, interval sums split, a finite field with more than one element has more than one element, and the standard order and update facts
@@ -126,7 +126,7 @@ hole anExponentVanishingOnSphericalVectorsVanishesEverywhereMathlibLemmas cites 
 
 pred theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmasHolds()
 
-hole theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmas cites "std/matrix.b4m:theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmas":
+hole theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmas cites "std/mat.b4m:theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmas":
   theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLemmasHolds()
 
 // `map_pow, Matrix.kronecker_add`: a monoid homomorphism commutes with powers and the Kronecker product is additive in each factor
@@ -134,7 +134,7 @@ hole theProjectionOfAWeilActionOnAProjectedVectorIsTheInverseMultiplierMathlibLe
 
 pred theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmasHolds()
 
-hole theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmas cites "std/matrix.b4m:theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmas":
+hole theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmas cites "std/mat.b4m:theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmas":
   theFiniteMultiplierOfTheHomActionOnTheLeftIsThePowerOfTheInverseMultiplierMathlibLemmasHolds()
 
 // `Pairwise.countable_of_isOpen_disjoint, isOpenMap_mul_left, MeasureTheory.hasSum_integral_iUnion, MeasureTheory.MeasurePreserving.setIntegral_image_emb, measurableEmbedding_mulLeft, MeasureTheory.integral_const_mul, MeasureTheory.setIntegral_congr_fun, mul_mem_cancel_left`: a pairwise disjoint family of open sets is countable, left multiplication is an open map, the integral over a countable disjoint union is the sum of the integrals, a measure preserving embedding transports set integrals, left multiplication is a measurable embedding, constants pull out of integrals, integrals over a set depend only on the values on the set, and a product lies in a subgroup exactly when the other factor does

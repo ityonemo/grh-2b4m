@@ -219,7 +219,7 @@ oper columnSumSemiring(a: SemiringMatrix, x: SemiringVector) => SemiringVector
 macro aMatrixVectorProductIsTheSumOfItsColumnsHolds =
   forall a: SemiringMatrix; forall x: SemiringVector; mulVecSemiring(a, x) = columnSumSemiring(a, x)
 
-hole aMatrixVectorProductIsTheSumOfItsColumns cites "std/matrix.b4m:aMatrixVectorProductIsTheSumOfItsColumns":
+hole aMatrixVectorProductIsTheSumOfItsColumns cites "std/mat.b4m:aMatrixVectorProductIsTheSumOfItsColumns":
   aMatrixVectorProductIsTheSumOfItsColumnsHolds()
 
 // `sum_mem`: an additive subgroup is closed under finite sums

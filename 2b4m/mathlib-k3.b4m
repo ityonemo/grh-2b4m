@@ -14,7 +14,7 @@ theory pairing_size <<< "std/set/pairing/size.b4m"
 
 pred theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminantHolds()
 
-hole theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminant cites "std/matrix.b4m:theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminant":
+hole theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminant cites "std/mat/determinant.b4m:theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminant":
   theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDeterminantHolds()
 
 // `LinearMap.det_conj`: the determinant of a linear map is unchanged by conjugation by a linear equivalence
@@ -22,7 +22,7 @@ hole theRealDeterminantOfAComplexLinearMapIsTheSquaredModulusOfItsComplexDetermi
 
 pred theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalenceHolds()
 
-hole theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence cites "std/matrix.b4m:theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence":
+hole theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence cites "std/mat/determinant.b4m:theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence":
   theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalenceHolds()
 
 // `Matrix.det_fromBlocks_zero₂₁`, `Matrix.det_fromBlocks_zero₁₂'`: the determinant of a block matrix with a zero off-diagonal block is the product of the determinants of the diagonal blocks
@@ -30,7 +30,7 @@ hole theDeterminantOfALinearMapIsInvariantUnderConjugationByAnEquivalence cites 
 
 pred theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds()
 
-hole theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks cites "std/matrix.b4m:theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks":
+hole theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks cites "std/mat/determinant.b4m:theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocks":
   theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds()
 
 // `Matrix.det_kronecker`: det (A ⊗ₖ B) = det A ^ card n * det B ^ card m for square matrices A, B over a commutative ring
@@ -38,7 +38,7 @@ hole theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTh
 
 pred theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds()
 
-hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites "std/matrix.b4m:theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants":
+hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites "std/mat/determinant.b4m:theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants":
   theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds()
 
 // `LinearMap.det_toMatrix`, `LinearMap.det_prodMap`, `Matrix.toMatrix_apply`: the determinant of a linear endomorphism of a finite-dimensional space is the determinant of its matrix in any basis, and the determinant of a product map f.prodMap g is det f * det g
@@ -46,7 +46,7 @@ hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites 
 
 pred theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminantsHolds()
 
-hole theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminants cites "std/matrix.b4m:theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminants":
+hole theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminants cites "std/mat/determinant.b4m:theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminants":
   theDeterminantOfALinearMapIsTheDeterminantOfItsMatrixInABasisAndOfAProductMapIsTheProductOfTheDeterminantsHolds()
 
 // `Finset.sum_eq_add_sum_subtype_ne`, `and_forall_ne`, `Finset.sum_eq_zero_iff_of_nonneg`, `Finset.sum_nonneg`: a sum over a finite type is the term at a chosen index plus the sum over the other indices, a sum of nonnegative terms is nonnegative and is zero exactly when each term is zero, and a conjunction over all indices splits off one index
@@ -62,7 +62,7 @@ hole aSumOverAFiniteTypeSplitsOffTheTermAtAChosenIndex cites "std/monoid/product
 
 pred aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverseHolds()
 
-hole aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverse cites "std/matrix.b4m:aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverse":
+hole aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverse cites "std/mat/determinant.b4m:aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverse":
   aMatrixWithUnitDeterminantTimesItsInverseIsTheIdentityAndTheInverseOfTheConjugateTransposeIsTheConjugateTransposeOfTheInverseHolds()
 
 // `HasFDerivAt.comp`, `HasFDerivAt.mul_const'`, `HasFDerivAt.const_mul`, `HasFDerivAt.fun_mul'`, `HasFDerivAt.star`, `HasFDerivAt.fun_const_smul`, `HasFDerivAt.const_sub`, `HasFDerivAt.congr_of_eventuallyEq`, `HasFDerivAt.fderiv`, `fderiv_fun_mul'`, `hasFDerivAt_ringInverse`: Fréchet derivatives of compositions, products, constant multiples, differences, stars and the inverse of a matrix-valued map are given by the chain and Leibniz rules, and a Fréchet derivative depends only on the germ of the function
@@ -102,7 +102,7 @@ hole aProductWithAnInverseIsAnElementExactlyWhenTheProductIsTheElementTimesTheOt
 
 pred theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposesHolds()
 
-hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes cites "std/matrix.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes":
+hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes cites "std/mat.b4m:theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes":
   theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposesHolds()
 
 // `Matrix.GeneralLinearGroup.map`, `Matrix.GeneralLinearGroup.mkOfMulEqOne`, `Matrix.map_injective`, `Matrix.map_mul`, `map_inv`, `Matrix.GeneralLinearGroup.ext_iff`: applying an injective ring homomorphism entrywise is an injective homomorphism on GL_n, a matrix with a two-sided inverse is a unit, and two elements of GL_n are equal exactly when their matrices are
@@ -110,7 +110,7 @@ hole theConjugateTransposeOfAProductIsTheReversedProductOfTheConjugateTransposes
 
 pred aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywiseHolds()
 
-hole aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywise cites "std/matrix/general-linear.b4m:aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywise":
+hole aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywise cites "std/mat/general-linear.b4m:aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywise":
   aGeneralLinearGroupMapAlongAnInjectiveRingHomomorphismIsAnInjectiveGroupHomomorphismAndEqualityOfMatricesIsEntrywiseHolds()
 
 // `ValuationSubring.mem_or_inv_mem`, `ValuationSubring.zero_mem`, `ValuationSubring.one_mem`, `Submodule.mem_span_singleton`: a valuation subring of a field contains x or x⁻¹ for each x, and contains 0 and 1
@@ -126,7 +126,7 @@ hole aValuationSubringContainsAFieldElementOrItsInverseAndContainsZeroAndOne cit
 
 pred theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSetsHolds()
 
-hole theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSets cites "std/matrix/unitary.b4m:theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSets":
+hole theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSets cites "std/mat/unitary.b4m:theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSets":
   theEntriesOfAUnitaryMatrixAreBoundedByOneAndTheClosedBallOfMatricesIsCompactAndAClosedEmbeddingPullsBackCompactSetsHolds()
 
 // `continuous_pi`, `continuous_pi_iff`, `Topology.IsClosedEmbedding.continuous_iff`: a map into a product is continuous exactly when each coordinate is, and a map out of a space composed with a closed embedding is continuous exactly when the composite is
@@ -255,7 +255,7 @@ hole aSurjectiveGroupHomomorphismHasFibresInBijectionWithItsKernelAndTheDomainIs
 
 pred aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubringHolds()
 
-hole aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubring cites "std/matrix.b4m:aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubring":
+hole aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubring cites "std/mat/determinant.b4m:aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubring":
   aRingHomomorphismCommutesWithTheAdjugateAndTheDeterminantAndAMatrixWithEntriesInASubringHasImageInTheSubringHolds()
 
 // `isAdicComplete_self`: a ring that is complete in the topology of a finitely generated ideal is adically complete with respect to it

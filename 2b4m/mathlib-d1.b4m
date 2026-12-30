@@ -3,6 +3,8 @@
 
 theory mat_trace <<< "std/mat/trace.b4m"
 theory module_span <<< "std/ring/module/span.b4m"
+theory ring_module_tensor <<< "std/ring/module/tensor.b4m"
+theory mat_inverse <<< "std/mat/determinant/inverse.b4m"
 
 // `LinearMap.finrank_range_add_finrank_ker`: for a linear map f out of a finite-dimensional space V, finrank (range f) + finrank (ker f) = finrank V
 // opaque: std theories fix one ambient structure (group, ring, module, monoid, homomorphism); there is no quantification over structures or their maps; finrank of a subspace
@@ -17,16 +19,125 @@ hole theKernelAndTheRangeOfALinearMapOnAFiniteDimensionalSpaceHaveDimensionsSumm
 
 pred theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactorsHolds()
 
-hole theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactors cites "std/matrix.b4m:theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactors":
+hole theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactors cites "std/mat/determinant.b4m:theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactors":
   theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactorsHolds()
 
 // `Matrix.isUnit_iff_isUnit_det`: a square matrix over a commutative ring is a unit iff its determinant is a unit
-// opaque: Matrix, Matrix.isUnit_iff_isUnit_det
+// restated-specialized: std's matrices over one commutative scalar ring; a unit is a matrix with an inverse on both sides (std's relation "is an inverse of"), and a unit scalar is one with a scalar that multiplies with it to one
+// general form: for a square matrix over a commutative ring, IsUnit A ↔ IsUnit A.det
 
-pred aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds()
+macro aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds =
+  forall matrix: mat_inverse.Mat;
+    mat_inverse.rows(matrix) = mat_inverse.cols(matrix) ->
+    ((exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)) iff
+     (exists inverse_scalar: mat_inverse.Scalar;
+        mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR))
 
-hole aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnit cites "std/matrix.b4m:aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnit":
+theorem aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnit:
   aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds()
+proof
+  @the-unit-law |
+    forall matrix: mat_inverse.Mat; forall inverse_matrix: mat_inverse.Mat;
+      mat_inverse.isAnInverseOf(inverse_matrix, matrix) ->
+      exists inverse_scalar: mat_inverse.Scalar;
+        mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+    [using theory(mat_inverse) theDeterminantOfAMatrixWithAnInverseIsInvertible]
+  @the-inverse-law |
+    forall matrix: mat_inverse.Mat; forall inverse_scalar: mat_inverse.Scalar;
+      (mat_inverse.rows(matrix) = mat_inverse.cols(matrix) and
+       mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR) ->
+      exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+    [using theory(mat_inverse) aMatrixWithAnInvertibleDeterminantHasAnInverse]
+  @generalize-matrix |
+    fix matrix: mat_inverse.Mat {
+      @given-the-matrix-is-square |
+        assume mat_inverse.rows(matrix) = mat_inverse.cols(matrix) {
+          @the-matrix-is-square |
+            mat_inverse.rows(matrix) = mat_inverse.cols(matrix)
+            [by hypothesis given-the-matrix-is-square]
+          @given-an-inverse-exists |
+            assume exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix) {
+              @the-inverse-exists |
+                exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+                [by hypothesis given-an-inverse-exists]
+              @with-inverse-chosen-inverse-matrix |
+                unpack chosen_inverse_matrix: mat_inverse.Mat from the-inverse-exists {
+                  @the-chosen-inverse |
+                    mat_inverse.isAnInverseOf(chosen_inverse_matrix, matrix)
+                    [by hypothesis with-inverse-chosen-inverse-matrix]
+                  @the-unit-law-at-the-matrix-and-the-chosen-inverse-matrix |
+                    mat_inverse.isAnInverseOf(chosen_inverse_matrix, matrix) ->
+                    exists inverse_scalar: mat_inverse.Scalar;
+                      mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                    [by apply_at(matrix, chosen_inverse_matrix) the-unit-law]
+                  @conclusion-the-determinant-is-a-unit |
+                    exists inverse_scalar: mat_inverse.Scalar;
+                      mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                    [by modus_ponens the-unit-law-at-the-matrix-and-the-chosen-inverse-matrix
+                      the-chosen-inverse]
+                }
+              @conclusion-the-determinant-is-a-unit-for-the-inverse |
+                exists inverse_scalar: mat_inverse.Scalar;
+                  mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                [by unpacked with-inverse-chosen-inverse-matrix]
+            }
+          @an-inverse-exists-implies-the-determinant-is-a-unit |
+            (exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)) ->
+            exists inverse_scalar: mat_inverse.Scalar;
+              mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+            [by discharge given-an-inverse-exists]
+          @given-the-determinant-is-a-unit |
+            assume exists inverse_scalar: mat_inverse.Scalar;
+              mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR {
+              @the-determinant-is-a-unit |
+                exists inverse_scalar: mat_inverse.Scalar;
+                  mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                [by hypothesis given-the-determinant-is-a-unit]
+              @with-inverse-chosen-inverse-scalar |
+                unpack chosen_inverse_scalar: mat_inverse.Scalar from the-determinant-is-a-unit {
+                  @the-chosen-scalar |
+                    mat_inverse.mulScalar(chosen_inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                    [by hypothesis with-inverse-chosen-inverse-scalar]
+                  @the-premise |
+                    mat_inverse.rows(matrix) = mat_inverse.cols(matrix) and
+                    mat_inverse.mulScalar(chosen_inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR
+                    [by both the-matrix-is-square the-chosen-scalar]
+                  @the-inverse-law-at-the-matrix-and-the-chosen-scalar |
+                    (mat_inverse.rows(matrix) = mat_inverse.cols(matrix) and
+                     mat_inverse.mulScalar(chosen_inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR) ->
+                    exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+                    [by apply_at(matrix, chosen_inverse_scalar) the-inverse-law]
+                  @conclusion-an-inverse-exists |
+                    exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+                    [by modus_ponens the-inverse-law-at-the-matrix-and-the-chosen-scalar the-premise]
+                }
+              @conclusion-an-inverse-exists-for-the-scalar |
+                exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+                [by unpacked with-inverse-chosen-inverse-scalar]
+            }
+          @the-determinant-is-a-unit-implies-an-inverse-exists |
+            (exists inverse_scalar: mat_inverse.Scalar;
+               mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR) ->
+            exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)
+            [by discharge given-the-determinant-is-a-unit]
+          @conclusion-the-inverse-exists-exactly-when-a-unit |
+            (exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)) iff
+            (exists inverse_scalar: mat_inverse.Scalar;
+               mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR)
+            [by make_equivalence an-inverse-exists-implies-the-determinant-is-a-unit
+              the-determinant-is-a-unit-implies-an-inverse-exists]
+        }
+      @the-matrix-is-square-implies-the-unit-law |
+        mat_inverse.rows(matrix) = mat_inverse.cols(matrix) ->
+        ((exists inverse_matrix: mat_inverse.Mat; mat_inverse.isAnInverseOf(inverse_matrix, matrix)) iff
+         (exists inverse_scalar: mat_inverse.Scalar;
+            mat_inverse.mulScalar(inverse_scalar, mat_inverse.determinant(matrix)) = mat_inverse.ONE_SCALAR))
+        [by discharge given-the-matrix-is-square]
+    }
+  @conclusion |
+    aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds()
+    [by generalize generalize-matrix]
+qed
 
 // `Matrix.trace_mul_comm`: for an m×n matrix A and an n×m matrix B, trace (A * B) = trace (B * A)
 
@@ -52,7 +163,7 @@ qed
 
 pred theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProductHolds()
 
-hole theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProduct cites "std/matrix.b4m:theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProduct":
+hole theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProduct cites "std/mat/trace.b4m:theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProduct":
   theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProductHolds()
 
 // `MulChar.apply_eq_zero_iff`: a multiplicative character χ of a ring R into a ring of coefficients, with no zero divisors in the target, satisfies χ a = 0 iff a is not a unit
@@ -105,12 +216,22 @@ hole theCardinalityOfAFiniteTypeIsPreservedByABijection cites "std/set/finite.b4
   theCardinalityOfAFiniteTypeIsPreservedByABijectionHolds()
 
 // `TensorProduct.smul_tmul_smul`: for scalars r, s, (r • m) ⊗ₜ (s • n) = (r * s) • (m ⊗ₜ n)
-// opaque: TensorProduct.smul_tmul_smul
+// restated-specialized: the tensor product of std's two modules over one commutative scalar ring; the scalars r, s are scalars of that ring
+// general form: for scalars r, s, (r • m) ⊗ₜ (s • n) = (r * s) • (m ⊗ₜ n)
 
-pred theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds()
+macro theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds =
+  forall a: ring_module_tensor.Scalar; forall b: ring_module_tensor.Scalar;
+    forall u: ring_module_tensor.M; forall v: ring_module_tensor.N;
+      ring_module_tensor.tensor(ring_module_tensor.scaleM(a, u), ring_module_tensor.scaleN(b, v)) =
+        ring_module_tensor.scale(ring_module_tensor.mulScalar(a, b), ring_module_tensor.tensor(u, v))
 
-hole theScalarMultiplesOfPureTensorsMultiplyInTheTensorProduct cites "std/ring/module/tensor.b4m:theScalarMultiplesOfPureTensorsMultiplyInTheTensorProduct":
+theorem theScalarMultiplesOfPureTensorsMultiplyInTheTensorProduct:
   theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds()
+proof
+  @conclusion |
+    theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds()
+    [using theory(ring_module_tensor) theScalarMultiplesOfPureTensorsMultiplyInTheTensorProduct]
+qed
 
 // `Finset.prod_range_succ_comm`: in a commutative monoid, ∏ x ∈ range (n + 1), f x = f n * ∏ x ∈ range n, f x
 // opaque: std theories fix one ambient structure (group, ring, module, monoid, homomorphism); there is no quantification over structures or their maps; arbitrary commutative monoid
@@ -173,7 +294,7 @@ hole theMeasureOfTheIntersectionOfAnOpenSubgroupWithAnotherIsTheMeasureOverTheRe
 
 pred theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds()
 
-hole theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesIt cites "std/matrix.b4m:theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesIt":
+hole theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesIt cites "std/mat/trace.b4m:theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesIt":
   theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds()
 
 // `Matrix.fromRows_mul_fromCols, Matrix.fromCols_mul_fromRows, Matrix.fromRows_mul`: for block matrices built from rows and columns, the product is the matching sum or block of products
@@ -181,7 +302,7 @@ hole theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTrans
 
 pred theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProductsHolds()
 
-hole theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProducts cites "std/matrix.b4m:theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProducts":
+hole theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProducts cites "std/mat.b4m:theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProducts":
   theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProductsHolds()
 
 // `Matrix.det_transpose, Matrix.det_conj_of_mul_eq_one`: det Aᵀ = det A, and det (U * M * V) = det M when V * U = 1
@@ -189,7 +310,7 @@ hole theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProducts
 
 pred theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminantHolds()
 
-hole theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminant cites "std/matrix.b4m:theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminant":
+hole theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminant cites "std/mat/determinant.b4m:theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminant":
   theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminantHolds()
 
 // `LinearMap.leftInverse_apply_of_inj`: a linear left inverse g of an injective linear map f satisfies g (f x) = x
@@ -213,7 +334,7 @@ hole aSpanIsTheSmallestSubmoduleContainingTheSet cites "std/ring/module.b4m:aSpa
 
 pred theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds()
 
-hole theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminants cites "std/matrix.b4m:theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminants":
+hole theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminants cites "std/mat/determinant.b4m:theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminants":
   theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds()
 
 // `MeasureTheory.integral_const_mul, MeasureTheory.integral_mul_const`: for an integrable f, ∫ c * f x = c * ∫ f x and ∫ f x * c = (∫ f x) * c
@@ -262,7 +383,7 @@ hole aSeriesOfNonnegativeExtendedRealsMultipliesThroughByAConstantAndASupremumDo
 
 pred aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds()
 
-hole aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatrices cites "std/matrix.b4m:aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatrices":
+hole aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatrices cites "std/mat.b4m:aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatrices":
   aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds()
 
 // `Valuation.Integers.isUnit_iff_valuation_eq_one`: for an element x of the valuation integers of v, x is a unit iff v x = 1
@@ -278,7 +399,7 @@ hole anElementOfTheIntegersOfAValuationIsAUnitExactlyWhenItsValuationIsOne cites
 
 pred aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds()
 
-hole aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverse cites "std/matrix.b4m:aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverse":
+hole aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverse cites "std/mat.b4m:aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverse":
   aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds()
 
 // `Matrix.kronecker_mulVec_vec`: for matrices A, B, X, (A ⊗ₖ B) *ᵥ vec X = vec (A * X * Bᵀ) up to the vec convention
@@ -286,7 +407,7 @@ hole aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverse cites "std/matrix
 
 pred theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProductHolds()
 
-hole theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProduct cites "std/matrix.b4m:theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProduct":
+hole theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProduct cites "std/mat.b4m:theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProduct":
   theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProductHolds()
 
 // `MeasureTheory.Measure.addHaarMeasure_self`: the Haar measure normalised at a compact open subgroup K gives K measure one

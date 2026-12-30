@@ -6,6 +6,7 @@ theory real <<< "std/real.b4m"
 theory set_monoid <<< "std/set/monoid.b4m"
 theory real_exp <<< "std/real/exp.b4m"
 theory scaling <<< "std/real/scaling.b4m"
+theory field_inverse <<< "std/mat/determinant/field-inverse.b4m"
 
 // `MeasureTheory.Measure.mconv_assoc`, `mconv_dirac`, `dirac_mconv`, `mconv_dirac_one`, `dirac_mconv_dirac`, `mconv_zero`, `mconv_apply_eq_lintegral`, `Measure.map_map`: the convolution of s-finite measures on a group is associative, the unit mass at 1 is a two-sided unit, the unit mass at s convolves into translation, convolution with the zero measure is zero, and the convolution applied to a set is the lower integral of the translated measures
 // opaque: Measure, MeasureTheory.Measure.mconv, mconv_assoc, mconv_dirac, dirac_mconv
@@ -82,7 +83,7 @@ hole theProductOverTheIndicesBelowANumberTimesTheFactorAtTheNumberIsTheProductOv
 
 pred theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRowHolds()
 
-hole theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRow cites "std/matrix.b4m:theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRow":
+hole theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRow cites "std/mat/determinant.b4m:theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRow":
   theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRowHolds()
 
 // `Fintype.card_subtype`, `Finset.filter_lt_eq_Ioi`, `Equiv.subtypeSum`, `Fintype.card_congr`: the cardinality of a subtype is the cardinality of the filtered finset, the indices above a bound are the interval Ioi, and a subtype of a sum type is in bijection with a sum of subtypes
@@ -114,16 +115,30 @@ hole aNormOfAnIntegralIsAtMostTheLowerIntegralOfTheNormAndTheLowerIntegralOfASum
 
 pred aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnitHolds()
 
-hole aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnit cites "std/matrix.b4m:aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnit":
+hole aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnit cites "std/mat/determinant.b4m:aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnit":
   aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnitHolds()
 
 // `Matrix.inv_def`, `Matrix.nonsing_inv_eq_ringInverse`: the inverse of a square matrix over a field is the inverse of its determinant times its adjugate
-// opaque: Matrix, Matrix.inv_def
+// restated-specialized: std's matrices over one field, the adjugate as the relation of std's adjugate, and the inverse as the relation "is an inverse of"
+// restated-partial: the nonsingular case, where the determinant is nonzero and its reciprocal scales the adjugate to an inverse; Mathlib's `Ring.inverse` of a zero determinant (the zero matrix) is not stated
+// general form: for a square matrix A over a field, A⁻¹ = Ring.inverse (det A) • adjugate A
 
-pred theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds()
+macro theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds =
+  forall matrix: field_inverse.Mat; forall adjugate_matrix: field_inverse.Mat;
+    ((field_inverse.rows(matrix) = field_inverse.cols(matrix) and
+      field_inverse.isTheAdjugateOf(adjugate_matrix, matrix)) and
+     field_inverse.nonzero(field_inverse.determinant(matrix))) ->
+    field_inverse.isAnInverseOf(
+      field_inverse.scale(field_inverse.recip(field_inverse.determinant(matrix)), adjugate_matrix),
+      matrix)
 
-hole theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugate cites "std/matrix.b4m:theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugate":
+theorem theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugate:
   theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds()
+proof
+  @conclusion |
+    theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds()
+    [using theory(field_inverse) theAdjugateScaledByTheReciprocalOfTheDeterminantIsAnInverse]
+qed
 
 // `EuclideanSpace.nnnorm_eq`, `ENNReal.coe_pow`: for a vector u of the complex Euclidean space, ‖u‖ₑ^2 is the sum over i of ‖u i‖ₑ^2
 // opaque: EuclideanSpace, EuclideanSpace.nnnorm_eq

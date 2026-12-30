@@ -582,7 +582,7 @@ hole theImageOfAProductSetUnderACoordinatewiseMapIsTheProductOfTheImages cites "
 
 pred aMatrixOverAPrincipalIdealDomainHasASmithNormalFormHolds()
 
-hole aMatrixOverAPrincipalIdealDomainHasASmithNormalForm cites "std/matrix.b4m:aMatrixOverAPrincipalIdealDomainHasASmithNormalForm":
+hole aMatrixOverAPrincipalIdealDomainHasASmithNormalForm cites "std/mat.b4m:aMatrixOverAPrincipalIdealDomainHasASmithNormalForm":
   aMatrixOverAPrincipalIdealDomainHasASmithNormalFormHolds()
 
 // `lintegral_map`: the lower Lebesgue integral of f against the push-forward of μ along a measurable g is the integral of f ∘ g against μ
@@ -622,7 +622,7 @@ hole twoMeasuresWithTheSameLowerIntegralsAreEqual cites "std/real/measure/linteg
 
 pred aBlockMatrixActsOnASplitVectorBlockwiseHolds()
 
-hole aBlockMatrixActsOnASplitVectorBlockwise cites "std/matrix.b4m:aBlockMatrixActsOnASplitVectorBlockwise":
+hole aBlockMatrixActsOnASplitVectorBlockwise cites "std/mat.b4m:aBlockMatrixActsOnASplitVectorBlockwise":
   aBlockMatrixActsOnASplitVectorBlockwiseHolds()
 
 // `ENNReal.mul_inv_cancel_left`: for an extended nonnegative real a that is neither zero nor infinite, a * (a⁻¹ * b) = b
@@ -758,7 +758,7 @@ hole theSetWhereTwoContinuousMapsAgreeIsClosed cites "std/topology/closed.b4m:th
 
 pred theConjugateTransposeCommutesWithAStarRingHomomorphismHolds()
 
-hole theConjugateTransposeCommutesWithAStarRingHomomorphism cites "std/matrix.b4m:theConjugateTransposeCommutesWithAStarRingHomomorphism":
+hole theConjugateTransposeCommutesWithAStarRingHomomorphism cites "std/mat.b4m:theConjugateTransposeCommutesWithAStarRingHomomorphism":
   theConjugateTransposeCommutesWithAStarRingHomomorphismHolds()
 
 // `Matrix.mul_assoc`: (A * B) * C = A * (B * C) for matrices of compatible sizes
@@ -850,7 +850,7 @@ hole aContinuousFunctionOnACompactSpaceIsIntegrable cites "std/real/integral.b4m
 
 pred theDotProductWithAMatrixVectorProductMovesTheMatrixAcrossHolds()
 
-hole theDotProductWithAMatrixVectorProductMovesTheMatrixAcross cites "std/matrix.b4m:theDotProductWithAMatrixVectorProductMovesTheMatrixAcross":
+hole theDotProductWithAMatrixVectorProductMovesTheMatrixAcross cites "std/mat.b4m:theDotProductWithAMatrixVectorProductMovesTheMatrixAcross":
   theDotProductWithAMatrixVectorProductMovesTheMatrixAcrossHolds()
 
 // `star_mulVec`: star (A *ᵥ v) = star A *ᵥ star v for matrices over a star ring
@@ -858,7 +858,7 @@ hole theDotProductWithAMatrixVectorProductMovesTheMatrixAcross cites "std/matrix
 
 pred theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVectorHolds()
 
-hole theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVector cites "std/matrix.b4m:theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVector":
+hole theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVector cites "std/mat.b4m:theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVector":
   theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVectorHolds()
 
 // `isClosed_of_closure_subset`: a set that contains its closure is closed
@@ -1191,7 +1191,7 @@ hole theNormOfASingleEntryVectorIsTheNormOfTheEntry cites "std/real/vector/norm.
 
 pred theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNormHolds()
 
-hole theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNorm cites "std/matrix/norm.b4m:theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNorm":
+hole theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNorm cites "std/mat/norm.b4m:theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNorm":
   theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNormHolds()
 
 // `A.l2_opNorm_mulVec`: ‖A *ᵥ v‖ ≤ ‖A‖ ‖v‖ for the L2 operator norm
@@ -1199,7 +1199,7 @@ hole theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNorm cite
 
 pred theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNormHolds()
 
-hole theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNorm cites "std/matrix/norm.b4m:theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNorm":
+hole theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNorm cites "std/mat/norm.b4m:theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNorm":
   theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNormHolds()
 
 // `lintegral_eq_lmarginal_univ`: the lower integral over a finite product is the marginal integral over all coordinates

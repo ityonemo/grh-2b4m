@@ -6,7 +6,7 @@
 
 pred aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVectorStatement()
 
-hole aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVector cites "std/matrix/positive.b4m:aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVector":
+hole aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVector cites "std/mat/positive.b4m:aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVector":
   aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVectorStatement()
 
 // Mathlib `Matrix.PosDef.kronecker`. The Kronecker product of two positive definite complex matrices is positive definite
@@ -14,7 +14,7 @@ hole aPositiveDefiniteMatrixHasANonnegativeRealPartOfItsHermitianFormAtEveryVect
 
 pred theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefiniteStatement()
 
-hole theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefinite cites "std/matrix/positive.b4m:theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefinite":
+hole theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefinite cites "std/mat/positive.b4m:theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefinite":
   theKroneckerProductOfPositiveDefiniteMatricesIsPositiveDefiniteStatement()
 
 // Mathlib `MvPolynomial.coeff_monomial_mul, MvPolynomial.eval_map, Int.cast_comm`. The coefficient of a monomial times a polynomial at a shifted exponent is the coefficient of the polynomial at the exponent, evaluation after mapping the coefficients is evaluation at the mapped point, and integer casts commute with every element of a ring
@@ -78,7 +78,7 @@ hole aCardinalityOfAFiniteTypeIsNonzeroAndAnIsometricActionPreservesDistancesAnd
 
 pred theDeterminantExpandsAlongTheFirstColumnStatement()
 
-hole theDeterminantExpandsAlongTheFirstColumn cites "std/matrix.b4m:theDeterminantExpandsAlongTheFirstColumn":
+hole theDeterminantExpandsAlongTheFirstColumn cites "std/mat/determinant.b4m:theDeterminantExpandsAlongTheFirstColumn":
   theDeterminantExpandsAlongTheFirstColumnStatement()
 
 // Mathlib `Basis.isUnit_det, Basis.det_apply, Basis.toMatrix`. The determinant of a basis against another basis is the determinant of the change of basis matrix, which is a unit when both are bases

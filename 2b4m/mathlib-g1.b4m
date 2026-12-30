@@ -3,6 +3,7 @@
 // quotes the statement, and a hole citing the std theorem it becomes (or the mirror that has to state it).
 
 theory valuation_pair <<< "lib/general/valuation-pair.b4m"
+theory block_triangular_determinant <<< "std/mat/determinant/block-triangular-determinant.b4m"
 
 // `Subgroup.index_mul_measure`, `MeasurableEmbedding.comap_apply`: for a left invariant measure μ on a group, a subgroup H of finite nonzero index and a measurable set s, H.index * μ (s ∩ H) = μ s, and the comap of a measure along a measurable embedding evaluates on measurable sets by the image
 // opaque: Measure, MeasurableEmbedding, Subgroup.index
@@ -33,7 +34,7 @@ hole anOpenSubgroupOfACompactGroupHasFiniteIndex cites "std/topology/group.b4m:a
 
 pred theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds()
 
-hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites "std/matrix.b4m:theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants":
+hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites "std/mat/determinant.b4m:theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants":
   theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds()
 
 // `Matrix.inv_fromBlocks_zero₂₁_of_isUnit_iff`: if A is a unit exactly when D is, the inverse of the block matrix with blocks A, B, 0, D has blocks A⁻¹, -(A⁻¹ B D⁻¹), 0, D⁻¹
@@ -41,23 +42,40 @@ hole theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminants cites 
 
 pred theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocksHolds()
 
-hole theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocks cites "std/matrix.b4m:theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocks":
+hole theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocks cites "std/mat.b4m:theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocks":
   theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocksHolds()
 
 // `Matrix.det_fromBlocks_zero₂₁`: det of the block matrix with blocks A, B, 0, D is det A * det D
-// opaque: Matrix.fromBlocks
+// restated-specialized: the blocks are std's matrices over one commutative scalar ring, with the shapes of the four blocks fitting and both diagonal blocks square, and "zero block" is that every entry reads zero
+// general form: for square-block types m and n over a commutative ring, det (fromBlocks A B 0 D) = det A * det D
 
-pred theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds()
+macro theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds =
+  forall top_left: block_triangular_determinant.Mat; forall top_right: block_triangular_determinant.Mat;
+    forall bottom_left: block_triangular_determinant.Mat; forall bottom_right: block_triangular_determinant.Mat;
+      block_triangular_determinant.blockShapesFit(top_left, top_right, bottom_left, bottom_right) ->
+      block_triangular_determinant.rows(top_left) = block_triangular_determinant.cols(top_left) ->
+      block_triangular_determinant.rows(bottom_right) = block_triangular_determinant.cols(bottom_right) ->
+      block_triangular_determinant.readsZero(bottom_left) ->
+      block_triangular_determinant.determinant(
+        block_triangular_determinant.block(top_left, top_right, bottom_left, bottom_right)) =
+        block_triangular_determinant.mulRing(
+          block_triangular_determinant.determinant(top_left),
+          block_triangular_determinant.determinant(bottom_right))
 
-hole theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminants cites "std/matrix.b4m:theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminants":
+theorem theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminants:
   theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds()
+proof
+  @conclusion |
+    theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds()
+    [using theory(block_triangular_determinant) aBlockWithAZeroBottomLeftAndSquareDiagonalBlocksHasTheProductOfTheDiagonalDeterminants]
+qed
 
 // `Matrix.ext_col`: two matrices with equal columns are equal
 // opaque: Matrix.col
 
 pred aMatrixIsDeterminedByItsColumnsHolds()
 
-hole aMatrixIsDeterminedByItsColumns cites "std/matrix.b4m:aMatrixIsDeterminedByItsColumns":
+hole aMatrixIsDeterminedByItsColumns cites "std/mat.b4m:aMatrixIsDeterminedByItsColumns":
   aMatrixIsDeterminedByItsColumnsHolds()
 
 // `Matrix.det_submatrix_equiv_self`: for an equivalence e of index types, det (A.submatrix e e) = det A
@@ -65,7 +83,7 @@ hole aMatrixIsDeterminedByItsColumns cites "std/matrix.b4m:aMatrixIsDeterminedBy
 
 pred theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminantHolds()
 
-hole theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminant cites "std/matrix.b4m:theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminant":
+hole theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminant cites "std/mat/determinant.b4m:theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminant":
   theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminantHolds()
 
 // `Matrix.det_fromBlocks_one₂₂`: det of the block matrix with blocks A, B, C, 1 is det (A - B * C)
@@ -73,7 +91,7 @@ hole theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminant cites "std/mat
 
 pred theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlockHolds()
 
-hole theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlock cites "std/matrix.b4m:theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlock":
+hole theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlock cites "std/mat/determinant.b4m:theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlock":
   theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlockHolds()
 
 // `Matrix.adjugate_fin_succ_eq_det_submatrix`: for a matrix A of size n + 1, the (i, j) entry of the adjugate is (-1) ^ (j + i) * det (A.submatrix j.succAbove i.succAbove)
@@ -81,7 +99,7 @@ hole theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBl
 
 pred anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinorHolds()
 
-hole anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinor cites "std/matrix.b4m:anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinor":
+hole anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinor cites "std/mat/determinant.b4m:anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinor":
   anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinorHolds()
 
 // `Matrix.BlockTriangular.det`, `Matrix.det_of_upperTriangular`: a matrix that is block triangular with respect to a function lev has determinant the product over the values of lev of the determinants of the diagonal blocks, and an upper triangular matrix has the product of its diagonal as determinant
@@ -89,7 +107,7 @@ hole anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinor cites "std/matrix.b4m:a
 
 pred aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds()
 
-hole aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant cites "std/matrix.b4m:aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant":
+hole aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant cites "std/mat/determinant.b4m:aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminant":
   aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds()
 
 // `Matrix.det_conjTranspose`: det Aᴴ = star (det A)
@@ -97,7 +115,7 @@ hole aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDetermin
 
 pred theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantHolds()
 
-hole theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant cites "std/matrix.b4m:theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant":
+hole theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant cites "std/mat/determinant.b4m:theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant":
   theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantHolds()
 
 // `Matrix.Commute.zpow_right`, `zpow_neg_one`: if a matrix commutes with x then it commutes with every integer power of x, and x⁻¹ is the power -1 of x
@@ -105,7 +123,7 @@ hole theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminant cites "
 
 pred aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOtherHolds()
 
-hole aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOther cites "std/matrix.b4m:aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOther":
+hole aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOther cites "std/mat.b4m:aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOther":
   aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOtherHolds()
 
 // `Matrix.aeval_self_charpoly`, `Matrix.charpoly_dvd_charpoly_aeval_comp`, `Matrix.det_eq_sign_charpoly_coeff`, `isCoprime_one_left`, `IsCoprime.of_isCoprime_of_dvd_left`: the characteristic polynomial of a matrix annihilates it, divides the characteristic polynomial of any polynomial of it composed appropriately, det Y = (-1) ^ n * (charpoly Y).coeff 0, one is coprime to everything, and coprimality passes to divisors
@@ -137,7 +155,7 @@ hole theProductOfAFiniteRangeOfFactorsPeelsOffTheFirstFactor cites "std/monoid/p
 
 pred thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds()
 
-hole thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminant cites "std/matrix/positive.b4m:thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminant":
+hole thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminant cites "std/mat/positive.b4m:thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminant":
   thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds()
 
 // `CFC.exp_log`, `CFC.log_exp`, `Matrix.exp_neg`, `Matrix.exp_conj'`, `Matrix.exp_add_of_commute`, `IsStrictlyPositive.of_le`: exp (log x) = x for strictly positive x, log (exp x) = x for self-adjoint x, exp (-x) = (exp x)⁻¹, exp (U x U⁻¹) = U exp x U⁻¹, exp (x + y) = exp x * exp y for commuting x, y, and an element bounded below by a strictly positive element is strictly positive
@@ -145,7 +163,7 @@ hole thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefini
 
 pred theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatricesHolds()
 
-hole theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatrices cites "std/matrix/exponential.b4m:theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatrices":
+hole theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatrices cites "std/mat/exponential.b4m:theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatrices":
   theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicativeOnCommutingMatricesHolds()
 
 // `Matrix.IsHermitian.eigenvectorUnitary`, `Matrix.IsHermitian.conjStarAlgAut_star_eigenvectorUnitary`, `Matrix.IsHermitian.spectrum_real_eq_range_eigenvalues`, `Matrix.IsHermitian.cfc_eq`, `Matrix.diagonal_add`: a Hermitian matrix is diagonalised by its eigenvector unitary, its real spectrum is the range of its eigenvalues, and its continuous functional calculus is conjugation of the diagonal functional calculus
@@ -153,7 +171,7 @@ hole theMatrixExponentialAndLogarithmAreInverseAndTheExponentialIsMultiplicative
 
 pred theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvaluesHolds()
 
-hole theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvalues cites "std/matrix/positive.b4m:theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvalues":
+hole theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvalues cites "std/mat/positive.b4m:theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvalues":
   theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvaluesHolds()
 
 // `Matrix.star_mulVec_dotProduct`, `Matrix.mulVec_mulVec`, `star_dot_self_eq_norm_sq`, `antilipschitzWith_toLp`: star (M *ᵥ x) ⬝ᵥ y = star x ⬝ᵥ Mᴴ *ᵥ y, M *ᵥ (N *ᵥ x) = (M * N) *ᵥ x, star x ⬝ᵥ x = ‖x‖² for the L2 norm, and the identity from the sup-norm to the L2-norm space is antilipschitz
@@ -169,7 +187,7 @@ hole theConjugateDotProductOfAMatrixVectorProductIsComputedByTheConjugateTranspo
 
 pred aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrixHolds()
 
-hole aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrix cites "std/matrix/positive.b4m:aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrix":
+hole aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrix cites "std/mat/positive.b4m:aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrix":
   aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrixHolds()
 
 // `TensorProduct.exists_finite_submodule_right_of_setFinite`, `Module.Basis.eq_repr_basis_right`, `Module.finBasis`, `Module.Basis.ext`, `LinearIndependent.eq_coords_of_eq`: every element of a tensor product lies in the tensor of a finitely generated submodule, it is a sum over a basis of the first factor, and a linear independent family has unique coordinates
@@ -249,7 +267,7 @@ hole aFinitelySupportedSumOverAQuotientIsInvariantUnderReindexingByAnEquivalence
 
 pred theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelowHolds()
 
-hole theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelow cites "std/matrix/positive.b4m:theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelow":
+hole theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelow cites "std/mat/positive.b4m:theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelow":
   theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelowHolds()
 
 // `commute_iff_eq`, `Matrix.mul_eq_one_comm`: two elements commute exactly when their products agree in both orders, and for square matrices A * B = 1 iff B * A = 1
@@ -257,7 +275,7 @@ hole theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNorm
 
 pred twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOtherHolds()
 
-hole twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOther cites "std/matrix.b4m:twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOther":
+hole twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOther cites "std/mat.b4m:twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOther":
   twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOtherHolds()
 
 // `LinearMap.exists_generalized_inverse`, `Matrix.toLin'_apply`: for a linear map x of finite dimensional spaces over a field there is a linear map b with x ∘ b ∘ x = x, and the matrix of a linear map applied to a vector is the matrix times the vector
@@ -305,7 +323,7 @@ hole aSubgroupIsClosedUnderInversesAndProducts cites "std/group/subgroup.b4m:aSu
 
 pred theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtractionHolds()
 
-hole theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtraction cites "std/matrix.b4m:theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtraction":
+hole theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtraction cites "std/mat/determinant.b4m:theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtraction":
   theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtractionHolds()
 
 // `Matrix.det_apply'`, `Finset.sum_eq_zero`, `Finset.prod_eq_zero_iff`, `Matrix.PosSemidef.det_pos`: the determinant is the signed sum over permutations of the product of entries, a sum vanishes if every term does, and a product vanishes iff a factor does
@@ -313,7 +331,7 @@ hole theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistr
 
 pred theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds()
 
-hole theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminant cites "std/matrix.b4m:theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminant":
+hole theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminant cites "std/mat/determinant.b4m:theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminant":
   theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds()
 
 // `norm_inv`, `Matrix.IsHermitian.eigenvalues_pos`: the norm of an inverse is the inverse of the norm, and a positive definite Hermitian matrix has positive eigenvalues
@@ -321,7 +339,7 @@ hole theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPo
 
 pred aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNormHolds()
 
-hole aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNorm cites "std/matrix/positive.b4m:aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNorm":
+hole aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNorm cites "std/mat/positive.b4m:aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNorm":
   aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNormHolds()
 
 // `algebraMap_eq_smul_one`: the algebra map of a scalar into a matrix algebra is the scalar times the identity
@@ -337,7 +355,7 @@ hole theAlgebraMapOfAScalarIntoAMatrixAlgebraIsTheScalarTimesTheIdentity cites "
 
 pred theTransposeOfAMatrixIsInjectiveHolds()
 
-hole theTransposeOfAMatrixIsInjective cites "std/matrix.b4m:theTransposeOfAMatrixIsInjective":
+hole theTransposeOfAMatrixIsInjective cites "std/mat.b4m:theTransposeOfAMatrixIsInjective":
   theTransposeOfAMatrixIsInjectiveHolds()
 
 // `Units.val_inj`: two units of a monoid are equal exactly when their underlying elements are
@@ -465,7 +483,7 @@ hole theAbsoluteDiscriminantAndTheSkewAdjointSubmoduleOfTheIntegersOfAComplexCon
 
 pred aMatrixWithNonzeroDeterminantGivesALinearEquivalenceHolds()
 
-hole aMatrixWithNonzeroDeterminantGivesALinearEquivalence cites "std/matrix.b4m:aMatrixWithNonzeroDeterminantGivesALinearEquivalence":
+hole aMatrixWithNonzeroDeterminantGivesALinearEquivalence cites "std/mat/determinant.b4m:aMatrixWithNonzeroDeterminantGivesALinearEquivalence":
   aMatrixWithNonzeroDeterminantGivesALinearEquivalenceHolds()
 
 // `exists_idele_eq_uniformizer_zpow`: for an integer valued function d on the finite places with finite support there is a finite idele whose valuation at each place w is the d w-th power of a uniformiser (as Lean states: lemma exists_idele_eq_uniformizer_zpow (d : _ → ℤ) (hd : d.HasFiniteSupport) : ∃ x : (𝔸f E)ˣ, ∀ w, ...)
@@ -644,7 +662,7 @@ hole theNormOfARationalNumberInThePadicAlgebraicClosureIsItsPadicNorm cites "std
 
 pred theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdatesHolds()
 
-hole theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdates cites "std/matrix.b4m:theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdates":
+hole theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdates cites "std/mat/determinant.b4m:theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdates":
   theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdatesHolds()
 
 // `DoubleCoset.eq`: the double cosets of a and b modulo subgroups H and K are equal exactly when b = h * a * k for some h in H and k in K
@@ -660,7 +678,7 @@ hole aTwoElementsAreInTheSameDoubleCosetExactlyWhenOneIsAProductOfTheOtherWithEl
 
 pred aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatricesHolds()
 
-hole aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatrices cites "std/matrix.b4m:aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatrices":
+hole aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatrices cites "std/mat.b4m:aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatrices":
   aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatricesHolds()
 
 // `IsLocallyConstant.iff_eventually_eq`, `map_mul_left_nhds_one`: a function is locally constant exactly when it is eventually equal to its value near every point, and left translation by x carries the neighbourhood filter of one to the neighbourhood filter of x

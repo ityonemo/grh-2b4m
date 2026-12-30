@@ -4,38 +4,38 @@ mathlib-d1.b4m	aContinuousLinearMapCommutesWithTheIntegralHolds	THEORY	measure/b
 mathlib-d1.b4m	aDominatedFamilyOfLowerIntegralsConvergesToTheLowerIntegralOfTheLimitHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	-	L	lintegral on [0,inf]-valued functions
 mathlib-d1.b4m	aLeftInverseOfAnInjectiveLinearMapRecoversTheArgumentHolds	BLOCKED	std/ring/module/linear.b4m	module/linear-basics	-	S	trivial from left inverse hypothesis
 mathlib-d1.b4m	aLeftRegularElementOfAFiniteMonoidIsAUnitHolds	BLOCKED	std/monoid/finite.b4m	monoid/finite-regular-unit	-	S	finite monoid regular element is unit; pigeonhole
-mathlib-d1.b4m	aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-unit	-	M	unit iff det unit; needs adjugate
+mathlib-d1.b4m	aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-unit	-	M	unit iff det unit; needs adjugate
 mathlib-d1.b4m	aMultiplicativeCharacterVanishesExactlyOnTheNonunitsHolds	DESIGN	-	character/mulchar	-	S	zero-extension at nonunits is a totalizing function; std guards chi on units
 mathlib-d1.b4m	anElementOfTheIntegersOfAValuationIsAUnitExactlyWhenItsValuationIsOneHolds	THEORY	valuation/basic	valuation/basic	-	M	valuation on a field into value group with zero
 mathlib-d1.b4m	anOpenCoverOfACompactSetInAUniformSpaceHasALebesgueEntourageHolds	THEORY	uniform-space/lebesgue-entourage	uniform/compact-cover	-	M	uniform spaces absent
-mathlib-d1.b4m	aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds	DESIGN	std/matrix.b4m (new)	matrix/map-ring-hom	-	M	-
+mathlib-d1.b4m	aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds	DESIGN	std/mat.b4m (new)	matrix/map-ring-hom	-	M	-
 mathlib-d1.b4m	aSeriesOfNonnegativeExtendedRealsMultipliesThroughByAConstantAndASupremumDoesHolds	THEORY	measure/extended-nonneg-reals	measure/ennreal	-	M	[0,inf] arithmetic; inverse totalizes 0 and inf, avoid
 mathlib-d1.b4m	aSpanIsTheSmallestSubmoduleContainingTheSetHolds	BLOCKED	std/ring/module/submodule.b4m	module/span-of-set	-	S	std spans are listing-based; set form missing
-mathlib-d1.b4m	aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds	DESIGN	std/matrix.b4m (new)	matrix/inverse-comm	-	M	-
+mathlib-d1.b4m	aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds	DESIGN	std/mat.b4m (new)	matrix/inverse-comm	-	M	-
 mathlib-d1.b4m	aSubmoduleContainsEveryFiniteCombinationOfItsMembersHolds	RESTATED	std/ring/module/span.b4m	module/submodule-basics	-	S	listing-indexed combination
 mathlib-d1.b4m	aSummableFamilyHasItsSumAsTheValueOfItsInfiniteSumHolds	THEORY	series/unconditional-sum	series/unconditional-sum	-	L	no tsum/HasSum over arbitrary index
 mathlib-d1.b4m	theCardinalityOfAFiniteTypeIsPreservedByABijectionHolds	DESIGN	-	type/finite-type-cardinality	-	M	cardinality of types; sorts not first-class; set-level size exists
 mathlib-d1.b4m	theConjugateOfACharacterValueIsTheValueOfTheInverseCharacterHolds	BLOCKED	std/theories/dirichlet/character.b4m	character/dirichlet	-	S	conj=inverse from modulus one; additive character half needs additive chars
-mathlib-d1.b4m	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	-	M	-
-mathlib-d1.b4m	theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	M	-
-mathlib-d1.b4m	theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactorsHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	S	rectangular m x n; needs size-indexed sorts
+mathlib-d1.b4m	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	-	M	-
+mathlib-d1.b4m	theDeterminantOfATransposeIsTheDeterminantAndOfAConjugateByAMatrixWithATwoSidedInverseIsTheDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	M	-
+mathlib-d1.b4m	theDeterminantOfOnePlusAProductOfMatricesIsSymmetricInTheFactorsHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	S	rectangular m x n; needs size-indexed sorts
 mathlib-d1.b4m	theHaarMeasureOfTheNormalisingCompactOpenSubgroupIsOneHolds	THEORY	measure/measure-basics	measure/measure-basics	-	L	measures and null sets absent
 mathlib-d1.b4m	theIntegralOfARealSquaredNormFunctionIsRealAndTheProductWithTheConjugateIsTheSquaredNormHolds	THEORY	measure/bochner-integral	measure/bochner-integral	-	L	Bochner integral lemma
 mathlib-d1.b4m	theKernelAndTheRangeOfALinearMapOnAFiniteDimensionalSpaceHaveDimensionsSummingToTheDimensionHolds	BLOCKED	std/field/vector/linear.b4m:rankNullityTheorem	vector/rank-nullity	-	S	stated via bases of kernel and range
-mathlib-d1.b4m	theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProductHolds	DESIGN	std/matrix.b4m (new)	matrix/kronecker	-	M	-
+mathlib-d1.b4m	theKroneckerProductActsOnAVectorizedMatrixAsTheTripleProductHolds	DESIGN	std/mat.b4m (new)	matrix/kronecker	-	M	-
 mathlib-d1.b4m	theLowerIntegralOverASetIsMonotoneInTheIntegrandOnTheSetHolds	THEORY	measure/measure-basics	measure/measure-basics	-	L	measures and null sets absent
 mathlib-d1.b4m	theLowerIntegralOverAUnionIsAtMostTheSumOfTheLowerIntegralsOverThePartsHolds	THEORY	measure/measure-basics	measure/measure-basics	-	L	measures and null sets absent
 mathlib-d1.b4m	theMeasureOfTheIntersectionOfAnOpenSubgroupWithAnotherIsTheMeasureOverTheRelativeIndexHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
 mathlib-d1.b4m	theOperatorNormOfAContinuousBilinearMapBoundsTheNormOfItsValuesHolds	THEORY	operator norm on normed spaces	analysis/operator-norm	-	L	bilinear operator norm bounds
-mathlib-d1.b4m	theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProductsHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
+mathlib-d1.b4m	theProductOfARowBlockMatrixWithAColumnBlockMatrixIsTheSumOfTheBlockProductsHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
 mathlib-d1.b4m	theProductOfSumsOverFamiliesOfFiniteIndexTypesIsTheSumOverFunctionsOfTheProductsHolds	THEORY	std/finset/big-operator.b4m	finset/big-operator	-	L	sum over function space; no Finset/Fintype big operators in std
 mathlib-d1.b4m	theProductOverARangeWithTheLastFactorSplitOffOnTheLeftHolds	BLOCKED	std/monoid/sequence-product.b4m	sequence/range-product	-	S	range product split in commutative monoid
 mathlib-d1.b4m	theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds	THEORY	tensor product of modules	module/tensor-product	-	L	std has no tensor product
 mathlib-d1.b4m	theSumOfAnAdditiveCharacterOverTheMultiplesOfAPrimitiveOneIsZeroUnlessTheMultiplierIsZeroHolds	THEORY	additive characters of finite rings	character/additive	-	M	no characters in std
 mathlib-d1.b4m	theSupremumOfABoundedFamilyIsAtMostAnyUpperBoundAndAtLeastEveryValueHolds	BLOCKED	std/real/supremum.b4m	real/indexed-supremum	-	M	bounded sup of family over reals
-mathlib-d1.b4m	theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds	DESIGN	std/matrix.b4m (new)	matrix/trace	-	S	rectangular matrices; trace of product
-mathlib-d1.b4m	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	-	M	needs star on scalars
-mathlib-d1.b4m	theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProductHolds	DESIGN	std/matrix.b4m (new)	matrix/vectorization	-	M	vec bijection; size-indexed sorts
+mathlib-d1.b4m	theTraceOfAProductOfMatricesIsSymmetricInTheFactorsHolds	DESIGN	std/mat.b4m (new)	matrix/trace	-	S	rectangular matrices; trace of product
+mathlib-d1.b4m	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	-	M	needs star on scalars
+mathlib-d1.b4m	theVectorizationOfMatricesIsABijectionAndTurnsTheTraceOfAProductIntoADotProductHolds	DESIGN	std/mat.b4m (new)	matrix/vectorization	-	M	vec bijection; size-indexed sorts
 mathlib-d2.b4m	aCMFieldIsAQuadraticExtensionOfItsMaximalRealSubfieldWithTheDiscriminantFormulaHolds	THEORY	number-field/different-discriminant	number-field/different-discriminant	-	L	CM fields and discriminant tower
 mathlib-d2.b4m	aCompositionOfMeasurePreservingMapsIsMeasurePreservingHolds	THEORY	measure/measure-basics	measure/measure-basics	-	L	measurable sets, pushforward, null sets
 mathlib-d2.b4m	aConjugationByAGroupElementIsABijectionOfSubgroupsHolds	BLOCKED	std/group/action/conjugation.b4m	group/conjugate-subgroup	-	M	conjugation bijection of subgroup onto gHg^-1
@@ -77,7 +77,7 @@ mathlib-d2.b4m	aSnocSequenceAgreesWithTheOriginalOnTheEarlierIndicesHolds	BLOCKE
 mathlib-d2.b4m	aSubringOfAMatrixRingOverACompactSetIsACompactGroupOfUnitsHolds	THEORY	std/matrix/topology (new)	matrix/topological-ring	-	L	topological rings, compact subrings, matrices
 mathlib-d2.b4m	aSumOfNonnegativeTermsIsPositiveExactlyWhenSomeTermIsPositiveHolds	BLOCKED	std/real/sequence/series.b4m	series/nonneg-sum	-	S	nonneg sum positive iff term positive; nsmul nonneg
 mathlib-d2.b4m	aSumOverASuccessorRangeSplitsOffTheLastTermHolds	BLOCKED	std/function/sequence/series.b4m:aPartialSumAppendsTheNextTerm	series/partial-sum	-	-	sumUpTo(n+1)=sumUpTo(n)+term n
-mathlib-d2.b4m	aSumOverTheImageOfAnInjectiveMapOnASetIsTheSumOverTheSetHolds	DESIGN	std/matrix.b4m (new)	matrix/invertible-matrix	-	M	finset sum reindex plus invertible matrix cancel
+mathlib-d2.b4m	aSumOverTheImageOfAnInjectiveMapOnASetIsTheSumOverTheSetHolds	DESIGN	std/mat.b4m (new)	matrix/invertible-matrix	-	M	finset sum reindex plus invertible matrix cancel
 mathlib-d2.b4m	aSurjectiveMapFromAFiniteTypeHasFiniteTargetHolds	BLOCKED	std/set/finite.b4m	set/finite-image	-	S	image of finite under surjection; subset finite present
 mathlib-d2.b4m	aTotallyRealFieldHasNoComplexPlacesHolds	THEORY	number-field/infinite-place	number-field/places	-	M	totally real, places counts
 mathlib-d2.b4m	aTransvectionByAnIntegralParameterIsAnIntegralInvertibleMatrixHolds	THEORY	std/matrix/gl (new)	matrix/transvection	-	M	transvections in GL over a subring
@@ -205,7 +205,7 @@ mathlib-d3.b4m	twoFunctionsAnalyticOnAConnectedOpenSetThatAgreeNearAPointAgreeHo
 mathlib-d5.b4m	aCommutingProductOfAnElementWithAPrimePowerOrderElementHasTheLargerOrderHolds	RESTATED	std/group/order.b4m	group/order-commuting-product	-	M	order of commuting product from primes dividing orders
 mathlib-d5.b4m	aFactorialIsMonotoneInItsArgumentHolds	RESTATED	std/peano/factorial.b4m	peano/factorial-monotone	-	S	m<=n gives m!<=n!
 mathlib-d5.b4m	aFiniteProductOverAUnionOfDisjointSetsIsTheProductOfTheProductsHolds	DESIGN	-	finsum/finprod	-	M	finprod over set union; totalizing
-mathlib-d5.b4m	aNonsingularMatrixCancelsOnTheLeftOfAProductHolds	DESIGN	std/matrix.b4m (new)	matrix/inverse	-	M	-
+mathlib-d5.b4m	aNonsingularMatrixCancelsOnTheLeftOfAProductHolds	DESIGN	std/mat.b4m (new)	matrix/inverse	-	M	-
 mathlib-d5.b4m	aPowerOfAnIdealIsContainedInTheIdealHolds	THEORY	ring/ideal-objects	ring/ideal-objects	-	S	ideal power containment
 mathlib-d5.b4m	aPowerWithBaseAtLeastOneIsAtLeastTheBaseHolds	RESTATED	std/real/power.b4m	real/power-order	-	S	powerAtNaturalAboveOne present; induction on n
 mathlib-d5.b4m	aPrimitiveRootHasTheOrderOfItsOrderFormulationHolds	BLOCKED	std/field/root-of-unity.b4m	field/roots-of-unity	-	M	primitive root via group order of units
@@ -219,7 +219,7 @@ mathlib-d5.b4m	oneLessThanAnIntegerDividesTheDifferenceOfItsPowersHolds	RESTATED
 mathlib-d5.b4m	theAbsoluteValueOfADifferenceIsAtMostTheSumOfTheAbsoluteValuesHolds	RESTATED	std/real/abs.b4m	real/abs-triangle	-	S	from triangleInequality and absIsSymmetric
 mathlib-d5.b4m	theAbsoluteValueOfAFiniteProductIsTheProductOfTheAbsoluteValuesHolds	RESTATED	std/peano.b4m std/real.b4m std/real/abs/product.b4m std/real/sequence.b4m	real/abs-finite-product	-	S	absOfAProduct present; fold over finite product by induction
 mathlib-d5.b4m	theAbsoluteValueOfAQuotientIsTheQuotientOfTheAbsoluteValuesHolds	RESTATED	std/real/abs.b4m	real/abs-quotient	-	S	from absOfAProduct and reciprocal
-mathlib-d5.b4m	theBilinearFormOfAMatrixAppliesThroughItsEntriesHolds	DESIGN	std/matrix.b4m (new)	matrix/bilinear-form	-	M	-
+mathlib-d5.b4m	theBilinearFormOfAMatrixAppliesThroughItsEntriesHolds	DESIGN	std/mat.b4m (new)	matrix/bilinear-form	-	M	-
 mathlib-d5.b4m	theCardinalityOfAFiniteTypeIsInvariantUnderAnEquivalenceHolds	DESIGN	-	type/finite-type-cardinality	-	S	card invariant under equivalence of types
 mathlib-d5.b4m	theFiniteProductOverTheCoercedSetOfAFinsetIsItsFinsetProductHolds	DESIGN	-	finsum/finprod	-	S	finprod over coerced finset
 mathlib-d5.b4m	theInverseOfAMultiplicativeCharacterTakesTheInverseValueHolds	BLOCKED	std/theories/dirichlet/character.b4m	character/dirichlet	-	S	inverse character value
@@ -276,11 +276,11 @@ mathlib-d7.b4m	aSeriesWithTermsBoundedByAGeometricSeriesIsBoundedByItsSumAndASer
 mathlib-d7.b4m	aSubgroupOfIndexTwoIsNormalAndAnElementOutsideItMultipliesIntoItExactlyWhenTheOtherFactorIsOutsideHolds	BLOCKED	std/group/index.b4m	group/index	-	M	index two normal; kernel of nsmul bound
 mathlib-d7.b4m	aSumOverADisjointUnionOfFinitelyManyFinitePiecesIsTheSumOfTheSumsOfThePiecesHolds	RESTATED	std/set/monoid.b4m	finset/big-operator	-	L	sum over disjoint union of finsets
 mathlib-d7.b4m	aSumOverAFiniteSetIsInvariantUnderABijectionOfTheIndexSetHolds	RESTATED	std/set/monoid.b4m	finset/big-operator	-	L	sum reindexing; Nat exchange exists only for ranges
-mathlib-d7.b4m	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
-mathlib-d7.b4m	theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRulesHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	-	M	-
-mathlib-d7.b4m	theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	-	M	-
-mathlib-d7.b4m	theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	-	M	conjugate transpose det and submatrix rules
-mathlib-d7.b4m	theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwiseHolds	THEORY	std/matrix/determinant.b4m	matrix/determinant	-	L	determinant and algebra homomorphism
+mathlib-d7.b4m	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
+mathlib-d7.b4m	theDeterminantOfABlockMatrixAndOfAMapImageIsComputedByTheStandardRulesHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	-	M	-
+mathlib-d7.b4m	theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	-	M	-
+mathlib-d7.b4m	theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	-	M	conjugate transpose det and submatrix rules
+mathlib-d7.b4m	theDeterminantOfAnAlgebraHomomorphismImageAndAProductOfProductsAreComputedTermwiseHolds	THEORY	std/mat/determinant.b4m	matrix/determinant	-	L	determinant and algebra homomorphism
 mathlib-d7.b4m	theDimensionOfAModuleOverARingIsTheProductOfTheDimensionsOfATowerHolds	DESIGN	restriction of scalars along tower of rings	module/scalar-tower	-	L	one module with two scalar rings; typeclass tower
 mathlib-d7.b4m	theFactorialIsMonotoneAndTheProductOfAFactorialAndAnAscendingFactorialIsTheLargerFactorialHolds	BLOCKED	std/primes/factorial.b4m	primes/factorial	-	S	factorial monotone and ascending
 mathlib-d7.b4m	theGaussNormOfAPolynomialOverANonarchimedeanNormedFieldIsAnAbsoluteValueAttainedAtACoefficientHolds	THEORY	padic/gauss-norm	valuation/gauss-norm	-	M	nonarchimedean polynomial norm
@@ -301,8 +301,8 @@ mathlib-d7.b4m	theProductOverASetOfPairwiseOrderedFactorsOfSumsExpandsAsTheOrder
 mathlib-d7.b4m	theRealPowerOfAProductOfPositivesIsTheSumOfThePowersHolds	BLOCKED	std/real/exp/analytic.b4m	real/rpow-finite-sum	-	S	rpow of sum of exponents
 mathlib-d7.b4m	theSeriesOfAFunctionSupportedOnPrimePowersIsTheSumOverThePrimesOfItsPrimePowerSeriesHolds	THEORY	series/unconditional-sum	series/unconditional-sum	-	M	sum over primes, injective tsum
 mathlib-d7.b4m	theSumOfTheRangeIncrementsTelescopesHolds	BLOCKED	std/real/sequence/series.b4m	series/telescoping	-	S	telescoping sum over range
-mathlib-d7.b4m	theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
-mathlib-d7.b4m	theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRulesHolds	DESIGN	std/matrix.b4m (new)	matrix/transpose-trace	-	M	-
+mathlib-d7.b4m	theTraceOfAMatrixIsMinusTheSubleadingCoefficientOfItsCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
+mathlib-d7.b4m	theTransposeOfAMatrixProductAndTheTraceOfATransposeProductAreComputedByTheStandardRulesHolds	DESIGN	std/mat.b4m (new)	matrix/transpose-trace	-	M	-
 mathlib-d7.b4m	theValuationOfADifferenceOfElementsOfDifferentValuationIsTheLargerAndAMultisetProductOfElementsOfValuationAtLeastOneHasValuationAtLeastOneHolds	THEORY	std/valuation (new)	valuation/basic	-	L	valuations plus charpoly evaluation
 mathlib-d7.b4m	twoContinuousFunctionsThatAgreeOnADenseSetAgreeEverywhereHolds	RESTATED	std/topology.b4m	topology/space	twoContinuousMapsAgreeingOnADenseSubsetAreEqualHolds	L	same as dense agreement
 mathlib-e1.b4m	theContinuousLinearMapIntegralCompCommContinuousLinearMapIntegrableCompMathlibFactHolds	THEORY	measure/bochner-integral	measure/bochner-integral	aContinuousLinearMapCommutesWithTheIntegralHolds	L	same statement as earlier row; Bochner integral lemma
@@ -311,8 +311,8 @@ mathlib-e1.b4m	theFinsetFilterEqPrimeMathlibFactHolds	RESTATED	std/set/finite.b4
 mathlib-e1.b4m	theFinsetSumOfInjectiveMathlibFactHolds	RESTATED	std/set/monoid.b4m	finset/big-operator	-	L	sum over image of injective map
 mathlib-e1.b4m	theIdealIsPrimeInfLePrimeIdealIsPrimeProdLeMathlibFactHolds	THEORY	ring/ideal-objects	ring/ideal-objects	-	M	prime contains product iff a factor
 mathlib-e1.b4m	theMapIndicatorMathlibFactHolds	BLOCKED	std/function/indicator.b4m	function/indicator	-	S	indicator commutes with additive map
-mathlib-e1.b4m	theMatrixDetRowAlternatingAlternatingMapMapSumMultilinearMapMapSmulUnivFintypeProdSumMathlibFactHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-multilinear	-	M	-
-mathlib-e1.b4m	theMatrixInvMulVecEqVecMatrixBlockTriangularInvOfBlockTriangularMathlibFactHolds	DESIGN	std/matrix.b4m (new)	matrix/inverse	-	M	-
+mathlib-e1.b4m	theMatrixDetRowAlternatingAlternatingMapMapSumMultilinearMapMapSmulUnivFintypeProdSumMathlibFactHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-multilinear	-	M	-
+mathlib-e1.b4m	theMatrixInvMulVecEqVecMatrixBlockTriangularInvOfBlockTriangularMathlibFactHolds	DESIGN	std/mat.b4m (new)	matrix/inverse	-	M	-
 mathlib-e1.b4m	theMeasureTheoryIntegrableConjMathlibFactHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
 mathlib-e1.b4m	theMeasureTheoryIntegrableEnormToL1MathlibFactHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
 mathlib-e1.b4m	theMeasureTheoryIntegrableLintegralLtTopMeasureTheoryIntegrableConstMulMathlibFactHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
@@ -334,7 +334,7 @@ mathlib-e1.b4m	theSubmoduleSumSmulMemMathlibFactHolds	RESTATED	std/ring/module/s
 mathlib-e1.b4m	theUnitsCoeInvRCLikeConjMulPrimeMathlibFactHolds	RESTATED	std/complex/modulus.b4m	complex/modulus	-	S	recipIsConjOverNormSq present; norm-one case small
 mathlib-e2.b4m	aConstantFunctionIsLocallyIntegrableHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
 mathlib-e2.b4m	aContinuousMapFromAConnectedSpaceToATotallyDisconnectedSpaceIsConstantAtEveryPointHolds	THEORY	connectedness	topology/space	-	L	totally disconnected constant maps
-mathlib-e2.b4m	aDiagonalEntryOfTheIdentityMatrixIsOneHolds	DESIGN	std/matrix.b4m (new)	matrix/identity	anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds	M	-
+mathlib-e2.b4m	aDiagonalEntryOfTheIdentityMatrixIsOneHolds	DESIGN	std/mat.b4m (new)	matrix/identity	anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds	M	-
 mathlib-e2.b4m	aFiniteFamilyOfElementsHasAMaximalElementForAValuationHolds	BLOCKED	std/set/finite.b4m	finset/maximum	-	S	finite nonempty family has maximiser
 mathlib-e2.b4m	aFiniteModuleWhoseMaximalIdealTensorMapIsInjectiveIsFreeHolds	THEORY	module/local-free	module/local-free	-	L	finitely presented module over local ring free
 mathlib-e2.b4m	aFiniteProductOfNonnegativeTermsBoundedByOneOnASubsetIsMonotoneHolds	THEORY	std/finset/big-operator.b4m	finset/big-operator	-	L	product monotone in subset for factors <=1
@@ -360,7 +360,7 @@ mathlib-e2.b4m	anInclusionOfASubringWithTheSubspaceTopologyIsContinuousHolds	THE
 mathlib-e2.b4m	anIndexedInfimumIsMonotoneInTheIndexedFamiliesHolds	THEORY	std/real/infimum.b4m	real/infimum-indexed	-	M	no inf/iInf operator; sup via least upper bound only
 mathlib-e2.b4m	anIntegrableFunctionIsLocallyIntegrableHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
 mathlib-e2.b4m	anIntegralExtensionOfDedekindDomainsHasAPrimeOverEveryPrimeHolds	THEORY	number-field/dedekind-valuation	number-field/dedekind-valuation	-	L	Dedekind domains, height-one primes, valuations absent from std
-mathlib-e2.b4m	anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds	DESIGN	std/matrix.b4m (new)	matrix/identity	-	M	entry of identity matrix
+mathlib-e2.b4m	anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds	DESIGN	std/mat.b4m (new)	matrix/identity	-	M	entry of identity matrix
 mathlib-e2.b4m	aNonDiscreteNormedFieldHasAnElementOfNormAboveOneHolds	THEORY	std/field/normed.b4m	field/normed-field	-	L	abstract nontrivially normed field layer absent
 mathlib-e2.b4m	aNonzeroScalarActsSurjectivelyOnAModuleOverAFieldHolds	BLOCKED	std/field/vector.b4m	field/vector-scalar-action	-	S	nonzero scalar surjective on vector space
 mathlib-e2.b4m	aNonzeroUnitActsSurjectivelyOnTheGroupOfAFrameHolds	BLOCKED	std/group/action.b4m	group/action	-	S	group element acts bijectively
@@ -371,7 +371,7 @@ mathlib-e2.b4m	aProperLocallyQuasiFiniteMorphismIsFiniteHolds	THEORY	scheme theo
 mathlib-e2.b4m	aPropertyOfAllElementsOfTheTargetOfASurjectionIsAPropertyOfAllElementsOfTheSourceHolds	BLOCKED	std/function.b4m	function/surjective-basics	-	S	forall over target iff over source
 mathlib-e2.b4m	aRepresentativeOfAQuotientClassIsInTheClassHolds	DESIGN	choice operator Quotient.out	logic/choice-operator	ifAPredicateHasAWitnessTheChosenElementSatisfiesItHolds	S	chosen representative
 mathlib-e2.b4m	aRingInverseOfANonUnitIsZeroHolds	DESIGN	totalizing function Ring.inverse	logic/totalizing-functions	-	S	inverse of non-unit is zero; forbidden
-mathlib-e2.b4m	aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIsHolds	DESIGN	std/matrix.b4m (new)	matrix/positive-definite	-	M	-
+mathlib-e2.b4m	aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIsHolds	DESIGN	std/mat.b4m (new)	matrix/positive-definite	-	M	-
 mathlib-e2.b4m	aSubgroupMapAndComapOfASurjectionAgreeHolds	BLOCKED	std/group/homomorphism.b4m	group/subgroup-image-preimage	-	S	map of comap under surjection
 mathlib-e2.b4m	aSubringInclusionIsMonotoneAsAnAdditiveSubgroupHolds	THEORY	ring/subring	ring/subring	-	S	subrings as objects, monotone
 mathlib-e2.b4m	aSumOfNonnegativeExtendedRealsEqualToOneHasASummableRealPartSumOfOneHolds	THEORY	measure/extended-nonneg-reals	measure/ennreal	-	M	[0,inf] arithmetic; inverse totalizes 0 and inf, avoid
@@ -414,7 +414,7 @@ mathlib-e3.b4m	theNumberOfElementsOfTheStandardFiniteTypeIsItsBoundHolds	RESTATE
 mathlib-e3.b4m	theNumberOfNaturalsInAHalfOpenIntervalIsTheDifferenceOfItsEndsHolds	RESTATED	std/set/finite.b4m	set/interval-size	-	S	size of [a,b) is b-a; segment present
 mathlib-e5.b4m	aClosedOrCompactSetIsBorelMeasurableAndMeasurableSetsAreClosedUnderIntersectionPreimageAndIndexedProductHolds	THEORY	measure/product-measure	measure/product-measure	-	L	product measures and measure-preserving maps
 mathlib-e5.b4m	aLeftInvariantMeasureOnAGroupIsCarriedToItselfByLeftTranslationHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
-mathlib-e5.b4m	aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnitHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	-	M	-
+mathlib-e5.b4m	aMatrixOfAnUpperBlockTriangularShapeHasTheProductOfTheDiagonalBlocksAsDeterminantAndAFactorOfAUnitProductIsAUnitHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	-	M	-
 mathlib-e5.b4m	aMeasureOfASubsetOfANullSetIsNullAndALowerIntegralOverASetOnlyDependsOnTheFunctionOnItsSupportHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	-	L	lintegral on [0,inf]-valued functions
 mathlib-e5.b4m	aMonoidHomomorphismCommutesWithIntegerPowersHolds	BLOCKED	std/group/homomorphism.b4m	group/hom-basics	-	S	hom commutes with powers via induction
 mathlib-e5.b4m	aMultipleOfAnElementOfAnIdealIsInTheIdealHolds	THEORY	ring/ideal-objects	ring/ideal-objects	-	S	ideal divisibility is containment
@@ -424,10 +424,10 @@ mathlib-e5.b4m	aProductOfPositiveIntegersIsNonzeroAndAProductWithAZeroFactorIsZe
 mathlib-e5.b4m	aSigmaFiniteMeasureHasAPositiveFunctionWithSmallIntegralAndAnExtendedQuotientTimesItsFiniteNonzeroDivisorIsTheDividendHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	-	L	lintegral on [0,inf]-valued functions
 mathlib-e5.b4m	theConvolutionOfMeasuresOnAGroupIsAssociativeAndHasTheUnitMassAtOneAsUnitHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
 mathlib-e5.b4m	theCosetsOfASubgroupCancelAProductAndInversionIsASurjectionOfAGroupHolds	BLOCKED	std/group/coset.b4m	group/coset	-	S	cancellation and inversion bijection
-mathlib-e5.b4m	theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRowHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	M	-
+mathlib-e5.b4m	theDeterminantIsAMultiplicativeMapOnSquareMatricesAndTheDeterminantExpandsAlongTheFirstRowHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	M	-
 mathlib-e5.b4m	theExponentialIsStrictlyMonotoneOnTheRealsHolds	RESTATED	std/real/exp.b4m:theExponentialIsStrictlyMonotone	real/exp	-	S	check iff and le forms
 mathlib-e5.b4m	theExtendedNonnegativeRealsHaveInversesOfProductsAndPowersAndTheInverseCancelsAFiniteNonzeroFactorHolds	THEORY	measure/extended-nonneg-reals	measure/ennreal	-	M	[0,inf] arithmetic; inverse totalizes 0 and inf, avoid
-mathlib-e5.b4m	theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds	DESIGN	std/matrix.b4m (new)	matrix/adjugate	-	M	-
+mathlib-e5.b4m	theInverseOfAMatrixIsTheInverseDeterminantTimesTheAdjugateHolds	DESIGN	std/mat.b4m (new)	matrix/adjugate	-	M	-
 mathlib-e5.b4m	theMultipleOfAnElementIsTheSumOfItsTermsAndNsmulOfAProductIsTheNestedMultipleHolds	THEORY	tensor product lift plus nsmul	module/tensor-product	-	L	tensor lift universal property
 mathlib-e5.b4m	theNaturalNumberCastIsStrictlyMonotoneAndNaturalSubtractionCancelsAnAddedTermHolds	RESTATED	std/real/scaling.b4m	real/nat-cast-order	-	S	cast monotone; toReal facts partly present
 mathlib-e5.b4m	theNormOfAnInnerProductIsAtMostTheProductOfTheNormsAndTheOperatorNormBoundsTheNormOfAMatrixVectorProductHolds	THEORY	std/inner-product (new)	analysis/inner-product-opnorm	-	L	inner product spaces and operator norms
@@ -440,15 +440,15 @@ mathlib-e6.b4m	aClosedSubgroupOfFiniteIndexIsOpenHolds	THEORY	topological groups
 mathlib-e6.b4m	aComplexNumberTimesItsConjugateIsTheSquareOfItsNormHolds	RESTATED	std/complex/modulus.b4m	complex/conj-mul-norm	-	S	normSq and absSquared present; state mul(z,conj z)=abs^2
 mathlib-e6.b4m	aContinuousFunctionTendsToItsValueAtThePointAndTheComapOfAFilterTendsToTheFilterHolds	RESTATED	std/topology/filter.b4m std/topology/map.b4m	filter/filter-basics	-	L	Tendsto, comap
 mathlib-e6.b4m	aContinuousRealFunctionOnACompactSpaceIsBoundedAboveAndAttainsItsMaximumHolds	BLOCKED	std/real/metric/compact.b4m	metric/compact-image	aContinuousFunctionOnACompactSetAttainsItsMinimumHolds	S	max attained on compact
-mathlib-e6.b4m	aDeterminantWithAColumnMultipliedByAScalarIsMultipliedByTheScalarHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-multilinear	-	M	-
+mathlib-e6.b4m	aDeterminantWithAColumnMultipliedByAScalarIsMultipliedByTheScalarHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-multilinear	-	M	-
 mathlib-e6.b4m	aDoubleSumOverTwoFinsetsCanBeSwappedHolds	THEORY	std/finset/big-operator.b4m	finset/big-operator	-	L	exchange present for Nat ranges only
 mathlib-e6.b4m	aFieldWithEnoughRootsOfUnityHasAPrimitiveRootHolds	THEORY	field/roots-of-unity.b4m	field/roots-of-unity	-	M	enough roots of unity for general fields
 mathlib-e6.b4m	aFreeSubmoduleOfFullRankIsIsomorphicToTheAmbientModuleHolds	THEORY	rank of free modules over a ring	module/free-rank	-	M	std has dimension only over fields
 mathlib-e6.b4m	aFunctionEqualToAConstantNearAPointTendsToTheConstantHolds	RESTATED	std/topology.b4m std/topology/map.b4m	filter/filter-basics	-	L	Tendsto to constant
 mathlib-e6.b4m	aGroupHomomorphismIsContinuousWhenItIsContinuousAtOneHolds	THEORY	topology/topological-group	topology/topological-group	-	L	topological groups
 mathlib-e6.b4m	aLinearlyIndependentFamilyIsDeterminedByItsCoordinatesAndAFunctionOnAnInfiniteProductDeterminedByEvaluationsHolds	THEORY	multivariate polynomial functions	polynomial/multivariate	-	L	coordinates part present; polynomial part not
-mathlib-e6.b4m	aMatrixTimesTheSubmatrixOfTheIdentityIsTheSubmatrixHolds	DESIGN	std/matrix.b4m (new)	matrix/submatrix	-	M	-
-mathlib-e6.b4m	aMatrixWithNonzeroDeterminantHasAnInjectiveRowActionHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-unit	-	M	-
+mathlib-e6.b4m	aMatrixTimesTheSubmatrixOfTheIdentityIsTheSubmatrixHolds	DESIGN	std/mat.b4m (new)	matrix/submatrix	-	M	-
+mathlib-e6.b4m	aMatrixWithNonzeroDeterminantHasAnInjectiveRowActionHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-unit	-	M	-
 mathlib-e6.b4m	aModuleOfPositiveFiniteRankHasNonzeroRankHolds	BLOCKED	std/field/vector/dimension.b4m	vector/subspace-dimension	-	S	nonzero vector gives positive basis length
 mathlib-e6.b4m	aModuleThatInjectsIntoAnotherHasAtMostItsLengthHolds	THEORY	composition length of modules	module/length	isomorphicModulesHaveTheSameLengthHolds	L	needs length
 mathlib-e6.b4m	aModuleThatSurjectsOntoAnotherHasAtLeastItsLengthHolds	THEORY	composition length of modules	module/length	isomorphicModulesHaveTheSameLengthHolds	L	needs length
@@ -463,7 +463,7 @@ mathlib-e6.b4m	anElementOfTheRationalsModuloTheIntegersHasFiniteOrderExactlyWhen
 mathlib-e6.b4m	anElementOfTheSpanOfASetIsALinearCombinationHolds	BLOCKED	std/ring/module/submodule.b4m	module/span-of-set	-	S	set-based span over listing combos
 mathlib-e6.b4m	anElementWithValueDifferentFromOneOverATrivialBaseIsTranscendentalHolds	THEORY	valued field extensions, transcendence	valuation/valued-field	-	L	transcendental elements
 mathlib-e6.b4m	anEquivalentValuationHasTheSameElementsOfValueAtMostOneHolds	THEORY	valuation/equivalence	valuation/basic	anEquivalentValuationHasTheSameElementsOfValueBelowOneHolds	S	le-one variant of 13
-mathlib-e6.b4m	aNilpotentMatrixHasNilpotentTraceHolds	DESIGN	std/matrix.b4m (new)	matrix/trace	-	M	-
+mathlib-e6.b4m	aNilpotentMatrixHasNilpotentTraceHolds	DESIGN	std/mat.b4m (new)	matrix/trace	-	M	-
 mathlib-e6.b4m	aNonzeroNormIsPositiveHolds	BLOCKED	std/complex/modulus.b4m:aComplexNumberIsNonzeroExactlyWhenItsModulusIsPositive	complex/modulus	-	S	concrete carriers; real is absIsPositiveOnNonzero
 mathlib-e6.b4m	anOpenEmbeddingIsAnOpenMapAndContinuousHolds	THEORY	general topological spaces	topology/space	-	L	open embedding facts
 mathlib-e6.b4m	anOpenIntervalSumSplitsOffItsFirstTermHolds	BLOCKED	std/peano/sum/interval.b4m	sum/interval	-	S	open interval sum splits first term
@@ -475,7 +475,7 @@ mathlib-e6.b4m	aProductOfNonnegativeTermsIsMonotoneInTheTermsHolds	THEORY	std/mu
 mathlib-e6.b4m	aProductOverAFinsetOfAConstantIsThePowerHolds	BLOCKED	ring/polynomial/evaluation.b4m	ring/polynomial-eval	-	S	constant product power; eval multiplicative
 mathlib-e6.b4m	aProductWithAFactorOfNormAtMostOneHasAtMostTheNormOfTheOtherFactorHolds	BLOCKED	std/real/abs.b4m	real/abs-product-bound	-	S	absOfAProduct plus order; generic normed field absent
 mathlib-e6.b4m	aQuotientMapCharacterisesContinuityOfTheMapsOutOfItHolds	THEORY	general topological spaces	topology/space	-	L	quotient map continuity criterion
-mathlib-e6.b4m	aRingHomomorphismCommutesWithTheDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds	S	ring hom commutes with determinant
+mathlib-e6.b4m	aRingHomomorphismCommutesWithTheDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	aRingHomomorphismCommutesWithMatrixProductsAndAnInjectiveOneIsInjectiveOnMatricesHolds	S	ring hom commutes with determinant
 mathlib-e6.b4m	aRingWithAPrimeCastIsZeroHasThatCharacteristicHolds	THEORY	ring/characteristic	ring/characteristic	-	M	characteristic not in std; factor kernel present
 mathlib-e6.b4m	aRootOfUnityOfAnOrderHasNormOneHolds	RESTATED	std/complex/modulus.b4m	complex/root-of-unity-norm	-	S	from absMul and power of modulus; real half present
 mathlib-e6.b4m	aScalarTimesAFiniteSumIsTheSumOfTheScalarTimesHolds	THEORY	std/finset/big-operator.b4m	finset/big-operator	-	L	distributivity over Finset; multiples-sum lemma exists
@@ -487,28 +487,28 @@ mathlib-e6.b4m	aTheElementOfAFiniteFieldPowerFixedByTheFrobeniusPowerIsARootOfTh
 mathlib-e6.b4m	aTheQuotientOfAnalyticFunctionsIsAnalyticWhereTheDenominatorIsNonzeroHolds	THEORY	analytic/analytic-functions	analytic/analytic-functions	-	L	AnalyticAt quotient
 mathlib-e6.b4m	aTheSemisimpleAlgebraOverAFieldIsAProductOfMatrixAlgebrasAndRetractionsConjugateHolds	THEORY	std/ring/semisimple (new)	algebra/wedderburn	-	L	Wedderburn structure of semisimple algebras
 mathlib-e6.b4m	aTheSumOverARangeIsTheSumOverTheReversedRangeHolds	BLOCKED	std/peano/sum/interval.b4m	sum/interval	-	S	range sum equals reversed range sum
-mathlib-e6.b4m	aVectorIsOrthogonalToAFamilyExactlyWhenTheDotProductIsZeroHolds	DESIGN	std/matrix.b4m (new)	matrix/dot-product	-	M	-
+mathlib-e6.b4m	aVectorIsOrthogonalToAFamilyExactlyWhenTheDotProductIsZeroHolds	DESIGN	std/mat.b4m (new)	matrix/dot-product	-	M	-
 mathlib-e6.b4m	isomorphicModulesHaveTheSameLengthHolds	THEORY	composition length of modules	module/length	-	L	no module length
 mathlib-e6.b4m	theAdditiveValuationOfASumWithASmallerTermIsTheLargerValuationHolds	THEORY	discrete valuation rings	valuation/discrete-valuation-ring	-	L	additive valuation ultrametric
 mathlib-e6.b4m	theAdditiveValuationOfAUniformiserIsOneHolds	THEORY	discrete valuation rings	valuation/discrete-valuation-ring	-	L	valuation of uniformiser
 mathlib-e6.b4m	theAPositiveDefiniteHermitianFormDefinesAnInnerProductSpaceHolds	THEORY	inner product spaces	inner-product/space	-	L	no inner product or Hermitian forms
 mathlib-e6.b4m	theBaseChangeOfASpanningSetSpansTheBaseChangeHolds	THEORY	tensor product base change	module/tensor-product	-	L	base change
 mathlib-e6.b4m	theBasisConstructedFromTheStandardBasisAndAFunctionHasTheExpectedValuesHolds	BLOCKED	std/field/vector/linear.b4m	vector/linear-from-basis	-	M	needs standard basis on function space
-mathlib-e6.b4m	theBlocksOfAProductAreTheSumOfTheBlockProductsHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
-mathlib-e6.b4m	theCharacteristicPolynomialAnnihilatesTheMatrixAndEvaluatesToTheDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
-mathlib-e6.b4m	theCharacteristicPolynomialEvaluatedAtZeroIsTheDeterminantUpToSignHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	theCharacteristicPolynomialAnnihilatesTheMatrixAndEvaluatesToTheDeterminantHolds	M	-
+mathlib-e6.b4m	theBlocksOfAProductAreTheSumOfTheBlockProductsHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
+mathlib-e6.b4m	theCharacteristicPolynomialAnnihilatesTheMatrixAndEvaluatesToTheDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
+mathlib-e6.b4m	theCharacteristicPolynomialEvaluatedAtZeroIsTheDeterminantUpToSignHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	theCharacteristicPolynomialAnnihilatesTheMatrixAndEvaluatesToTheDeterminantHolds	M	-
 mathlib-e6.b4m	theClosedBallsFormANeighbourhoodBasisAndTendstoIsCharacterisedByThemHolds	THEORY	filter/filter-basics	filter/filter-basics	-	L	nhds basis
 mathlib-e6.b4m	theClosureInductionOnASubalgebraHolds	THEORY	ring/subring	ring/subring	-	M	closure induction on subring
 mathlib-e6.b4m	theCoefficientOfTheUniversalCharacteristicPolynomialEvaluatesToTheCoefficientOfTheMatrixHolds	THEORY	std/matrix/charpoly-univ (new)	matrix/charpoly-universal	-	M	multivariate polynomials, universal charpoly
-mathlib-e6.b4m	theCoefficientsOfTheCharacteristicPolynomialAreSumsOfPrincipalMinorsHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
+mathlib-e6.b4m	theCoefficientsOfTheCharacteristicPolynomialAreSumsOfPrincipalMinorsHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
 mathlib-e6.b4m	theCoefficientsOfTheReversePolynomialAreTheReversedCoefficientsHolds	BLOCKED	ring/polynomial/reverse.b4m	ring/polynomial-reverse	-	S	reverse/reflect on existing Poly coefficients
 mathlib-e6.b4m	theConjugateTransposeTimesAMatrixIsPositiveSemidefiniteHolds	THEORY	std/matrix/positive (new)	matrix/positive-semidefinite	-	M	needs order on hermitian matrices and norms
 mathlib-e6.b4m	theCurryingOfAFunctionOnAProductIsALinearEquivalenceHolds	DESIGN	function spaces on product index types	module/function-space	-	M	dependent index types; no parameterized sorts
 mathlib-e6.b4m	theCyclotomicCharacterReducesToTheCharacterModuloThePrimePowerHolds	THEORY	galois/cyclotomic-character	galois/cyclotomic-character	-	L	l-adic cyclotomic character
 mathlib-e6.b4m	theCyclotomicPolynomialOfAPrimePowerAtOneIsThePrimeAndFactorsOverThePrimitiveRootsHolds	THEORY	polynomial/cyclotomic	polynomial/cyclotomic	-	M	cyclotomic polynomial of prime power
-mathlib-e6.b4m	theDeterminantIsTheSignedSumOverPermutationsHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	S	Leibniz formula; permutation sign exists in std
-mathlib-e6.b4m	theDeterminantOfAProductIsTheProductOfTheDeterminantsHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	M	-
-mathlib-e6.b4m	theEntriesOfAProductAndOfAnUpdatedRowAreTheExpectedSumsHolds	DESIGN	std/matrix.b4m (new)	matrix/entries	-	M	-
+mathlib-e6.b4m	theDeterminantIsTheSignedSumOverPermutationsHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	S	Leibniz formula; permutation sign exists in std
+mathlib-e6.b4m	theDeterminantOfAProductIsTheProductOfTheDeterminantsHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	M	-
+mathlib-e6.b4m	theEntriesOfAProductAndOfAnUpdatedRowAreTheExpectedSumsHolds	DESIGN	std/mat.b4m (new)	matrix/entries	-	M	-
 mathlib-e6.b4m	theExponentialOfAnIntegerMinusOneIsTheInverseOfTheExponentialHolds	THEORY	valuation/value-group	valuation/value-group-exp	-	S	exp of negation in WithZero
 mathlib-e6.b4m	theFinsetInductionOnTheMaximumElementHolds	BLOCKED	std/set/finite.b4m	finset/induction	aFinsetInductionOnTheMaximumOfAValueFunctionProvesAPropertyOfAllIndicesHolds	S	special case of induction on max
 mathlib-e6.b4m	theHeightOfAnElementAboveAChainIsAtLeastTheChainLengthPlusOneHolds	DESIGN	-	order/height-chains	-	M	Order.height needs chains in general preorders; encoding unclear
@@ -546,8 +546,8 @@ mathlib-e6.b4m	theQuotientMapFactorsThroughALargerQuotientHolds	RESTATED	std/rin
 mathlib-e6.b4m	theRationalsModuloTheIntegersExtensionPropertyForAdditiveGroupHomomorphismsHolds	THEORY	injective and divisible modules, Baer criterion	module/injective-divisible	-	L	Zorn-style extension argument
 mathlib-e6.b4m	theRenamingOfAMonomialIsTheMonomialOfTheRenamedExponentHolds	THEORY	multivariate polynomials	polynomial/multivariate	-	L	only univariate polynomials in std
 mathlib-e6.b4m	theRestrictionOfAMapToASubmoduleHasTheImageOfTheSubmoduleAsItsRangeHolds	DESIGN	submodule as a sort	module/submodule-as-object	-	M	domRestrict needs submodule as module in itself
-mathlib-e6.b4m	theReversedCharacteristicPolynomialIsTheDeterminantOfOneMinusTheVariableTimesTheMatrixHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
-mathlib-e6.b4m	theRowActionOfAMatrixIsTheLinearCombinationOfItsRowsHolds	DESIGN	std/matrix.b4m (new)	matrix/vec-mul	-	M	-
+mathlib-e6.b4m	theReversedCharacteristicPolynomialIsTheDeterminantOfOneMinusTheVariableTimesTheMatrixHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
+mathlib-e6.b4m	theRowActionOfAMatrixIsTheLinearCombinationOfItsRowsHolds	DESIGN	std/mat.b4m (new)	matrix/vec-mul	-	M	-
 mathlib-e6.b4m	theSquareOfAnElementDividesTheDifferenceOfPowersHolds	BLOCKED	std/ring/commutative/divisibility.b4m	ring/divisibility-comm	-	M	binomial exists; square divides remainder terms
 mathlib-e6.b4m	theTermOfTheExponentialSeriesIsBoundedByTheExponentialHolds	RESTATED	std/real/exp.b4m	series/exp-term-bound	-	S	x^n/n! <= exp x for x>=0
 mathlib-e6.b4m	theTheAlgebraMapOfATowerIsTheCompositeOfTheAlgebraMapsHolds	THEORY	algebras and scalar towers	algebra/tower	-	M	algebra map definition family
@@ -575,7 +575,7 @@ mathlib-f2.b4m	theAFinsetWithTheCardinalityOfTheTypeIsTheWholeSetHolds	DESIGN	-	
 mathlib-f2.b4m	theDivisibilityOfAValuationRingIsTotalHolds	THEORY	valuation/valuation-ring	valuation/valuation-ring	-	M	valuation rings: divisibility total
 mathlib-f2.b4m	theOnePlusAMultipleIsAtMostThePowerOfOnePlusHolds	RESTATED	std/real/power.b4m	real/bernoulli	-	S	induction on n; ordered-field arithmetic
 mathlib-f2.b4m	theRelativeIndexOfASubgroupIsOneExactlyWhenItContainsTheOtherSubgroupHolds	BLOCKED	std/group/index.b4m	group/index	-	S	relIndex one iff containment
-mathlib-f2.b4m	theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	M	-
+mathlib-f2.b4m	theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	M	-
 mathlib-f2.b4m	theTheCompletionMapOfARingHomomorphismAgreesWithTheMapOnTheOriginalRingHolds	THEORY	uniform spaces completion	topology/uniform-completion	-	L	completion map restricts
 mathlib-f2.b4m	theTheLayerCakeIntegralOfAPowerIsAnIntegralOfTheMeasuresOfTheSublevelSetsHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	-	L	lintegral on [0,inf]-valued functions
 mathlib-f2.b4m	theTheLimitOfAnUltrafilterIsTheUniquePointItsConvergesToHolds	THEORY	filter/ultrafilter	filter/ultrafilter	-	L	ultrafilter limits
@@ -588,7 +588,7 @@ mathlib-f3.b4m	aFullRankSublatticeOfALatticeHasFiniteIndexHolds	THEORY	Z-lattice
 mathlib-f3.b4m	aLatticeIsTheDualOfItsDualForANondegenerateFormHolds	THEORY	Z-lattices and bilinear forms	lattice/zlattice	aFullRankSublatticeOfALatticeHasFiniteIndexHolds	L	dual lattice
 mathlib-f3.b4m	aLinearlyIndependentFamilyWhoseSizeIsTheDimensionSpansAndNoLargerFamilyIsIndependentHolds	BLOCKED	std/field/vector/dimension.b4m	vector/dimension-bounds	-	M	power-of-scalars injection needs function space
 mathlib-f3.b4m	anAdditiveCharacterAtAnIntegerMultipleIsThePowerOfItsValueHolds	THEORY	additive characters	character/additive	theSumOfAnAdditiveCharacterOverTheMultiplesOfAPrimitiveOneIsZeroUnlessTheMultiplierIsZeroHolds	M	character at integer multiple
-mathlib-f3.b4m	aPositiveDefiniteMatrixHasPositiveTraceHolds	DESIGN	std/matrix.b4m (new)	matrix/positive-definite	-	M	-
+mathlib-f3.b4m	aPositiveDefiniteMatrixHasPositiveTraceHolds	DESIGN	std/mat.b4m (new)	matrix/positive-definite	-	M	-
 mathlib-f3.b4m	aRationalNumberIsIntegralOverTheIntegersExactlyWhenItIsAnIntegerHolds	BLOCKED	std/rational/integral-over-integers.b4m	algebraic-integer/rational-root	-	M	rational root theorem style; integrality over Z needs definition
 mathlib-f3.b4m	aSeriesOfAnalyticTermsWithLocallyUniformBoundsIsAnalyticInTheParametersHolds	THEORY	measure/bochner-integral	measure/bochner-integral	-	L	Bochner integral lemma
 mathlib-f3.b4m	aSeriesOfIntegralsOverACountableIndexDominatedByAnIntegrableFunctionHasTheIntegralOfTheSumAsSumHolds	THEORY	measure/bochner-integral	measure/bochner-integral	-	L	Bochner integral lemma
@@ -621,7 +621,7 @@ mathlib-f5.b4m	aSumOverAnIndexSetWithAllTermsButOneZeroIsThatTermHolds	RESTATED	
 mathlib-f5.b4m	everyAutomorphismOfAFiniteFieldIsAPowerOfTheFrobeniusAndACyclotomicRootIsDeterminedByItsMinimalPolynomialRootsHolds	THEORY	field/finite-frobenius	field/finite-frobenius	-	L	finite field automorphisms and cyclotomic roots
 mathlib-f5.b4m	theBochnerIntegralAgainstAConvolutionOfMeasuresIsTheIteratedBochnerIntegralHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
 mathlib-f5.b4m	theComplexExponentialOfTwoPiITimesTheInverseOfNIsAPrimitiveRootOfUnityHolds	RESTATED	std/complex/exp/root-of-unity.b4m	complex/exp-primitive-root	-	M	needs primitive-root notion via group order; period facts present
-mathlib-f5.b4m	theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertibleHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	M	-
+mathlib-f5.b4m	theConjugateTransposeOfAProductIsTheReversedProductOfConjugateTransposesAndAMatrixWithAMultiplicativeInverseIsInvertibleHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	M	-
 mathlib-f5.b4m	theDifferentOfATowerOfNumberFieldsIsTheProductOfTheRelativeDifferentAndTheDifferentOfTheBaseHolds	THEORY	number-field/different-discriminant	number-field/different-discriminant	-	L	different of tower
 mathlib-f5.b4m	theDotProductOfTwoVectorsIsCommutativeHolds	THEORY	vectors and dot product	linear/dot-product	-	M	Vec sort planned not built
 mathlib-f5.b4m	theExponentialOfANegativeIsTheInverseOfTheExponentInAValuedGroupWithZeroAndAQuotientCancelsAProductHolds	THEORY	valuation/value-group	valuation/value-group-exp	theExponentialOfAnIntegerMinusOneIsTheInverseOfTheExponentialHolds	S	exp inverse plus group-with-zero cancellations
@@ -655,18 +655,18 @@ mathlib-f6.b4m	aSquareOfAnElementDividesTheBinomialExpansionOfAPowerMinusItsLine
 mathlib-f6.b4m	aSumOverASigmaTypeIsTheIteratedSumHolds	THEORY	std/finset/big-operator.b4m	finset/big-operator	-	L	sum over sigma type
 mathlib-f6.b4m	aSumOverTheRangeIsTheSumOverTheFinsetOfIndicesHolds	BLOCKED	std/peano/sum/interval.b4m	sum/range-fin	-	S	range sum equals Fin sum
 mathlib-f6.b4m	aSumOverTwoSupportsWithEqualTermsOnTheIntersectionAreEqualHolds	RESTATED	std/set/monoid.b4m	finset/big-operator	-	L	sums agree on support intersection
-mathlib-f6.b4m	theBlockEliminationIdentitiesForMatricesOverACommutativeRingHoldHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
-mathlib-f6.b4m	theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	M	-
+mathlib-f6.b4m	theBlockEliminationIdentitiesForMatricesOverACommutativeRingHoldHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
+mathlib-f6.b4m	theCharacteristicPolynomialOfAMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	theCharacteristicPolynomialOfTheImageOfAMatrixUnderARingHomomorphismIsTheImageOfTheCharacteristicPolynomialHolds	M	-
 mathlib-f6.b4m	theClassOfOneOverNHasOrderNHolds	THEORY	std/rational/mod-integers.b4m	group/rational-mod-integers	anElementOfTheRationalsModuloTheIntegersKilledByNIsTheImageOfTheCyclicGroupOfOrderNHolds	M	order of 1/n class in Q/Z
-mathlib-f6.b4m	theDeterminantMapPreservesDivisibilityHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	-	M	-
-mathlib-f6.b4m	theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntriesHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	M	-
+mathlib-f6.b4m	theDeterminantMapPreservesDivisibilityHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	-	M	-
+mathlib-f6.b4m	theDeterminantOfABlockTriangularMatrixIsTheProductOfItsDiagonalEntriesHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	M	-
 mathlib-f6.b4m	theLogarithmOfAQuotientIsTheDifferenceOfTheLogarithmsHolds	BLOCKED	std/real/exp/analytic.b4m	real/logb	-	S	logb of quotient
 mathlib-f6.b4m	theModularCyclotomicCharacterIsTheExponentOfTheGaloisActionOnRootsOfUnityHolds	THEORY	galois/cyclotomic-character	galois/cyclotomic-character	-	M	modular cyclotomic character
 mathlib-f6.b4m	theOrderOfAnElementDividesAnIntegerExactlyWhenTheIntegerMultipleIsZeroHolds	BLOCKED	std/group/order.b4m	group/order-of-power	-	S	additive group of ring as model of group order
 mathlib-f6.b4m	thePiNormIsBoundedExactlyWhenEveryCoordinateIsBoundedHolds	BLOCKED	std/real/vector.b4m	real/vector-sup-norm	-	M	real/vector has norm but sup norm on product to check
 mathlib-f6.b4m	theTrivialCharacterTakesTheValueOneOnEveryUnitHolds	BLOCKED	std/theories/dirichlet/character.b4m	character/dirichlet	theTrivialMultiplicativeCharacterTakesTheValueOneHolds	S	same as 18
 mathlib-f6.b4m	twoValuationsWithTheSameClosedUnitBallAreEquivalentHolds	THEORY	valuation/equivalence	valuation/basic	-	S	same unit ball implies equivalent
-mathlib-g1.b4m	aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	M	-
+mathlib-g1.b4m	aBlockTriangularMatrixHasTheProductOfTheDiagonalBlockDeterminantsAsDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	theDeterminantOfABlockTriangularMatrixIsTheProductOfTheDiagonalBlockDeterminantsHolds	M	-
 mathlib-g1.b4m	aContinuousInjectiveLinearMapIsAMeasurableEmbeddingAndPushesLowerIntegralsForwardHolds	THEORY	std/measure/lebesgue-integral (new)	measure/lebesgue-integral	-	L	measurable embeddings, Polish spaces, lintegral
 mathlib-g1.b4m	aFiniteFieldOfPrimeCharacteristicHasCardinalityThePrimePowerOfItsDimensionAndTheFrobeniusOrderDividesAnExponentExactlyWhenTheFrobeniusPowerIsTheIdentityHolds	THEORY	field/finite-frobenius	field/finite-frobenius	-	L	finite field card, Frobenius order
 mathlib-g1.b4m	aFinitelySupportedSumOverAQuotientIsInvariantUnderReindexingByAnEquivalenceHolds	DESIGN	std/sum/finsum.b4m	sum/finsum-support	-	M	finsum totalizes infinite support to zero
@@ -676,13 +676,13 @@ mathlib-g1.b4m	aFunctionAnalyticAtAPointAgreesNearThePointWithASmoothFunctionBui
 mathlib-g1.b4m	aFunctionInvariantUnderRightTranslationByANeighbourhoodOfTheIdentityIsLocallyConstantHolds	THEORY	topology/locally-constant	topology/topological-group	-	M	translation of nhds of one
 mathlib-g1.b4m	aHeckeOperatorComposesAndIsAFiniteSumOverCosetRepresentativesNeedHolds	THEORY	Hecke algebras	hecke/operators	-	L	double coset operators
 mathlib-g1.b4m	aLinearMapOfFiniteDimensionalSpacesHasAGeneralisedInverseHolds	THEORY	std/field/vector/linear	linear/generalized-inverse	-	M	linear maps of finite-dim spaces; std has linear layer
-mathlib-g1.b4m	aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOtherHolds	DESIGN	std/matrix.b4m (new)	matrix/inverse-power	-	M	integer powers of matrix; needs units group
-mathlib-g1.b4m	aMatrixIsDeterminedByItsColumnsHolds	DESIGN	std/matrix.b4m (new)	matrix/entries	-	M	-
+mathlib-g1.b4m	aMatrixCommutingWithAnotherCommutesWithTheIntegerPowersOfTheOtherHolds	DESIGN	std/mat.b4m (new)	matrix/inverse-power	-	M	integer powers of matrix; needs units group
+mathlib-g1.b4m	aMatrixIsDeterminedByItsColumnsHolds	DESIGN	std/mat.b4m (new)	matrix/entries	-	M	-
 mathlib-g1.b4m	aMatrixOfOperatorNormAtMostOneGivesAPositiveSemidefiniteBesselMatrixHolds	THEORY	std/matrix/opnorm (new)	matrix/operator-norm	-	M	-
-mathlib-g1.b4m	aMatrixWithNonzeroDeterminantGivesALinearEquivalenceHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-unit	-	M	-
+mathlib-g1.b4m	aMatrixWithNonzeroDeterminantGivesALinearEquivalenceHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-unit	-	M	-
 mathlib-g1.b4m	aMeasurePreservingEmbeddingPreservesTheIntegralAndIntegrabilityOfCompositionsHolds	THEORY	measure/measure-basics	measure/measure-basics	-	L	measurable sets, pushforward, null sets
 mathlib-g1.b4m	anAdeleIsAnIntegralMultipleOfAnotherExactlyWhenItsLocalValuationsAreAtMostThoseOfTheOtherNeedHolds	THEORY	adeles	number-field/adele	-	L	restricted product of local fields
-mathlib-g1.b4m	anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinorHolds	DESIGN	std/matrix.b4m (new)	matrix/adjugate	-	M	-
+mathlib-g1.b4m	anAdjugateEntryOfASuccessorSizeMatrixIsASignedMinorHolds	DESIGN	std/mat.b4m (new)	matrix/adjugate	-	M	-
 mathlib-g1.b4m	aNaturalNumberIsZeroInARingOfPrimeCharacteristicExactlyWhenThePrimeDividesItHolds	THEORY	ring characteristic	ring/characteristic	-	M	CharP definition missing
 mathlib-g1.b4m	anExistentialStatementTransportsAlongAnEquivalenceOfTheIndexTypeHolds	BLOCKED	std/function/invertible.b4m	function/equivalence-logic	-	S	existential transports along bijection
 mathlib-g1.b4m	anExtendedRealWhoseProductWithAnotherIsOneIsItsInverseHolds	THEORY	measure/extended-nonneg-reals	measure/ennreal	-	M	[0,inf] arithmetic; inverse totalizes 0 and inf, avoid
@@ -691,11 +691,11 @@ mathlib-g1.b4m	aNonemptyFiniteTypeHasPositiveCardinalityHolds	DESIGN	-	type/fini
 mathlib-g1.b4m	aNonzeroIdealOfADedekindDomainIsTheIntersectionOfItsPrimePowerFactorsAndOnlyFinitelyManyPrimesDivideItHolds	THEORY	number-field/dedekind-domain	number-field/dedekind-domain	-	L	ideal as intersection of prime powers
 mathlib-g1.b4m	anOpenSubgroupOfACompactGroupHasFiniteIndexHolds	THEORY	topological groups	topology/topological-group	-	L	open subgroup of compact finite index
 mathlib-g1.b4m	aPAdicIntegerIsCongruentToOneModAPowerOfPExactlyWhenItsDifferenceFromOneHasNormBelowThePowerHolds	THEORY	padic/integers	padic/integers	-	L	p-adic integers
-mathlib-g1.b4m	aPolynomialOfAMatrixIsAUnitExactlyWhenItIsCoprimeToTheCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	-
-mathlib-g1.b4m	aPolynomialOfAMatrixIsBuiltByHornerInductionAndMapsOfItAreComputedTermwiseHolds	DESIGN	std/matrix.b4m (new)	matrix/polynomial-evaluation	-	M	-
+mathlib-g1.b4m	aPolynomialOfAMatrixIsAUnitExactlyWhenItIsCoprimeToTheCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	-
+mathlib-g1.b4m	aPolynomialOfAMatrixIsBuiltByHornerInductionAndMapsOfItAreComputedTermwiseHolds	DESIGN	std/mat.b4m (new)	matrix/polynomial-evaluation	-	M	-
 mathlib-g1.b4m	aPositiveDefiniteHermitianMatrixHasPositiveEigenvaluesAndTheNormOfAnInverseIsTheInverseOfTheNormHolds	THEORY	std/matrix/spectral (new)	matrix/spectral-theorem	-	L	norm inverse plus hermitian eigenvalues
 mathlib-g1.b4m	aProductAndPowerOfHomogeneousPolynomialsAreHomogeneousOfTheSumOfTheDegreesAndHomogeneousComponentsAreHomogeneousHolds	THEORY	mvpolynomial/homogeneous	mvpolynomial/homogeneous	-	M	homogeneous degree algebra
-mathlib-g1.b4m	aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatricesHolds	DESIGN	std/matrix.b4m (new)	matrix/entries	-	M	-
+mathlib-g1.b4m	aProductOfMatricesHasEntriesTheSumsOfProductsOfEntriesAndTheUnitGroupOfMatricesIsAMonoidOfInvertibleMatricesHolds	DESIGN	std/mat.b4m (new)	matrix/entries	-	M	-
 mathlib-g1.b4m	aQuotientByAnIdealVanishesExactlyOnTheIdealAndAnIsomorphismOfRingsIsBuiltFromABijectiveHomomorphismHolds	BLOCKED	std/ring/first-isomorphism.b4m	ring/first-isomorphism	-	S	kernel and surjectivity present; ofBijective iso missing
 mathlib-g1.b4m	aSubgroupIsClosedUnderInversesAndProductsHolds	BLOCKED	std/group/subgroup.b4m	group/subgroup-closure	-	S	subgroupClosedDivide nearby; add inverse and mul
 mathlib-g1.b4m	aTensorOfAFiniteTypeSeparatedByAFamilyOfFunctionalsVanishesHolds	THEORY	tensor product of modules	module/tensor-product	theScalarMultiplesOfPureTensorsMultiplyInTheTensorProductHolds	L	finite generation inside tensors
@@ -708,26 +708,26 @@ mathlib-g1.b4m	commutingEndomorphismsOfAFiniteDimensionalSpaceHaveACommonEigenve
 mathlib-g1.b4m	curryingAndReindexingAFiniteProductAreMeasurePreservingForTheProductMeasureHolds	THEORY	measure/product-measure	measure/product-measure	-	L	product measures and measure-preserving maps
 mathlib-g1.b4m	everyFiniteIdeleOfAGivenValuationPatternExistsAsAProductOfUniformiserPowersAtTheFinitelyManyPlacesHolds	THEORY	adeles and ideles of number fields	number-theory/adele	-	L	finite idele with prescribed valuations
 mathlib-g1.b4m	theAbsoluteDiscriminantAndTheSkewAdjointSubmoduleOfTheIntegersOfAComplexConjugationAreDescribedByTheConjugationFixedPointsHolds	THEORY	std/number-field/discriminant.b4m	number-field/discriminant	-	L	discriminant, skew-adjoint, complex conjugation
-mathlib-g1.b4m	theAlgebraMapOfAScalarIntoAMatrixAlgebraIsTheScalarTimesTheIdentityHolds	DESIGN	std/matrix.b4m (new)	matrix/identity	-	M	algebra map scalar to matrix algebra
+mathlib-g1.b4m	theAlgebraMapOfAScalarIntoAMatrixAlgebraIsTheScalarTimesTheIdentityHolds	DESIGN	std/mat.b4m (new)	matrix/identity	-	M	algebra map scalar to matrix algebra
 mathlib-g1.b4m	theCoefficientOfAPartialDerivativeOfAMultivariatePolynomialIsTheShiftedCoefficientTimesTheExponentHolds	THEORY	polynomial/multivariate	polynomial/multivariate	-	L	pderiv coefficient
 mathlib-g1.b4m	theConjugateDotProductOfAMatrixVectorProductIsComputedByTheConjugateTransposeAndComparedWithTheNormHolds	THEORY	std/matrix/opnorm (new)	matrix/operator-norm	-	M	needs norms; star mulVec dot product
 mathlib-g1.b4m	theDeterminantIsDifferentiableAlongACurveWithDerivativeGivenByTheCramerFormulaHolds	THEORY	std/real/differentiable/multilinear (new)	analysis/frechet-derivative	-	L	Frechet derivative of multilinear maps
-mathlib-g1.b4m	theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	theDeterminantIsTheSignedSumOverPermutationsHolds	M	-
-mathlib-g1.b4m	theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds	M	-
-mathlib-g1.b4m	theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds	DESIGN	std/matrix.b4m (new)	matrix/kronecker	-	M	-
-mathlib-g1.b4m	theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdatesHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-multilinear	-	M	-
-mathlib-g1.b4m	theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlockHolds	DESIGN	std/matrix.b4m (new)	matrix/block-determinant	-	M	-
-mathlib-g1.b4m	theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtractionHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant	theDeterminantOfAProductIsTheProductOfTheDeterminantsHolds	M	-
-mathlib-g1.b4m	theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/submatrix	-	M	-
-mathlib-g1.b4m	theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds	M	-
+mathlib-g1.b4m	theDeterminantIsTheSignedSumOverPermutationsAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	theDeterminantIsTheSignedSumOverPermutationsHolds	M	-
+mathlib-g1.b4m	theDeterminantOfABlockUpperTriangularMatrixIsTheProductOfTheDiagonalDeterminantsHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	theDeterminantOfABlockMatrixWithAZeroBlockIsTheProductOfTheDeterminantsOfTheDiagonalBlocksHolds	M	-
+mathlib-g1.b4m	theDeterminantOfAKroneckerProductIsAProductOfPowersOfTheDeterminantsHolds	DESIGN	std/mat.b4m (new)	matrix/kronecker	-	M	-
+mathlib-g1.b4m	theDeterminantOfAMatrixWhoseColumnIsAnUpdatedSumIsTheSumOfTheDeterminantsOfTheUpdatesHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-multilinear	-	M	-
+mathlib-g1.b4m	theDeterminantOfAnIdentityBlockTriangularMatrixIsTheDeterminantOfTheOtherBlockHolds	DESIGN	std/mat.b4m (new)	matrix/block-determinant	-	M	-
+mathlib-g1.b4m	theDeterminantOfAProductIsTheProductOfTheDeterminantsAndMultiplicationDistributesOverSubtractionHolds	DESIGN	std/mat.b4m (new)	matrix/determinant	theDeterminantOfAProductIsTheProductOfTheDeterminantsHolds	M	-
+mathlib-g1.b4m	theDeterminantOfASubmatrixAlongAnEquivalenceIsTheDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/submatrix	-	M	-
+mathlib-g1.b4m	theDeterminantOfTheConjugateTransposeIsTheConjugateOfTheDeterminantHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	theDeterminantOfAConjugateTransposeProductAndOfASubmatrixIsComputedByTheStandardRulesHolds	M	-
 mathlib-g1.b4m	theFrobeniusIterateIsThePowerByThePrimePowerAndALegendreSymbolOfMinusDIsTheExponentiationOfASquareRootHolds	THEORY	field/finite-frobenius	field/finite-frobenius	-	L	iterate Frobenius, Legendre symbol
 mathlib-g1.b4m	theFundamentalDomainOfALatticeBasisIsMeasurableOfVolumeTheDeterminantAndEveryPointHasAUniqueTranslateHolds	THEORY	lattice/fundamental-domain	lattice/zspan	-	L	Z-lattices, fundamental domains, volume
 mathlib-g1.b4m	theHermitianSpectralTheoremGivesAnEigenvectorUnitaryAndTheSpectrumIsTheRangeOfTheEigenvaluesHolds	THEORY	std/matrix/spectral (new)	matrix/spectral-theorem	-	L	hermitian spectral theorem
-mathlib-g1.b4m	theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelowHolds	THEORY	std/matrix/spectrum.b4m	matrix/spectral-cfc	-	L	matrices, spectrum, continuous functional calculus, cosh
+mathlib-g1.b4m	theHyperbolicCosineOfALogarithmAndTheSpectrumOfAPositiveElementBoundTheNormOfAPositiveSemidefiniteMatrixFromBelowHolds	THEORY	std/mat/spectrum.b4m	matrix/spectral-cfc	-	L	matrices, spectrum, continuous functional calculus, cosh
 mathlib-g1.b4m	theImageOfAHaarMeasureUnderALinearMapIsTheMeasureScaledByTheInverseDeterminantHolds	THEORY	std/measure/haar (new)	measure/lebesgue-integral	-	L	Haar measure pushforward under linear map
 mathlib-g1.b4m	theIndexOfASubgroupTimesTheMeasureOfAnIntersectionIsTheMeasureOfTheSetForALeftInvariantMeasureHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
 mathlib-g1.b4m	theIntegralOfAComplexGaussianOverAProductIsTheProductOfTheOneDimensionalGaussianIntegralsHolds	THEORY	measure/gaussian-integral	measure/gaussian-integral	-	L	Gaussian integral over measure space
-mathlib-g1.b4m	theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocksHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
+mathlib-g1.b4m	theInverseOfABlockUpperTriangularMatrixIsGivenByTheInversesOfTheDiagonalBlocksHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
 mathlib-g1.b4m	theLogarithmIsMonotoneAndAMultiplicativeEquationCanBeRearrangedInAGroupWithZeroHolds	BLOCKED	std/real/exp/analytic.b4m	real/exp-bounds	-	S	log monotone present strictly; field fact
 mathlib-g1.b4m	theLowerIntegralOfAFunctionIsInvariantUnderTranslationByAConstantHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	-	L	lintegral on [0,inf]-valued functions
 mathlib-g1.b4m	theLowerIntegralOfAnInverseShiftedPowerOverAMeasureSpaceWithAGaussianIntegralIsAGammaQuotientHolds	THEORY	measure/integrability	measure/integrability	-	L	integrability predicates over measures
@@ -738,11 +738,11 @@ mathlib-g1.b4m	theNormOfARationalNumberInThePadicAlgebraicClosureIsItsPadicNormH
 mathlib-g1.b4m	thePositiveSemidefiniteConeIsClosedUnderSumsAndCongruenceAndAPositiveDefiniteMatrixHasPositiveDeterminantHolds	THEORY	std/matrix/positive (new)	matrix/positive-semidefinite	-	M	-
 mathlib-g1.b4m	theProductOfAFiniteRangeOfFactorsPeelsOffTheFirstFactorHolds	BLOCKED	std/peano/sum/interval.b4m	sequence/range-product	-	S	range product peels first factor
 mathlib-g1.b4m	thereIsAMeasurePreservingIsomorphismOfTheMinkowskiSpaceWithTheMaximalRealSubfieldNeedHolds	THEORY	Minkowski space of number fields	number-field/minkowski-space	-	L	number fields and measure
-mathlib-g1.b4m	theTransposeOfAMatrixIsInjectiveHolds	DESIGN	std/matrix.b4m (new)	matrix/transpose	-	M	-
+mathlib-g1.b4m	theTransposeOfAMatrixIsInjectiveHolds	DESIGN	std/mat.b4m (new)	matrix/transpose	-	M	-
 mathlib-g1.b4m	theUnitsOfZModOfAPrimePowerAreCyclicAndAnIndexTwoSubgroupContainsTheSquaresHolds	BLOCKED	std/integer/mod-n-units-cyclic.b4m	integer/mod-n-units-cyclic	-	M	primitive roots mod p^k; group cyclic tools present
 mathlib-g1.b4m	twoAdditiveHaarMeasuresDifferByAScalarFactorHolds	THEORY	measure/haar-measure	measure/haar-measure	aHaarMeasureHasAPositiveScalarFactorAgainstAnyOtherHaarMeasureHolds	L	same statement as earlier row; needs measure theory plus topological groups and Haar measure
-mathlib-g1.b4m	twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOtherHolds	DESIGN	std/matrix.b4m (new)	matrix/inverse-comm	aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds	M	-
-mathlib-g2.b4m	aBlockMatrixActsOnASplitVectorBlockwiseHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
+mathlib-g1.b4m	twoMatricesCommuteExactlyWhenTheirProductsAgreeAndAProductIsOneInEitherOrderExactlyWhenItIsOneInTheOtherHolds	DESIGN	std/mat.b4m (new)	matrix/inverse-comm	aSquareMatrixHasALeftInverseExactlyWhenItHasARightInverseHolds	M	-
+mathlib-g2.b4m	aBlockMatrixActsOnASplitVectorBlockwiseHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
 mathlib-g2.b4m	aConstantDivisorMovesOutsideAnIntegralHolds	THEORY	std/measure/bochner-integral.b4m	measure/bochner-integral	-	L	Bochner integral and measure spaces
 mathlib-g2.b4m	aConstantFactorMovesOutsideAnIntegralHolds	THEORY	measure/bochner-integral	measure/bochner-integral	aConstantFactorPassesThroughTheIntegralHolds	L	same statement as earlier row; Bochner integral lemma
 mathlib-g2.b4m	aConstantIsIntegrableOnASetOfFiniteMeasureHolds	THEORY	integrable functions	measure/lebesgue-integral	aBoundedMeasurableFunctionOnACompactSetIsIntegrableHolds	L	constants on finite measure sets
@@ -841,14 +841,14 @@ mathlib-g2.b4m	theCauchySchwarzInequalityForTheAbsoluteValueOfTheInnerProductHol
 mathlib-g2.b4m	theChosenRepresentativeOfAQuotientClassIsInTheClassHolds	DESIGN	choice operator Quotient.out	logic/choice-operator	aRepresentativeOfAQuotientClassIsInTheClassHolds	S	chosen representative on quotient
 mathlib-g2.b4m	theClosureOfAPreimageIsInsideThePreimageOfTheClosureHolds	RESTATED	std/topology.b4m std/topology/map.b4m	topology/space	-	L	closure of preimage
 mathlib-g2.b4m	theConjugateOfAMatrixVectorProductIsTheConjugateMatrixTimesTheConjugateVectorHolds	THEORY	matrices over star rings	matrix/basic	theConjugateTransposeMovesAcrossTheDotProductHolds	L	conjugate of matrix-vector product
-mathlib-g2.b4m	theConjugateTransposeCommutesWithAStarRingHomomorphismHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	-	M	-
+mathlib-g2.b4m	theConjugateTransposeCommutesWithAStarRingHomomorphismHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	-	M	-
 mathlib-g2.b4m	theCoordinateOfAVectorAgainstAHilbertBasisIsTheInnerProductHolds	THEORY	Hilbert spaces and Hilbert bases	inner-product/hilbert-space	-	L	no inner products
 mathlib-g2.b4m	theDegreeOfACMFieldIsTwiceItsNumberOfInfinitePlacesHolds	THEORY	number fields, infinite places, CM fields	number-field/infinite-places	-	L	no number fields
 mathlib-g2.b4m	theDerivativeOfAPolynomialAsAPowerSeriesIsThePowerSeriesOfTheDerivativeHolds	THEORY	power-series/multivariate	polynomial/multivariate	-	L	formal power series derivative
 mathlib-g2.b4m	theDifferenceQuotientTendsToTheDerivativeHolds	RESTATED	std/real/differentiable/arithmetic.b4m	real/derivative-slope	-	S	real derivative as slope limit
 mathlib-g2.b4m	theDifferentIdealOfANumberFieldIsNonzeroHolds	THEORY	number-field/different-discriminant	number-field/different-discriminant	-	M	different ideal nonzero
 mathlib-g2.b4m	theDistributionalHaarCharacterOfAGroupElementIsPositiveHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
-mathlib-g2.b4m	theDotProductWithAMatrixVectorProductMovesTheMatrixAcrossHolds	DESIGN	std/matrix.b4m (new)	matrix/dot-product	-	M	-
+mathlib-g2.b4m	theDotProductWithAMatrixVectorProductMovesTheMatrixAcrossHolds	DESIGN	std/mat.b4m (new)	matrix/dot-product	-	M	-
 mathlib-g2.b4m	theEquivalenceBetweenFunctionsOnASingletonAndTheLineIsVolumePreservingHolds	THEORY	measure/product-measure	measure/product-measure	-	L	product measures and measure-preserving maps
 mathlib-g2.b4m	theEvaluationOfAProductOfHomogeneousPolynomialsIsTheProductOfTheEvaluationsHolds	THEORY	multivariate homogeneous polynomials	polynomial/multivariate	-	L	only univariate polynomials
 mathlib-g2.b4m	theExponentialOfAnIntegerMinusOneIsTheInverseOfTheExponentialHolds	THEORY	valuation/value-group	valuation/value-group-exp	theExponentialOfAnIntegerMinusOneIsTheInverseOfTheExponentialHolds	S	same as 43
@@ -877,15 +877,15 @@ mathlib-g2.b4m	theMeasureOfAnIntersectionOfSubgroupsIsTheRelativeIndexTimesTheMe
 mathlib-g2.b4m	theMeasureOfARightTranslatePreimageIsTheMeasureTimesTheModulusHolds	THEORY	measure/haar-measure	measure/haar-measure	-	L	needs measure theory plus topological groups and Haar measure
 mathlib-g2.b4m	theMeasureWithADensityOfASetIsTheIntegralOfTheDensityHolds	THEORY	std/measure/bochner-integral.b4m	measure/bochner-integral	-	L	Bochner integral and measure spaces
 mathlib-g2.b4m	theNextPowerOfALinearFactorDoesNotDivideAPolynomialHolds	BLOCKED	std/field/polynomial/multiplicity.b4m	field/polynomial-multiplicity	-	M	root multiplicity; zero-count exists
-mathlib-g2.b4m	theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNormHolds	THEORY	std/matrix/operator-norm.b4m	matrix/operator-norm	-	L	matrices and operator norm absent
+mathlib-g2.b4m	theNormOfAMatrixVectorProductIsAtMostTheOperatorNormTimesTheNormHolds	THEORY	std/mat/operator-norm.b4m	matrix/operator-norm	-	L	matrices and operator norm absent
 mathlib-g2.b4m	theNormOfANaturalNumberIsThePowerOfTheDegreeHolds	THEORY	number-field/norm-trace	number-field/norm-trace	-	M	algebra norm of natural number
 mathlib-g2.b4m	theNormOfASingleEntryVectorIsTheNormOfTheEntryHolds	THEORY	std/metric/sup-norm.b4m	metric/sup-norm	-	M	sup norm on product of normed spaces
-mathlib-g2.b4m	theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNormHolds	THEORY	std/matrix/operator-norm.b4m	matrix/operator-norm	-	L	matrices and L2 operator norm absent
+mathlib-g2.b4m	theOperatorNormOfAMatrixTimesItsConjugateTransposeIsTheSquareOfItsNormHolds	THEORY	std/mat/operator-norm.b4m	matrix/operator-norm	-	L	matrices and L2 operator norm absent
 mathlib-g2.b4m	theOrbitMapIsMeasurePreservingHolds	THEORY	std/measure/haar.b4m	measure/haar-measure	-	L	Haar measure on locally compact groups
 mathlib-g2.b4m	theOrbitMeasureComposedWithATranslationIsIdenticallyDistributedHolds	THEORY	probability: identically distributed	probability/identically-distributed	-	L	orbit measures
 mathlib-g2.b4m	thePowerOfAPrincipalIdealIsTheIdealOfThePowerHolds	BLOCKED	std/ring/commutative.b4m	ring/ideal-power	theSpanOfASetRaisedToAPowerIsThePowerOfTheSpanHolds	S	span singleton power
 mathlib-g2.b4m	theProductMeasureOfARectangleIsTheProductOfTheMeasuresHolds	THEORY	product measure	measure/product-fubini	theMeasureOfAProductOfSetsIsTheProductOfTheMeasuresHolds	L	sigma-finite rectangle
-mathlib-g2.b4m	theProductOfMatricesIsAssociativeHolds	DESIGN	std/matrix.b4m (new)	matrix/product-assoc	-	M	associativity across compatible sizes
+mathlib-g2.b4m	theProductOfMatricesIsAssociativeHolds	DESIGN	std/mat.b4m (new)	matrix/product-assoc	-	M	associativity across compatible sizes
 mathlib-g2.b4m	theRealMeasureOfTheWholeSpaceIsNonzeroForANonzeroMeasureHolds	THEORY	measures of the whole space	measure/basic	aPropertyThatHoldsAlmostEverywhereForAPushforwardHoldsAlmostEverywhereBeforeItHolds	L	real-valued measure of univ
 mathlib-g2.b4m	theRealPowerMapAtANonzeroExponentIsInjectiveOnNonnegativesHolds	BLOCKED	std/real/exp/analytic.b4m	real/rpow-laws	-	S	injectivity from strict monotone
 mathlib-g2.b4m	theRealPowerOfAnInverseIsTheInverseOfThePowerHolds	BLOCKED	std/real/exp/analytic.b4m	real/rpow-laws	-	S	inverse of power
@@ -907,7 +907,7 @@ mathlib-g2.b4m	theVanishingIdealOfASubsetOfTheSpectrumIsRadicalHolds	THEORY	std/
 mathlib-g2.b4m	twoElementsOfAHausdorffModuleAreEqualExactlyWhenTheyAreCongruentModEveryPowerHolds	THEORY	adic completion	topology/adic-completion	-	L	Hausdorff module congruence
 mathlib-g2.b4m	twoMeasuresWithTheSameLowerIntegralsAreEqualHolds	THEORY	measure/lower-lebesgue-integral	measure/lower-lebesgue-integral	twoMeasuresAreEqualWhenTheirLowerIntegralsOfMeasurableFunctionsAgreeHolds	L	same statement as earlier row; lintegral on [0,inf]-valued functions
 mathlib-g2.b4m	twoMorphismsToASeparatedSchemeThatAgreeOnADominantMorphismAreEqualHolds	THEORY	separated schemes	scheme/separated-morphism	-	L	schemes
-mathlib-g4.b4m	aBlockMatrixIsDeterminedByItsBlocksAndTheInverseOfABlockTriangularMatrixIsBlockTriangularHolds	DESIGN	std/matrix.b4m (new)	matrix/block	-	M	-
+mathlib-g4.b4m	aBlockMatrixIsDeterminedByItsBlocksAndTheInverseOfABlockTriangularMatrixIsBlockTriangularHolds	DESIGN	std/mat.b4m (new)	matrix/block	-	M	-
 mathlib-g4.b4m	aCharacterOfAMultipleIsThePowerAndAnElementWhosePowerHasFiniteOrderHasFiniteOrderHolds	THEORY	std/character/additive.b4m	character/additive	-	M	additive characters absent
 mathlib-g4.b4m	aContinuousFunctionOnACompactSpaceIsIntegralHolds	THEORY	measure theory	measure/lebesgue-integral	aContinuousFunctionOnACompactSpaceIsIntegrableHolds	L	compact support integrable
 mathlib-g4.b4m	aDedekindDomainApproximatesFinitelyManyCongruencesByOneElementHolds	THEORY	std/field/number-field/valuation.b4m	number-field/dedekind-valuation	-	L	Dedekind domain valuations, adeles, Hecke theory
@@ -919,7 +919,7 @@ mathlib-g4.b4m	aGeometricSumOfARootOfUnityIsZeroAndTheComplexConjugateOfACMUnitI
 mathlib-g4.b4m	aHaarMeasureIsScaledByAMapSemiconjugateToTwoScaledMeasurePreservingMapsHolds	THEORY	std/measure/haar.b4m	measure/haar-measure	-	L	Haar measure on locally compact groups
 mathlib-g4.b4m	aLinearMapOfAFiniteDimensionalRealSpaceScalesAdditiveHaarMeasureByTheInverseAbsoluteDeterminantHolds	THEORY	std/measure/haar (new)	measure/lebesgue-integral	theImageOfAHaarMeasureUnderALinearMapIsTheMeasureScaledByTheInverseDeterminantHolds	L	-
 mathlib-g4.b4m	aLocallyCompactAdditiveGroupIsCompleteHolds	THEORY	uniform groups	topology/uniform-group	-	L	locally compact group complete
-mathlib-g4.b4m	aMatrixOverACommutativeRingIsInvertibleExactlyWhenItsDeterminantIsAUnitHolds	DESIGN	std/matrix.b4m (new)	matrix/determinant-unit	aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds	M	-
+mathlib-g4.b4m	aMatrixOverACommutativeRingIsInvertibleExactlyWhenItsDeterminantIsAUnitHolds	DESIGN	std/mat.b4m (new)	matrix/determinant-unit	aMatrixIsAUnitExactlyWhenItsDeterminantIsAUnitHolds	M	-
 mathlib-g4.b4m	anElementIsInThePrincipalIdealExactlyWhenItIsAMultipleHolds	THEORY	ring/ideal-objects	ring/ideal-objects	anElementOfAPrincipalIdealIsAMultipleOfItsGeneratorHolds	S	same as mem span singleton iff dvd
 mathlib-g4.b4m	anElementOfANumberFieldIsIntegralExactlyWhenItsValuationIsAtMostOneAtEveryFinitePlaceHolds	THEORY	number-field/finite-place-completion	number-field/finite-place-completion	-	L	integrality iff valuation at most one
 mathlib-g4.b4m	aNonzeroNaturalNumberIsAUnitInAFieldAlgebraAndAUnitFactorsOfAUnitProductAreUnitsHolds	RESTATED	std/ring/characteristic.b4m std/ring/units.b4m	ring/units	-	S	nonzero natural a unit in char zero field
@@ -933,7 +933,7 @@ mathlib-g4.b4m	aUnitOfAResidueFieldLiftsToAUnitOfALocalRingHolds	THEORY	ring/loc
 mathlib-g4.b4m	aValuationOfAValuedFieldIsContinuousWhenItsValuationRingMapIsSurjectiveHolds	THEORY	valued fields theory	topology/valued-field	-	L	valuation continuous
 mathlib-g4.b4m	everyPositiveRealLiesBetweenConsecutivePowersOfAnIntegerBaseHolds	BLOCKED	std/real/power.b4m	real/archimedean-powers	-	S	powers bracket a positive real
 mathlib-g4.b4m	inACompactAdditiveGroupSomeMultipleOfAnElementIsArbitrarilyNearZeroHolds	THEORY	topology/compact-group	topology/topological-group	-	L	compact groups, cluster points
-mathlib-g4.b4m	theConjugateTransposeOfAProductIsTheProductOfConjugateTransposesInReverseHolds	DESIGN	std/matrix.b4m (new)	matrix/conjugate-transpose	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	M	-
+mathlib-g4.b4m	theConjugateTransposeOfAProductIsTheProductOfConjugateTransposesInReverseHolds	DESIGN	std/mat.b4m (new)	matrix/conjugate-transpose	theTraceOfTheConjugateTransposeIsTheConjugateOfTheTraceAndTheConjugateTransposeOfAProductReversesItHolds	M	-
 mathlib-g4.b4m	theCoproductHomomorphismOfCommutingSubgroupsMultipliesTheirComponentsHolds	THEORY	std/group/noncomm-coproduct.b4m	group/commuting-family-product	-	M	pairwise commuting subgroup family product map
 mathlib-g4.b4m	theDifferentIdealIsTheInverseOfTheDualOfTheIntegersAndIsNonzeroHolds	THEORY	number-field/different-discriminant	number-field/different-discriminant	-	L	different as inverse of dual
 mathlib-g4.b4m	theEvaluationAndInclusionOfAComponentOfARestrictedProductAreContinuousHolds	THEORY	restricted product topology	topology/restricted-product	-	L	component maps continuous
@@ -996,7 +996,7 @@ mathlib-g5.b4m	leanRealMultiplierBlockUHolds	THEORY	GRH-project theory (adeles/W
 mathlib-g5.b4m	leanSpaceExistsShortBasisMatrixHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	adelic/lattice-geometry	-	L	project-specific Lean lemma, needs its defs
 mathlib-g5.b4m	leanSpaceIsEmbeddingRatCoordMatrixHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	adelic/lattice-geometry	-	L	project-specific Lean lemma, needs its defs
 mathlib-g5.b4m	leanSpaceRatCoordMatrixEqHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	adelic/lattice-geometry	-	L	project-specific Lean lemma, needs its defs
-mathlib-g5.b4m	leanStaircaseHarmonicHighestHolds	THEORY	std/matrix/staircase.b4m	matrix/staircase-harmonic	-	L	project-local staircase harmonic
+mathlib-g5.b4m	leanStaircaseHarmonicHighestHolds	THEORY	std/mat/staircase.b4m	matrix/staircase-harmonic	-	L	project-local staircase harmonic
 mathlib-g5.b4m	leanStdRowDatumMemHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	adelic/schwartz-bruhat	-	L	project-specific Lean lemma, needs its defs
 mathlib-g5.b4m	leanTameLocalCharIsLocallyConstantInvOnUnitsHolds	THEORY	local-field/tame-characters	local-field/tame-characters	-	M	invOnUnits locally constant, topology
 mathlib-g5.b4m	leanTameLocalCharNormEqOneHolds	THEORY	local-field/tame-characters	local-field/tame-characters	-	M	tame char norm one on integral units
@@ -1006,7 +1006,7 @@ mathlib-g5.b4m	leanWeightedNormSmulHolds	THEORY	GRH-project theory (adeles/Weil 
 mathlib-g5.b4m	leanWeightedNormZeroHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	weil/fock-model	-	L	project-specific Lean lemma, needs its defs
 mathlib-g5.b4m	leanZeroTermApplyHolds	THEORY	GRH-project theory (adeles/Weil rep/Fock)	adelic/weil-construction	-	L	project-specific Lean lemma, needs its defs
 mathlib-g5.b4m	overAPerfectFieldAPolynomialIsSeparableExactlyWhenItIsSquarefreeHolds	THEORY	std/field/polynomial/separable.b4m	field/separable-perfect	-	L	separability, perfect fields, derivative of polynomial
-mathlib-g5.b4m	theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds	DESIGN	std/matrix.b4m (new)	matrix/adjugate	-	M	-
+mathlib-g5.b4m	theAdjugateTimesAMatrixIsTheDeterminantTimesTheIdentityHolds	DESIGN	std/mat.b4m (new)	matrix/adjugate	-	M	-
 mathlib-g5.b4m	theAverageOfAConstantFunctionIsTheConstantHolds	THEORY	measure theory	measure/average	-	L	finite measure space averaging absent
 mathlib-g5.b4m	theCoefficientsOfAFactorOfAMonicProductAreBoundedByTheProductHolds	THEORY	std/complex/polynomial/coefficient-bounds.b4m	polynomial/coefficient-norm-bound	-	L	polynomial norms and coefficient bounds absent
 mathlib-g5.b4m	theIntegralOfASumOfIntegrableFunctionsIsTheSumOfTheIntegralsHolds	THEORY	std/measure/bochner-integral.b4m	measure/bochner-integral	-	L	Bochner integral and measure spaces
@@ -1076,7 +1076,7 @@ mathlib-h3.b4m	leanNormFinMultiplierEqOneHolds	THEORY	std/field/number-field/val
 mathlib-h3.b4m	leanNormMapPsiZeroHolds	THEORY	std/elliptic/lattice.b4m	elliptic/lattice-uniformization	-	L	Weierstrass lattice psi0 norm under embedding
 mathlib-h3.b4m	theFontaineThetaOfATeichmullerRepresentativeIsTheResidueClassOfItsFirstCoordinateHolds	THEORY	perfectoid/witt-vector	perfectoid/witt-vector	-	L	Fontaine theta
 mathlib-h3.b4m	theLiftOfAHomomorphismToALocalizationIsSurjectiveWhenEveryLocalizedFractionIsHitHolds	THEORY	ring/localization	ring/localization	-	L	localization lift surjective
-mathlib-h3.b4m	theTraceOfAMatrixPowerOverAnAlgebraicallyClosedFieldIsTheSumOfTheRootPowersOfItsCharacteristicPolynomialHolds	DESIGN	std/matrix.b4m (new)	matrix/charpoly	-	M	needs algebraically closed fields and roots multiset
+mathlib-h3.b4m	theTraceOfAMatrixPowerOverAnAlgebraicallyClosedFieldIsTheSumOfTheRootPowersOfItsCharacteristicPolynomialHolds	DESIGN	std/mat.b4m (new)	matrix/charpoly	-	M	needs algebraically closed fields and roots multiset
 mathlib-h4.b4m	anElementIsInTheImageOfASetUnderAnEquivalenceExactlyWhenItsPreimageIsInTheSetHolds	BLOCKED	std/function/invertible.b4m	function/image-equivalence	-	S	image under bijection membership
 mathlib-h4.b4m	anElementOfAPrincipalIdealTimesAnIdealIsAMultipleOfAMemberOfTheIdealHolds	BLOCKED	std/ring/commutative.b4m	ring/ideal-power	-	S	ideal product with principal ideal
 mathlib-h4.b4m	aNonzeroNaturalNumberIsAtLeastOneHolds	RESTATED	std/peano/ordering.b4m	nat/positive	-	S	nonzero nat >= 1; surely present
@@ -1746,7 +1746,7 @@ mathlib-q1.b4m	leanGaloisDescentPrimeMathlibUsesHolds	THEORY	galois/finite	galoi
 mathlib-q1.b4m	leanGenIndexEqCardMathlibUsesHolds	THEORY	ring/ideal-lattice	ring/ideal-objects	-	M	generator index; relIndex of submodules absent
 mathlib-q1.b4m	leanGenIndexEqInvNormMathlibUsesHolds	THEORY	valued fields theory	topology/valued-field	-	L	discrete valuation generator
 mathlib-q1.b4m	leanGLMapSurjectiveMathlibUsesHolds	THEORY	new std/valuation	valuation/local-gl	-	L	valuation rings and matrix groups over them
-mathlib-q1.b4m	leanHassePrincipleCoboundaryMathlibUsesHolds	THEORY	std/matrix/basic.b4m	matrix/basic	-	L	entrywise matrix map injective; Hasse principle
+mathlib-q1.b4m	leanHassePrincipleCoboundaryMathlibUsesHolds	THEORY	std/mat/basic.b4m	matrix/basic	-	L	entrywise matrix map injective; Hasse principle
 mathlib-q1.b4m	leanHeckeDominantEqIwahoriDegreeSmulMathlibUsesHolds	THEORY	std/field/number-field/valuation.b4m	number-field/dedekind-valuation	-	L	Dedekind domain valuations, adeles, Hecke theory
 mathlib-q1.b4m	leanHilbert90FiniteIdeleMathlibUsesHolds	THEORY	class-field-theory/adele-idele	class-field-theory/adele-idele	-	L	Hilbert 90 for finite ideles absent
 mathlib-q1.b4m	leanHilbert90GlMathlibUsesHolds	THEORY	class-field-theory/hilbert90	class-field-theory/hilbert90	-	L	Hilbert 90 for GL; matrices absent

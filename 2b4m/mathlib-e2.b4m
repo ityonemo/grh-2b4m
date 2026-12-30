@@ -423,7 +423,7 @@ hole aFiniteSetOfIndicesInBijectionWithAnInitialSegmentHasThatCardinality cites 
 
 pred anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds()
 
-hole anOffDiagonalEntryOfTheIdentityMatrixIsZero cites "std/matrix.b4m:anOffDiagonalEntryOfTheIdentityMatrixIsZero":
+hole anOffDiagonalEntryOfTheIdentityMatrixIsZero cites "std/mat.b4m:anOffDiagonalEntryOfTheIdentityMatrixIsZero":
   anOffDiagonalEntryOfTheIdentityMatrixIsZeroHolds()
 
 // `Fintype.sum_eq_add`: a function on a finite type vanishing off two points has sum the sum of its values at those points
@@ -468,7 +468,7 @@ hole aFiniteSumOfSumsIsTheSumOfTheSums cites "std/ring/sum.b4m:aFiniteSumOfSumsI
 
 pred aDiagonalEntryOfTheIdentityMatrixIsOneHolds()
 
-hole aDiagonalEntryOfTheIdentityMatrixIsOne cites "std/matrix.b4m:aDiagonalEntryOfTheIdentityMatrixIsOne":
+hole aDiagonalEntryOfTheIdentityMatrixIsOne cites "std/mat.b4m:aDiagonalEntryOfTheIdentityMatrixIsOne":
   aDiagonalEntryOfTheIdentityMatrixIsOneHolds()
 
 // `ENNReal.tsum_toReal_eq`: the real part of a sum of extended nonnegative reals with finite terms is the sum of the real parts
@@ -500,7 +500,7 @@ hole aFunctionIsTheUpdateOfAFunctionExactlyWhenItTakesTheNewValueAndAgreesElsewh
 
 pred aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIsHolds()
 
-hole aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIs cites "std/matrix.b4m:aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIs":
+hole aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIs cites "std/mat.b4m:aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIs":
   aSquareHermitianConjugateOfAPositiveDefiniteMatrixByAUnitIsPositiveDefiniteExactlyWhenTheMatrixIsHolds()
 
 // `PowerSeries.substInvOfIsUnit`: a power series with zero constant term and unit linear coefficient has an inverse under substitution

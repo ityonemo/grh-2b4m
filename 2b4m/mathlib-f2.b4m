@@ -1382,7 +1382,7 @@ hole theTheCompletionMapOfARingHomomorphismAgreesWithTheMapOnTheOriginalRing cit
 
 pred theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds()
 
-hole theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial cites "std/matrix/charpoly.b4m:theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial":
+hole theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial cites "std/mat/polynomial/characteristic-polynomial.b4m:theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomial":
   theTheCharacteristicPolynomialOfTheMapOfAMatrixIsTheMapOfTheCharacteristicPolynomialHolds()
 
 // `map_aeval_matrix`: [Lean: lemma map_aeval_matrix (Y : Matrix n n R) z : (aeval Y z).map ψ = aeval (Y.map ψ) (z.map ψ)]

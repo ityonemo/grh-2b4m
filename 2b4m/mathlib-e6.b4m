@@ -721,7 +721,7 @@ qed
 
 pred theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrderHolds()
 
-hole theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrder cites "std/polynomial/cyclotomic.b4m:theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrder":
+hole theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrder cites "std/field/polynomial/cyclotomic/zero-set.b4m:theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrder":
   theNumberOfPrimitiveRootsIsTheTotientAndTheyAreOfFiniteOrderHolds()
 
 // `Finset.prod_eq_pow_card, Polynomial.eval_prod`: a product of a constant over a finset is the constant raised to the cardinality, and eval of a product is the product of evals

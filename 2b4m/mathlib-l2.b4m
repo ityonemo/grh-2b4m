@@ -3,6 +3,8 @@
 // Each result is a nullary predicate quoting the Mathlib statement and a hole citing the std theorem it
 // becomes. The std targets are listed in `GAPS.md` Part 2.
 
+theory mat_diagonal <<< "std/mat/determinant/diagonal.b4m"
+
 // Mathlib `integrableOn_exp_mul_Ioi, integrableOn_exp_mul_complex_Ioi`. For a rate a with Re a < 0
 // and a base point c, the function x ↦ e^(a x) is integrable on (c, ∞).
 // opaque: the vocabulary of the quoted Lean statement
@@ -272,13 +274,23 @@ hole aModuleThatInjectsIntoAnotherHasAtMostItsLength cites "std/ring/module/leng
   aModuleThatInjectsIntoAnotherHasAtMostItsLengthStatement()
 
 // Mathlib `Matrix.det_diagonal`. det (diagonal d) = ∏ d i.
-// opaque: Matrix, finite products over a Finset, Matrix.det_diagonal
-// opaque: Finset, Matrix, finite products over a Finset, Matrix.det_diagonal
+// restated-specialized: std's matrices over one commutative scalar ring; `diagonal d` is a diagonal matrix together with the family `d` of its diagonal entries, as a ring-valued map on the numerals of the segment
+// general form: for d : n → α, det (diagonal d) = ∏ i, d i
 
-pred theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesStatement()
+macro theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesHolds =
+  forall matrix: mat_diagonal.Mat; forall family: mat_diagonal.RingMap;
+    mat_diagonal.isADiagonalMatrix(matrix) ->
+    mat_diagonal.isDiagonal(family, matrix) ->
+    mat_diagonal.determinant(matrix) =
+      mat_diagonal.setProduct(mat_diagonal.segment(mat_diagonal.rows(matrix)), family)
 
-hole theDeterminantOfADiagonalMatrixIsTheProductOfItsEntries cites "std/matrix.b4m:theDeterminantOfADiagonalMatrixIsTheProductOfItsEntries":
-  theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesStatement()
+theorem theDeterminantOfADiagonalMatrixIsTheProductOfItsEntries:
+  theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesHolds()
+proof
+  @conclusion |
+    theDeterminantOfADiagonalMatrixIsTheProductOfItsEntriesHolds()
+    [using theory(mat_diagonal) theDeterminantOfADiagonalMatrixIsTheProductOfItsDiagonal]
+qed
 
 // Mathlib `Nat.cast_prod`. The image in a commutative semiring of a finite product of naturals is
 // the product of the images.
@@ -296,7 +308,7 @@ hole theCastOfAProductIsTheProductOfTheCasts cites "std/ring.b4m:theCastOfAProdu
 
 pred theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomialStatement()
 
-hole theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomial cites "std/matrix.b4m:theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomial":
+hole theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomial cites "std/mat/determinant.b4m:theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomial":
   theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPolynomialStatement()
 
 // Mathlib `exists_mulVec_eq_zero_iff`. A matrix with determinant zero kills some nonzero vector.
@@ -304,7 +316,7 @@ hole theDeterminantOfAComplexMatrixIsTheProductOfTheRootsOfItsCharacteristicPoly
 
 pred aRootOfTheCharacteristicPolynomialHasANonzeroEigenvectorStatement()
 
-hole aRootOfTheCharacteristicPolynomialHasANonzeroEigenvector cites "std/matrix.b4m:aRootOfTheCharacteristicPolynomialHasANonzeroEigenvector":
+hole aRootOfTheCharacteristicPolynomialHasANonzeroEigenvector cites "std/mat/polynomial/characteristic-polynomial.b4m:aRootOfTheCharacteristicPolynomialHasANonzeroEigenvector":
   aRootOfTheCharacteristicPolynomialHasANonzeroEigenvectorStatement()
 
 // Mathlib `PosSemidef.posDef_iff_det_ne_zero, re_dotProduct_pos, dotProduct_mulVec_nonneg`. A
@@ -315,7 +327,7 @@ hole aRootOfTheCharacteristicPolynomialHasANonzeroEigenvector cites "std/matrix.
 
 pred aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefiniteStatement()
 
-hole aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefinite cites "std/matrix/positive.b4m:aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefinite":
+hole aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefinite cites "std/mat/positive.b4m:aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefinite":
   aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefiniteStatement()
 
 // Mathlib `star_mulVec_dotProduct, star_dotProduct`. star v ⬝ (A v) is the star of (A^H v) ⬝ v,
@@ -324,7 +336,7 @@ hole aPositiveSemidefiniteMatrixOfNonzeroDeterminantIsPositiveDefinite cites "st
 
 pred theConjugateTransposeMovesAcrossTheDotProductStatement()
 
-hole theConjugateTransposeMovesAcrossTheDotProduct cites "std/matrix.b4m:theConjugateTransposeMovesAcrossTheDotProduct":
+hole theConjugateTransposeMovesAcrossTheDotProduct cites "std/mat.b4m:theConjugateTransposeMovesAcrossTheDotProduct":
   theConjugateTransposeMovesAcrossTheDotProductStatement()
 
 // Mathlib `Finset.card_congr`. A bijection between finite types gives equal cardinalities.
@@ -555,7 +567,7 @@ hole theReciprocalOfANonzeroNaturalNumberIsAtMostOne cites "std/real/exp.b4m:the
 
 pred aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugationStatement()
 
-hole aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugation cites "std/matrix.b4m:aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugation":
+hole aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugation cites "std/mat.b4m:aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugation":
   aRingHomomorphismCommutesWithTheMatrixVectorProductAndWithConjugationStatement()
 
 // Mathlib `exists_monic_irreducible_factor, Irreducible.natDegree_pos`. A nonconstant polynomial
@@ -714,7 +726,7 @@ hole divisibilityInAValuationRingIsComparisonOfValuations cites "std/field/valua
 
 pred aRingHomomorphismCommutesWithTheDeterminantStatement()
 
-hole aRingHomomorphismCommutesWithTheDeterminant cites "std/matrix.b4m:aRingHomomorphismCommutesWithTheDeterminant":
+hole aRingHomomorphismCommutesWithTheDeterminant cites "std/mat/determinant.b4m:aRingHomomorphismCommutesWithTheDeterminant":
   aRingHomomorphismCommutesWithTheDeterminantStatement()
 
 // Mathlib `Submodule.span_le, Submodule.subset_span`. span s ≤ N exactly when s ⊆ N, and s ⊆
