@@ -615,7 +615,7 @@ hole theEmbeddingOfARealInfinitePlaceIsItsRealEmbedding cites "std/field/number-
 
 pred theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphismsHolds()
 
-hole theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphisms cites "std/field/galois/trace.b4m:theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphisms":
+hole theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphisms cites "std/theories/galois/trace.b4m:theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphisms":
   theTraceOfAGaloisExtensionIsTheSumOfTheAutomorphismsHolds()
 
 // `IsCMField.pair_complexConj_eq_univ`, `complexConj_ne_one`, `Finset.sum_pair`: the Galois group of a CM field over its maximal real subfield consists of the identity and complex conjugation, which are distinct

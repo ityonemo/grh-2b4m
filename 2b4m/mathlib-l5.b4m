@@ -564,7 +564,7 @@ hole theCardinalityOfAGroupIsTheCardinalityOfASubgroupTimesItsIndex cites "std/g
 
 pred theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrderHolds(n: Nat)
 
-hole theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrder cites "std/field/galois/cyclotomic.b4m:theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrder":
+hole theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrder cites "std/theories/galois/cyclotomic.b4m:theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrder":
   forall n: Nat; theGaloisGroupOfACyclotomicExtensionIsTheGroupOfUnitsModuloTheOrderHolds(n)
 
 // `riemannZeta_eq_inv_sub_mul`: the Riemann zeta function equals (s - 1)^-1 times (1 + (s - 1) times the zeta function with its pole removed) away from s = 1

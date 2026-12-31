@@ -329,7 +329,7 @@ hole aTranscendentalElementStaysTranscendentalAndAlgebraicIndependenceMeansTheEv
 
 pred theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariantsHolds()
 
-hole theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariants cites "std/field/galois/integral-closure.b4m:theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariants":
+hole theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariants cites "std/theories/galois/integral-closure.b4m:theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariants":
   theIntegralClosureInAFiniteGaloisExtensionIsFiniteOverTheBaseAndHasTheBaseAsInvariantsHolds()
 
 // `Subspace.exists_eq_top_of_iUnion_eq_univ, Matrix.charpoly_mem_lifts, Polynomial.eval₂_finsetProd, Finset.prod_eq_zero_iff`: a vector space over an infinite field is not a finite union of proper subspaces, the characteristic polynomial of an integral element lifts to the base ring, and a finite product vanishes exactly when a factor does

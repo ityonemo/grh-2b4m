@@ -1350,7 +1350,7 @@ qed
 
 pred theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegreeHolds()
 
-hole theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegree cites "std/field/galois/automorphisms.b4m:theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegree":
+hole theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegree cites "std/theories/galois/automorphisms.b4m:theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegree":
   theTheNumberOfAutomorphismsOfAGaloisExtensionIsItsDegreeHolds()
 
 // `Finset.eq_univ_of_card`: Finset.eq_univ_of_card: s.card = Fintype.card α → s = univ

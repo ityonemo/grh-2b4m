@@ -1715,7 +1715,7 @@ mathlib-p5.b4m	theSquaredNormOnAProductOfInnerProductSpacesIsTheSumAndTheOrthogo
 mathlib-p5.b4m	theSubstitutionOfAShiftedVariableMapIsCompatibleWithPartialDerivativesAndAPolynomialHasAMonomialOfLeastDegreeHolds	THEORY	std/polynomial/multivariate.b4m	polynomial/multivariate	-	L	MvPolynomial bind and pderiv absent
 mathlib-p5.b4m	theSupportOfAPolynomialRestrictedByDegreeIsPreservedByDegreeBoundedOperatorsAndTheSubmoduleOfBoundedDegreePolynomialsIsFiniteHolds	THEORY	std/ring/polynomial/multivariate.b4m	polynomial/multivariate	-	L	multivariate polynomials, supports, total degree
 mathlib-q1.b4m	leanAdeleMapGaloisDescentMathlibUsesHolds	THEORY	galois/finite	galois/finite-extension	-	M	fixed iff in base field
-mathlib-q1.b4m	leanAdeleMapGalPowMathlibUsesHolds	THEORY	std/field/galois/automorphism-group.b4m	field/automorphism-group	-	M	automorphism group of extension
+mathlib-q1.b4m	leanAdeleMapGalPowMathlibUsesHolds	THEORY	std/theories/galois/automorphism-group.b4m	field/automorphism-group	-	M	automorphism group of extension
 mathlib-q1.b4m	leanAdeleNormAdeleNormMathlibUsesHolds	THEORY	number-field/norm-trace	field/norm-trace	-	M	norm norm tower transitivity absent
 mathlib-q1.b4m	leanAdjoinRootCmPresentationMathlibUsesHolds	THEORY	field/adjoin-root	field/adjoin-root	-	L	AdjoinRoot and power bases absent
 mathlib-q1.b4m	leanBijectiveCmTypeRestrictMathlibUsesHolds	THEORY	number-field/cm-field	number-field/places	-	M	CM type and places
